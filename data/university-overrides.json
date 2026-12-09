@@ -46,7 +46,9 @@
     "usnews:City St Georges, University of London": "047ybhc09",
     "usnews:University of London Royal Veterinary College": "01wka8n18",
     "usnews:University of Paris Nord - Paris XIII": "0199hds37",
-    "arwu:University at Buffalo, the State University of New York": "01y64my43"
+    "arwu:University at Buffalo, the State University of New York": "01y64my43",
+    "usnews:University of Puerto Rico, Mayaguez": "00wek6x04",
+    "usnews:University of Puerto Rico, Medical Sciences Campus": "00h25w961"
   },
   "exclude": [
     "04mk5mk38"
@@ -55,6 +57,14 @@
     "010gxg263": "Université du Québec (network)"
   },
   "_notes": {
-    "04mk5mk38": "Cyprus International University is in Northern Cyprus (THE lists it separately; EU rights do not apply in practice)."
-  }
+    "04mk5mk38": "Cyprus International University is in Northern Cyprus (THE lists it separately; EU rights do not apply in practice).",
+    "include": "Hand-picked universities kept even though they rank past the cutoff (asked for by name)."
+  },
+  "include": [
+    "usnews:University of North Dakota",
+    "usnews:Boise State University",
+    "usnews:University of Puerto Rico, Mayaguez",
+    "usnews:South Dakota State University",
+    "usnews:University of Puerto Rico, Medical Sciences Campus"
+  ]
 }

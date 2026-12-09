@@ -16510,6 +16510,91 @@
     "website": "https://uniri.hr"
   },
   {
+    "id": "university-of-north-dakota",
+    "name": "University of North Dakota",
+    "city": "Grand Forks, ND",
+    "countryIso3": "USA",
+    "lat": 47.9222,
+    "lng": -97.0734,
+    "logo": "/logos/university-of-north-dakota.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "1589"
+    },
+    "bestRank": 1589,
+    "wikidata": "Q968559",
+    "ror": "04a5szx83",
+    "website": "https://und.edu/"
+  },
+  {
+    "id": "boise-state-university",
+    "name": "Boise State University",
+    "city": "Boise, ID",
+    "countryIso3": "USA",
+    "lat": 43.604,
+    "lng": -116.204,
+    "logo": "/logos/boise-state-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1636"
+    },
+    "bestRank": 1636,
+    "wikidata": "Q891082",
+    "ror": "02e3zdp86",
+    "website": "https://www.boisestate.edu/"
+  },
+  {
+    "id": "university-of-puerto-rico-mayaguez",
+    "name": "University of Puerto Rico-Mayaguez",
+    "city": "Mayagüez",
+    "countryIso3": "USA",
+    "lat": 18.20944,
+    "lng": -67.14167,
+    "logo": "/logos/university-of-puerto-rico-mayaguez.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "1748"
+    },
+    "bestRank": 1748,
+    "wikidata": "Q7896177",
+    "ror": "00wek6x04",
+    "website": "https://www.uprm.edu/"
+  },
+  {
+    "id": "south-dakota-state-university",
+    "name": "South Dakota State University",
+    "city": "Brookings, SD",
+    "countryIso3": "USA",
+    "lat": 44.31662,
+    "lng": -96.78573,
+    "logo": "/logos/south-dakota-state-university.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "1787"
+    },
+    "bestRank": 1787,
+    "wikidata": "Q2302260",
+    "ror": "015jmes13",
+    "website": "https://www.sdstate.edu"
+  },
+  {
+    "id": "university-of-puerto-rico-medical-sciences-campus",
+    "name": "University of Puerto Rico, Medical Sciences Campus",
+    "city": "San Juan",
+    "countryIso3": "USA",
+    "lat": 18.46633,
+    "lng": -66.10572,
+    "logo": "/logos/university-of-puerto-rico-medical-sciences-campus.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "2021"
+    },
+    "bestRank": 2021,
+    "wikidata": "Q7896165",
+    "ror": "00h25w961",
+    "website": "http://www.rcm.upr.edu/rcmweb/"
+  },
+  {
     "id": "pontificia-universidad-catolica-madre-y-maestra-pucmm",
     "name": "Pontificia Universidad Católica Madre y Maestra (PUCMM)",
     "city": "Santiago",

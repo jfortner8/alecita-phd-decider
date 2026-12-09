@@ -74,8 +74,10 @@ const rorName = (o) =>
   o.names.find((n) => n.types.includes("ror_display")).value;
 
 function pickRor(items, iso3) {
-  const cc = iso2Of(iso3);
-  const inCountry = (it) => it.organization.locations.some((l) => l.geonames_details.country_code === cc);
+  // ROR files US territories under their own codes (Puerto Rico is "PR").
+  const ccs = iso3 === "USA" ? ["US", "PR", "VI"] : [iso2Of(iso3)];
+  const inCountry = (it) =>
+    it.organization.locations.some((l) => ccs.includes(l.geonames_details.country_code));
   const chosen = items.find((it) => it.chosen && inCountry(it));
   if (chosen) return chosen.organization;
   // Not "chosen": accept a confident, single education match in the right country.
@@ -200,11 +202,14 @@ for (const row of rows) {
  */
 const TOP_N = 1500;
 const GLOBAL = ["the", "arwu", "usnews"];
+/** Hand-picked "src:name" rows kept whatever their rank (overrides.include). */
+const INCLUDE = new Set(overrides.include ?? []);
 const keep = (u) =>
   rankLow(u.rankings.the) <= TOP_N ||
   u.rankings.arwu != null ||
-  u.rankings.usnews != null ||
-  (EXTRA_COUNTRIES.has(u.iso3) && (u.rankings.qsLatam != null || u.rankings.the === "reporter"));
+  rankLow(u.rankings.usnews) <= TOP_N ||
+  (EXTRA_COUNTRIES.has(u.iso3) && (u.rankings.qsLatam != null || u.rankings.the === "reporter")) ||
+  Object.entries(u.sourceNames).some(([src, name]) => INCLUDE.has(`${src}:${name}`));
 const kept = [...byKey.values()].filter(keep);
 for (const u of kept) {
   // Dominican universities: use the local (Spanish) name with its acronym, as

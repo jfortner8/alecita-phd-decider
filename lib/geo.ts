@@ -283,6 +283,31 @@ function projectStates(iso3: string, path: ReturnType<typeof geoPath>): MapState
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** How far (degrees of latitude, ~15 km) a point may sit outside a shape and still count. */
+const NEAR_DEG = 0.135;
+
+/**
+ * Index of the shape containing `point`, or failing that one it is just
+ * outside of. Coastal campuses and city centres often fall a little outside
+ * the simplified outlines (e.g. San Juan on Puerto Rico's coast).
+ */
+function findShape(shapes: Feature[] | undefined, [lng, lat]: [number, number]): number {
+  if (!shapes) return -1;
+  const exact = shapes.findIndex((s) => geoContains(s, [lng, lat]));
+  if (exact >= 0) return exact;
+  const dx = NEAR_DEG / Math.cos((lat * Math.PI) / 180);
+  const rings = [0.5, 1].flatMap((f) =>
+    [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(
+      ([x, y]): [number, number] => [lng + x * dx * f, lat + y * NEAR_DEG * f],
+    ),
+  );
+  for (const p of rings) {
+    const i = shapes.findIndex((s) => geoContains(s, p));
+    if (i >= 0) return i;
+  }
+  return -1;
+}
+
 let cached: MapData | null = null;
 
 /** Projects all eligible countries and universities. Pure and static, so it runs at build time. */
@@ -380,14 +405,12 @@ export function getMapData(): MapData {
     const xy = projection?.(point);
     if (!country || !xy) continue;
 
-    const insetIdx =
-      insetProjections.get(u.countryIso3)?.findIndex((ip) => geoContains(ip.feature, point)) ??
-      -1;
+    const insetIdx = findShape(insetProjections.get(u.countryIso3)?.map((ip) => ip.feature), point);
     const insetXY =
       insetIdx >= 0 ? insetProjections.get(u.countryIso3)![insetIdx].projection(point) : null;
-    const stateId =
-      stateFeatures.get(u.countryIso3)?.find((s) => geoContains(s, point))?.id?.toString() ??
-      null;
+    const states = stateFeatures.get(u.countryIso3);
+    const stateIdx = findShape(states, point);
+    const stateId = stateIdx >= 0 ? String(states![stateIdx].id) : null;
 
     country.uniCount++;
     if (insetIdx >= 0) country.insets[insetIdx].uniCount++;
