@@ -1,0 +1,70 @@
+{
+  "ror": {
+    "the:University of Massachusetts": "0072zz521",
+    "the:University of Milan-Bicocca": "01ynf4891",
+    "the:University of Arkansas": "05jbt9m15",
+    "usnews:University of Arkansas": "05jbt9m15",
+    "the:PK Krakow University of Technology": "00pdej676",
+    "the:USAMV Cluj-Napoca": "05hak1h47",
+    "the:Jan Evangelista Purkyně University": "04vjwcp92",
+    "arwu:University of Tuebingen": "03a1kwz48",
+    "arwu:University of Wuerzburg": "00fbnyb24",
+    "arwu:Paul Sabatier University (Toulouse 3)": "01ahyrz84",
+    "usnews:University Paul Sabatier - Toulouse 3": "01ahyrz84",
+    "arwu:NOVA University Lisbon": "02xankh89",
+    "arwu:University of Burgundy Europe": "00g700j37",
+    "usnews:University of Burgundy": "00g700j37",
+    "arwu:University of Magdeburg": "00ggpsq73",
+    "arwu:University of New Hampshire": "01rmh9n78",
+    "usnews:University of New Hampshire": "01rmh9n78",
+    "usnews:Technical University of Dresden": "042aqky30",
+    "usnews:University of Texas, San Antonio": "01kd65564",
+    "usnews:Free University of Brussels": "006e5kg04",
+    "usnews:University of Massachusetts, Worcester": "0464eyp60",
+    "usnews:CUNY, City College": "00wmhkr98",
+    "the:Indiana University": "02k40bc56",
+    "arwu:University of Colorado at Denver": "02hh7en24",
+    "the:Medical University of Innsbruck": "03pt86f80",
+    "arwu:Medical University of Innsbruck": "03pt86f80",
+    "usnews:Medical University of Innsbruck": "03pt86f80",
+    "the:NOVA University of Lisbon": "02xankh89",
+    "the:University of Rome III": "05vf0dg29",
+    "the:University of Medicine and Pharmacy Carol Davila": "04fm87419",
+    "usnews:University of Milan - Bicocca": "01ynf4891",
+    "usnews:University of Alabama, Birmingham": "008s83205",
+    "usnews:University of Missouri, Kansas City": "01w0d5g70",
+    "usnews:Rutgers, The State University of New Jersey, Newark": null,
+    "usnews:Arizona State University, Downtown Phoenix": null,
+    "arwu:University of Nebraska, Lincoln": "043mer456",
+    "usnews:University of Nebraska, Lincoln": "043mer456",
+    "usnews:University of Hawaii, Manoa": "01wspgy28",
+    "arwu:University of Quebec Montreal": "002rjbv21",
+    "usnews:University of St Gallen": "0561a3s31",
+    "usnews:Universite de Franche-Comte": "04asdee31",
+    "usnews:Universite Paul-Valery Montpellier 3": "05pbb8783",
+    "usnews:Saint John's University": "00bgtad15",
+    "usnews:City St Georges, University of London": "047ybhc09",
+    "usnews:University of London Royal Veterinary College": "01wka8n18",
+    "usnews:University of Paris Nord - Paris XIII": "0199hds37",
+    "arwu:University at Buffalo, the State University of New York": "01y64my43",
+    "usnews:University of Puerto Rico, Mayaguez": "00wek6x04",
+    "usnews:University of Puerto Rico, Medical Sciences Campus": "00h25w961"
+  },
+  "exclude": [
+    "04mk5mk38"
+  ],
+  "names": {
+    "010gxg263": "Université du Québec (network)"
+  },
+  "_notes": {
+    "04mk5mk38": "Cyprus International University is in Northern Cyprus (THE lists it separately; EU rights do not apply in practice).",
+    "include": "Hand-picked universities kept even though they rank past the cutoff (asked for by name)."
+  },
+  "include": [
+    "usnews:University of North Dakota",
+    "usnews:Boise State University",
+    "usnews:University of Puerto Rico, Mayaguez",
+    "usnews:South Dakota State University",
+    "usnews:University of Puerto Rico, Medical Sciences Campus"
+  ]
+}

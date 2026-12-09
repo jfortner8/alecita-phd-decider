@@ -2,22 +2,38 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BASIS_INFO, type Basis } from "@/data/countries";
+import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universities";
 import type { MapCountry, MapData, MapPin, MapState } from "@/lib/geo";
 import { BASIS_COLOR } from "./basis";
+import { clusterPins, spiderOffsets, type PinGroup } from "./clusters";
 
 const VIEW_W = 1600;
 const VIEW_H = 900;
 const ZOOM_MS = 750;
+/** Pins drop in one after another, finishing within this time however many there are. */
+const PIN_STAGGER_MS = 90;
+const PIN_STAGGER_TOTAL_MS = 1200;
 const COUNTRY_MAX_ZOOM = 40;
 const STATE_MAX_ZOOM = 400;
+/** Inset shapes are already drawn at inset-box size (view coordinates). */
+const INSET_MAX_ZOOM = 30;
+const insetKey = (name: string) => `inset:${name}`;
 /** Where a selected state is fit (view coordinates); insets are hidden then. */
 const STATE_AREA = { x: 40, y: 230, w: VIEW_W - 80, h: 640 };
 const EMPTY_FILL = "var(--empty)";
 
 // Map pin: a circular head holding the logo, tapering to a point at (0, 0).
-const PIN_HEAD_R = 32;
-const PIN_HEAD_Y = 50; // head centre above the tip
-const PIN_LOGO_R = 26;
+const PIN_HEAD_R = 22;
+const PIN_HEAD_Y = 35; // head centre above the tip
+const PIN_LOGO_R = 18;
+/** Pins closer than this (view units) merge into a cluster. */
+const CLUSTER_RADIUS = PIN_HEAD_R * 2;
+/** Gap between pins when a cluster fans out. */
+const SPIDER_SPACING = PIN_HEAD_R * 2.3;
+/** Cluster badge radius for `n` members. */
+const clusterR = (n: number) => 15 + 3 * Math.log2(n);
+/** Names listed in a cluster's tooltip (best-ranked first). */
+const CLUSTER_TIP_NAMES = 5;
 const PIN_PATH = (() => {
   // Tangent points where the sides leave the circle toward the tip.
   const d = PIN_HEAD_Y;
@@ -69,7 +85,13 @@ export default function WorldMap({ data }: { data: MapData }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedState, setSelectedState] = useState<string | null>(null);
+  /** An inset box (Alaska, Puerto Rico, Canary Islands…) expanded to fill the map. */
+  const [selectedInset, setSelectedInset] = useState<string | null>(null);
   const [settled, setSettled] = useState<string | null>(null);
+  const [hoveredPin, setHoveredPin] = useState<MapPin | null>(null);
+  const [hoveredGroup, setHoveredGroup] = useState<PinGroup<MapPin> | null>(null);
+  /** The cluster fanned out, as `${viewKey}|${groupKey}` so a view change closes it. */
+  const [spread, setSpread] = useState<string | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -79,23 +101,26 @@ export default function WorldMap({ data }: { data: MapData }) {
   );
   const sel = selected ? byIso[selected] : null;
   const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
+  const selInset = sel?.insets.find((i) => i.name === selectedInset) ?? null;
   const t = selState
     ? fit(selState.bounds, STATE_AREA, STATE_MAX_ZOOM)
     : sel
       ? fit(sel.bounds, sel.zoomArea, COUNTRY_MAX_ZOOM)
       : IDENTITY;
-  const viewKey = `${selected ?? ""}/${selectedState ?? ""}`;
+  // Insets are drawn in view coordinates, so this transform is view → view.
+  const insetT = selInset ? fit(selInset.bounds, STATE_AREA, INSET_MAX_ZOOM) : IDENTITY;
+  const viewKey = `${selected ?? ""}/${selectedState ?? ""}/${selectedInset ?? ""}`;
   const pinsVisible = settled === viewKey && selected !== null;
 
   // What's under the mouse: a country in the overview, or a state when zoomed.
   const hov: Hover | null = useMemo(() => {
     if (!hovered) return null;
     if (!sel) return byIso[hovered] ? { kind: "country", country: byIso[hovered] } : null;
-    if (selState) return null;
+    if (selState || selInset) return null;
     // Inset states (Alaska…) are hovered in their side box, so no pop on the main map.
     const state = sel.states.find((s) => s.id === hovered && !s.inset);
     return state ? { kind: "state", country: sel, state } : null;
-  }, [hovered, sel, selState, byIso]);
+  }, [hovered, sel, selState, selInset, byIso]);
 
   const counts = useMemo(() => {
     const out: Partial<Record<Basis, number>> = {};
@@ -106,9 +131,24 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   const viewPins = sel
     ? pins.filter(
-        (p) => p.countryIso3 === sel.iso3 && (!selState || p.stateId === selState.id),
+        (p) =>
+          p.countryIso3 === sel.iso3 &&
+          (!selState || p.stateId === selState.id) &&
+          (!selInset || p.insetName === selInset.name),
       )
     : [];
+  // Pins that would overlap at this zoom merge into clusters. Drawn in reverse
+  // so the best-ranked groups end up on top.
+  const groups = clusterPins(
+    viewPins,
+    pinXY,
+    (p) => p.universityId,
+    (p) => p.bestRank,
+    CLUSTER_RADIUS,
+  ).reverse();
+  const spreadKey = spread?.startsWith(`${viewKey}|`) ? spread.slice(viewKey.length + 1) : null;
+  const spreadGroup = groups.find((g) => g.key === spreadKey && g.items.length > 1) ?? null;
+  const pinStagger = Math.min(PIN_STAGGER_MS, PIN_STAGGER_TOTAL_MS / Math.max(groups.length, 1));
 
   // Show pins once the zoom transition has finished.
   useEffect(() => {
@@ -119,16 +159,20 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function clearHover() {
     setHovered(null);
+    setHoveredPin(null);
+    setHoveredGroup(null);
     setTip(null);
   }
 
   function goUp() {
     clearHover();
-    if (selectedState) setSelectedState(null);
+    if (spreadGroup) setSpread(null);
+    else if (selectedInset) setSelectedInset(null);
+    else if (selectedState) setSelectedState(null);
     else setSelected(null);
   }
 
-  // Esc goes up one level: state → country → overview.
+  // Esc goes up one level: open cluster → state or inset → country → overview.
   const goUpRef = useRef(goUp);
   useEffect(() => {
     goUpRef.current = goUp;
@@ -144,12 +188,18 @@ export default function WorldMap({ data }: { data: MapData }) {
   function selectCountry(iso3: string) {
     clearHover();
     setSelectedState(null);
+    setSelectedInset(null);
     setSelected(iso3);
   }
 
   function selectState(id: string) {
     clearHover();
     setSelectedState(id);
+  }
+
+  function selectInset(name: string) {
+    clearHover();
+    setSelectedInset(name);
   }
 
   function moveTip(e: React.MouseEvent) {
@@ -172,9 +222,50 @@ export default function WorldMap({ data }: { data: MapData }) {
   }
 
   function pinXY(p: MapPin) {
-    // In the country view, pins inside a territory box sit in that box.
+    // Pins inside a territory box sit in that box, or in the box zoomed up.
+    if (selInset && p.inset) {
+      return { x: p.inset.x * insetT.k + insetT.tx, y: p.inset.y * insetT.k + insetT.ty };
+    }
     if (!selState && p.inset) return p.inset;
     return { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
+  }
+
+  function renderPin(p: MapPin, x: number, y: number, delayMs: number) {
+    return (
+      <g
+        key={p.universityId}
+        className="pin"
+        data-hovered={hoveredPin?.universityId === p.universityId || undefined}
+        transform={`translate(${x} ${y})`}
+        style={{ animationDelay: `${delayMs}ms` }}
+        onClick={(e) => e.stopPropagation()}
+        onMouseEnter={(e) => {
+          setHoveredPin(p);
+          moveTip(e);
+        }}
+        onMouseMove={moveTip}
+        onMouseLeave={() => {
+          setHoveredPin((h) => (h?.universityId === p.universityId ? null : h));
+          setTip(null);
+        }}
+      >
+        {/* Tip sits exactly on the given point. */}
+        <g className="pin-body">
+          <path d={PIN_PATH} className="pin-shape" />
+          {/* Logos are drawn for light backgrounds, so keep them on white in dark mode too. */}
+          <circle cy={-PIN_HEAD_Y} r={PIN_LOGO_R + 2} className="pin-logo-bg" />
+          <image
+            href={p.logo}
+            x={-PIN_LOGO_R}
+            y={-PIN_HEAD_Y - PIN_LOGO_R}
+            width={PIN_LOGO_R * 2}
+            height={PIN_LOGO_R * 2}
+            clipPath="url(#pin-logo-clip)"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        </g>
+      </g>
+    );
   }
 
   const countryFill = (c: MapCountry) => (c.uniCount > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL);
@@ -193,6 +284,7 @@ export default function WorldMap({ data }: { data: MapData }) {
       >
         <g
           className="map-zoom"
+          data-hidden={selInset ? true : undefined}
           style={{ transform: `translate(${t.tx}px, ${t.ty}px) scale(${t.k})` }}
         >
           {countries.map((c) => {
@@ -289,23 +381,26 @@ export default function WorldMap({ data }: { data: MapData }) {
         {sel &&
           !selState &&
           sel.insets.map((inset, i) => {
-            const clickable = inset.stateId !== null;
+            const isSel = inset === selInset;
+            if (selInset && !isSel) return null;
+            const key = insetKey(inset.name);
             return (
               <g
                 key={`${sel.iso3}-${inset.name}`}
                 className="inset"
-                data-clickable={clickable || undefined}
-                data-hovered={clickable && hovered === inset.stateId ? true : undefined}
+                data-clickable={!selInset || undefined}
+                data-selected={isSel || undefined}
+                data-hovered={!selInset && hovered === key ? true : undefined}
                 style={
                   {
                     "--fill": stateFill(sel, inset),
                     animationDelay: `${ZOOM_MS * 0.5 + i * 60}ms`,
                   } as CSSProperties
                 }
-                {...(clickable ? hoverHandlers(inset.stateId!) : {})}
+                {...(selInset ? {} : hoverHandlers(key))}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (inset.stateId) selectState(inset.stateId);
+                  if (!selInset) selectInset(inset.name);
                 }}
               >
                 <rect
@@ -319,7 +414,14 @@ export default function WorldMap({ data }: { data: MapData }) {
                 <text x={inset.box.x + 14} y={inset.box.y + 21} className="inset-label">
                   {inset.name}
                 </text>
-                <path d={inset.d} />
+                <g
+                  className="inset-zoom"
+                  style={{
+                    transform: `translate(${insetT.tx}px, ${insetT.ty}px) scale(${insetT.k})`,
+                  }}
+                >
+                  <path d={inset.d} />
+                </g>
               </g>
             );
           })}
@@ -332,48 +434,123 @@ export default function WorldMap({ data }: { data: MapData }) {
         </defs>
 
         {pinsVisible &&
-          viewPins.map((p, i) => {
-            const { x, y } = pinXY(p);
+          groups.map((g, i) => {
+            const delay = Math.round(i * pinStagger);
+            if (g.items.length === 1) {
+              const { x, y } = pinXY(g.items[0]);
+              return renderPin(g.items[0], x, y, delay);
+            }
+            if (g === spreadGroup) return null; // drawn on top, below
+            const r = clusterR(g.items.length);
             return (
               <g
-                key={p.universityId}
-                className="pin"
-                transform={`translate(${x} ${y})`}
-                style={{ animationDelay: `${i * 90}ms` }}
-                onClick={(e) => e.stopPropagation()}
+                key={g.key}
+                className="cluster"
+                data-hovered={hoveredGroup?.key === g.key || undefined}
+                transform={`translate(${g.x} ${g.y})`}
+                style={{ animationDelay: `${delay}ms`, "--fill": sel ? BASIS_COLOR[sel.basis] : undefined } as CSSProperties}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  clearHover();
+                  setSpread(`${viewKey}|${g.key}`);
+                }}
+                onMouseEnter={(e) => {
+                  setHoveredGroup(g);
+                  moveTip(e);
+                }}
+                onMouseMove={moveTip}
+                onMouseLeave={() => {
+                  setHoveredGroup((h) => (h?.key === g.key ? null : h));
+                  setTip(null);
+                }}
               >
-                {/* Tip sits exactly on the university's location. */}
-                <g className="pin-body">
-                  <path d={PIN_PATH} className="pin-shape" />
-                  <image
-                    href={p.logo}
-                    x={-PIN_LOGO_R}
-                    y={-PIN_HEAD_Y - PIN_LOGO_R}
-                    width={PIN_LOGO_R * 2}
-                    height={PIN_LOGO_R * 2}
-                    clipPath="url(#pin-logo-clip)"
-                    preserveAspectRatio="xMidYMid slice"
-                  />
-                  <text y={-PIN_HEAD_Y - PIN_HEAD_R - 14} className="pin-label">
-                    {p.name}
+                <g className="cluster-body">
+                  <circle r={r + 5} className="cluster-halo" />
+                  <circle r={r} className="cluster-disc" />
+                  <text dy="0.35em" className="cluster-count" style={{ fontSize: r * 0.95 }}>
+                    {g.items.length}
                   </text>
                 </g>
               </g>
             );
           })}
+
+        {/* An opened cluster: its pins fanned out around it, with legs back to the spot. */}
+        {pinsVisible &&
+          spreadGroup &&
+          (() => {
+            const offsets = spiderOffsets(spreadGroup.items.length, SPIDER_SPACING);
+            return (
+              <g key={`spread-${spreadGroup.key}`} className="spider">
+                {offsets.map((o, i) => (
+                  <line
+                    key={i}
+                    x1={spreadGroup.x}
+                    y1={spreadGroup.y}
+                    x2={spreadGroup.x + o.x}
+                    y2={spreadGroup.y + o.y}
+                    className="spider-leg"
+                  />
+                ))}
+                <circle cx={spreadGroup.x} cy={spreadGroup.y} r={4} className="spider-centre" />
+                {/* Best-ranked last, so on top. */}
+                {spreadGroup.items
+                  .map((p, i) => ({ p, o: offsets[i] }))
+                  .reverse()
+                  .map(({ p, o }, i) =>
+                    renderPin(p, spreadGroup.x + o.x, spreadGroup.y + o.y, i * 15),
+                  )}
+              </g>
+            );
+          })()}
       </svg>
 
       {/* Tooltip */}
-      {tip && (hov || (sel && !selState && hovered)) && (
+      {tip && (hoveredPin || hoveredGroup || hov || (sel && !selState && hovered)) && (
         <div
-          className="pointer-events-none absolute z-20 rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
+          className="pointer-events-none absolute z-20 max-w-xs rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
           style={
-            tip.x > tip.w - 220
+            tip.x > tip.w - 280
               ? { right: tip.w - tip.x + 14, top: tip.y + 14 }
               : { left: tip.x + 14, top: tip.y + 14 }
           }
         >
-          {hov?.kind === "country" ? (
+          {hoveredPin ? (
+            <>
+              <div className="font-medium">{hoveredPin.name}</div>
+              <div className="text-xs text-muted">{hoveredPin.city}</div>
+              <div className="mt-1 flex gap-3 text-xs tabular-nums">
+                {RANKING_SOURCES.map((s) => (
+                  <span key={s.key}>
+                    <span className="text-muted">{s.label}</span>{" "}
+                    {formatRank(hoveredPin.rankings[s.key])}
+                  </span>
+                ))}
+              </div>
+              {REGIONAL_SOURCES.filter((s) => hoveredPin.rankings[s.key]).map((s) => (
+                <div key={s.key} className="text-xs tabular-nums">
+                  <span className="text-muted">{s.label}</span>{" "}
+                  {formatRank(hoveredPin.rankings[s.key])}
+                </div>
+              ))}
+            </>
+          ) : hoveredGroup ? (
+            <>
+              <div className="font-medium">{plural(hoveredGroup.items.length)}</div>
+              <ul className="mt-1 space-y-0.5 text-xs">
+                {hoveredGroup.items.slice(0, CLUSTER_TIP_NAMES).map((p) => (
+                  <li key={p.universityId} className="truncate">
+                    {p.name}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-1 text-xs text-muted">
+                {hoveredGroup.items.length > CLUSTER_TIP_NAMES &&
+                  `+${hoveredGroup.items.length - CLUSTER_TIP_NAMES} more · `}
+                Click to spread out
+              </div>
+            </>
+          ) : hov?.kind === "country" ? (
             <>
               <div className="font-medium">{hov.country.name}</div>
               <div className="flex items-center gap-1.5 text-xs text-muted">
@@ -389,7 +566,11 @@ export default function WorldMap({ data }: { data: MapData }) {
             </>
           ) : (
             (() => {
-              const s = hov?.kind === "state" ? hov.state : sel?.states.find((x) => x.id === hovered);
+              const s =
+                hov?.kind === "state"
+                  ? hov.state
+                  : (sel?.insets.find((x) => insetKey(x.name) === hovered) ??
+                    sel?.states.find((x) => x.id === hovered));
               if (!s) return null;
               return (
                 <>
@@ -413,10 +594,10 @@ export default function WorldMap({ data }: { data: MapData }) {
                 onClick={goUp}
                 className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm shadow-sm backdrop-blur transition hover:bg-foreground/5"
               >
-                ← {selState ? sel.name : "All countries"}
+                ← {selState || selInset ? sel.name : "All countries"}
               </button>
               <h1 className="text-2xl font-semibold tracking-tight">
-                {selState ? selState.name : sel.name}
+                {selInset ? selInset.name : selState ? selState.name : sel.name}
               </h1>
             </div>
             <div className="mt-3 text-sm">

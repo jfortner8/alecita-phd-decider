@@ -14,7 +14,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import worldTopo from "world-atlas/countries-50m.json";
 import admin1Topo from "@/data/admin1.json";
 import { BASIS_INFO, COUNTRIES, type Basis, type Region } from "@/data/countries";
-import { UNIVERSITIES } from "@/data/universities";
+import { UNIVERSITIES, type Rankings } from "@/data/universities";
 import {
   classifyPart,
   EXTRA_FEATURES,
@@ -30,10 +30,11 @@ type Bounds = [[number, number], [number, number]];
 
 export type MapInset = {
   name: string;
+  /** Path in view coordinates, drawn inside `box` with the inset's own projection. */
   d: string;
   box: Box;
-  /** The state this inset shows (e.g. Alaska), so clicking it opens that state. */
-  stateId: string | null;
+  /** Bounds of `d` (view coordinates), used to zoom the inset to fill the map. */
+  bounds: Bounds;
   uniCount: number;
 };
 
@@ -81,13 +82,17 @@ export type MapPin = {
   name: string;
   city: string;
   logo: string;
+  rankings: Rankings;
+  bestRank: number;
   countryIso3: string;
   stateId: string | null;
   /** Overview coordinates: transformed with the zoom. */
   x: number;
   y: number;
-  /** View coordinates inside an inset box, used in the country view. */
+  /** View coordinates inside an inset box, used in the country and inset views. */
   inset: { x: number; y: number } | null;
+  /** Name of the inset box this pin sits in (e.g. "Hawaii"). */
+  insetName: string | null;
 };
 
 export type MapData = { countries: MapCountry[]; pins: MapPin[] };
@@ -278,6 +283,31 @@ function projectStates(iso3: string, path: ReturnType<typeof geoPath>): MapState
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** How far (degrees of latitude, ~15 km) a point may sit outside a shape and still count. */
+const NEAR_DEG = 0.135;
+
+/**
+ * Index of the shape containing `point`, or failing that one it is just
+ * outside of. Coastal campuses and city centres often fall a little outside
+ * the simplified outlines (e.g. San Juan on Puerto Rico's coast).
+ */
+function findShape(shapes: Feature[] | undefined, [lng, lat]: [number, number]): number {
+  if (!shapes) return -1;
+  const exact = shapes.findIndex((s) => geoContains(s, [lng, lat]));
+  if (exact >= 0) return exact;
+  const dx = NEAR_DEG / Math.cos((lat * Math.PI) / 180);
+  const rings = [0.5, 1].flatMap((f) =>
+    [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(
+      ([x, y]): [number, number] => [lng + x * dx * f, lat + y * NEAR_DEG * f],
+    ),
+  );
+  for (const p of rings) {
+    const i = shapes.findIndex((s) => geoContains(s, p));
+    if (i >= 0) return i;
+  }
+  return -1;
+}
+
 let cached: MapData | null = null;
 
 /** Projects all eligible countries and universities. Pure and static, so it runs at build time. */
@@ -331,11 +361,12 @@ export function getMapData(): MapData {
         };
         const f = multi(p.insets.get(name)!);
         const proj = insetProjection(f, box);
+        const insetPath = geoPath(proj).digits(2);
         insets.push({
           name,
-          d: geoPath(proj).digits(2)(f) ?? "",
+          d: insetPath(f) ?? "",
           box,
-          stateId: null,
+          bounds: insetPath.bounds(f) as Bounds,
           uniCount: 0,
         });
         insetProj.push({ feature: f, projection: proj });
@@ -343,9 +374,6 @@ export function getMapData(): MapData {
       insetProjections.set(c.iso3, insetProj);
 
       const states = projectStates(c.iso3, path);
-      for (const inset of insets) {
-        inset.stateId = states.find((s) => s.inset === inset.name)?.id ?? null;
-      }
 
       const zoomRight = n > 0 ? INSET_COLUMN.x - 40 : VIEW_W - 40;
       countries.push({
@@ -377,14 +405,12 @@ export function getMapData(): MapData {
     const xy = projection?.(point);
     if (!country || !xy) continue;
 
-    const insetIdx =
-      insetProjections.get(u.countryIso3)?.findIndex((ip) => geoContains(ip.feature, point)) ??
-      -1;
+    const insetIdx = findShape(insetProjections.get(u.countryIso3)?.map((ip) => ip.feature), point);
     const insetXY =
       insetIdx >= 0 ? insetProjections.get(u.countryIso3)![insetIdx].projection(point) : null;
-    const stateId =
-      stateFeatures.get(u.countryIso3)?.find((s) => geoContains(s, point))?.id?.toString() ??
-      null;
+    const states = stateFeatures.get(u.countryIso3);
+    const stateIdx = findShape(states, point);
+    const stateId = stateIdx >= 0 ? String(states![stateIdx].id) : null;
 
     country.uniCount++;
     if (insetIdx >= 0) country.insets[insetIdx].uniCount++;
@@ -396,11 +422,14 @@ export function getMapData(): MapData {
       name: u.name,
       city: u.city,
       logo: u.logo,
+      rankings: u.rankings,
+      bestRank: u.bestRank,
       countryIso3: u.countryIso3,
       stateId,
       x: xy[0],
       y: xy[1],
       inset: insetXY ? { x: insetXY[0], y: insetXY[1] } : null,
+      insetName: insetIdx >= 0 ? country.insets[insetIdx].name : null,
     });
   }
 
