@@ -38,7 +38,15 @@
     "arwu:University of Nebraska, Lincoln": "043mer456",
     "usnews:University of Nebraska, Lincoln": "043mer456",
     "usnews:University of Hawaii, Manoa": "01wspgy28",
-    "arwu:University of Quebec Montreal": "002rjbv21"
+    "arwu:University of Quebec Montreal": "002rjbv21",
+    "usnews:University of St Gallen": "0561a3s31",
+    "usnews:Universite de Franche-Comte": "04asdee31",
+    "usnews:Universite Paul-Valery Montpellier 3": "05pbb8783",
+    "usnews:Saint John's University": "00bgtad15",
+    "usnews:City St Georges, University of London": "047ybhc09",
+    "usnews:University of London Royal Veterinary College": "01wka8n18",
+    "usnews:University of Paris Nord - Paris XIII": "0199hds37",
+    "arwu:University at Buffalo, the State University of New York": "01y64my43"
   },
   "exclude": [
     "04mk5mk38"

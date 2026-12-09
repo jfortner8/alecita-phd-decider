@@ -29,8 +29,9 @@ export default function ListPage() {
       <p className="mt-1 text-sm text-muted">
         {UNIVERSITIES.length} {UNIVERSITIES.length === 1 ? "university" : "universities"} across{" "}
         {groups.length} {groups.length === 1 ? "country" : "countries"}: everything in the top
-        1,000 of THE 2027, ARWU 2026 or US News 2026–27. A dash means not in that ranking&apos;s top
-        1,000. None of the three ranks any Dominican university, so for the Dominican Republic we
+        1,500 of THE 2027 or US News 2026–27, or in ARWU 2026 (which only publishes 1,000). A dash
+        means not on that list. None of the three ranks any Dominican university, so for the
+        Dominican Republic we
         list every university in QS Latin America &amp; The Caribbean 2027 or in THE&apos;s data
         (&ldquo;unranked&rdquo;: it sent THE data but wasn&apos;t ranked).
       </p>

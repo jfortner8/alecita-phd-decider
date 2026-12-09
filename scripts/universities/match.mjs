@@ -193,9 +193,15 @@ for (const row of rows) {
   }
 }
 
+/**
+ * Keep universities ranked within the top TOP_N of any ranking. (A THE band
+ * counts by its lower bound, so "1401–1600" is in. ARWU only publishes 1,000;
+ * the US News capture goes to 1,500.)
+ */
+const TOP_N = 1500;
 const GLOBAL = ["the", "arwu", "usnews"];
 const keep = (u) =>
-  rankLow(u.rankings.the) <= 1000 ||
+  rankLow(u.rankings.the) <= TOP_N ||
   u.rankings.arwu != null ||
   u.rankings.usnews != null ||
   (EXTRA_COUNTRIES.has(u.iso3) && (u.rankings.qsLatam != null || u.rankings.the === "reporter"));
@@ -224,8 +230,8 @@ for (const s of viaSearch) console.log(`  ${s}`);
 console.log(`\nsame-source collisions (${collisions.length}) — fix in overrides.ror:`);
 for (const c of collisions) console.log(`  ${c}`);
 
-const topUnmatched = unmatched.filter((r) => rankLow(r.rank) <= 1000);
-console.log(`\nunmatched top-1000 rows (${topUnmatched.length}) — add to overrides.ror:`);
+const topUnmatched = unmatched.filter((r) => rankLow(r.rank) <= TOP_N);
+console.log(`\nunmatched top-${TOP_N} rows (${topUnmatched.length}) — add to overrides.ror:`);
 for (const r of topUnmatched) console.log(`  "${r.src}:${r.name}"  (${r.iso3}, #${r.rank})`);
 
 console.log(`\n${kept.length} universities kept\n`);

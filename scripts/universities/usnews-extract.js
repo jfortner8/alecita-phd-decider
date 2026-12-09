@@ -6,15 +6,14 @@
 //   1. Open https://www.usnews.com/education/best-global-universities/rankings?page=1
 //   2. Paste COLLECT into the devtools console. It stores the schools from
 //      eligible countries in localStorage.
-//   3. Repeat for ?page=2 ... ?page=101 (rank 1,000 ends around page 100).
+//   3. Repeat for ?page=2 ... ?page=152 (rank 1,500 ends around page 150).
 //   4. Paste DUMP and save the output as data/raw/usnews-2026.tsv.
 //
-// Ranks past 999 display as "#1,001"; those rows are dropped by DUMP.
-
+// Ranks past 999 display as "#1,001", so commas are stripped.
 
 // COLLECT
 (() => {
-  const OK = /^(Austria|Belgium|Bulgaria|Croatia|Cyprus|Czech Republic|Czechia|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Ireland|Italy|Latvia|Lithuania|Luxembourg|Malta|Netherlands|Poland|Portugal|Romania|Slovakia|Slovak Republic|Slovenia|Sweden|Iceland|Liechtenstein|Norway|Switzerland|Spain|Dominican Republic|United Kingdom|Canada|Australia|New Zealand|United States)$/;
+  const OK = /^(Austria|Belgium|Bulgaria|Croatia|Cyprus|Czech Republic|Czechia|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Ireland|Italy|Latvia|Lithuania|Luxembourg|Malta|Netherlands|Poland|Portugal|Romania|Slovakia|Slovak Republic|Slovenia|Sweden|Iceland|Liechtenstein|Norway|Switzerland|Spain|Dominican Republic|United Kingdom|Canada|Australia|New Zealand|United States|Puerto Rico)$/;
   const rows = [...document.querySelectorAll("main h2")]
     .filter((h) => !h.textContent.includes("Here are"))
     .map((h) => {
@@ -25,7 +24,7 @@
       }
       const t = c ? c.innerText : "";
       const loc = t.split("\n").find((l) => l.includes("|")) || "";
-      const r = (t.match(/#(\d+)/) || [])[1] || "";
+      const r = ((t.match(/#([\d,]+)/) || [])[1] || "").replace(/,/g, "");
       return { n: h.textContent.trim(), c: loc.split("|")[0], r };
     });
   const s = JSON.parse(localStorage.getItem("usn") || "{}");
@@ -37,7 +36,7 @@
 // DUMP
 (() => {
   const s = Object.values(JSON.parse(localStorage.getItem("usn")))
-    .filter((o) => o.r !== "1" || o.n === "Harvard University")
+    .filter((o) => +o.r <= 1500)
     .sort((a, b) => a.r - b.r);
   return "rank\tcountry\tname\n" + s.map((o) => `${o.r}\t${o.c}\t${o.n}`).join("\n");
 })();

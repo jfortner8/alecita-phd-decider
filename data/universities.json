@@ -5930,23 +5930,21 @@
     "website": "https://vcu.edu"
   },
   {
-    "id": "university-of-london",
-    "name": "University of London",
+    "id": "city-st-george-s-university-of-london",
+    "name": "City St George's, University of London",
     "city": "London",
     "countryIso3": "GBR",
-    "lat": 51.52111,
-    "lng": -0.12889,
-    "logo": "/logos/university-of-london.png",
+    "lat": 51.5278,
+    "lng": -0.1023,
+    "logo": "/logos/city-st-george-s-university-of-london.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "326–350",
-      "arwu": "601–700",
       "usnews": "318"
     },
     "bestRank": 318,
-    "wikidata": "Q170027",
-    "ror": "04cw6st05",
-    "website": "https://london.ac.uk"
+    "wikidata": "Q124917493",
+    "ror": "047ybhc09",
+    "website": "https://www.citystgeorges.ac.uk"
   },
   {
     "id": "australian-catholic-university",
@@ -6109,6 +6107,7 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "326–350",
+      "arwu": "401–500",
       "usnews": "369"
     },
     "bestRank": 326,
@@ -6153,6 +6152,24 @@
     "wikidata": "Q1334582",
     "ror": "00afp2z80",
     "website": "https://www.uliege.be"
+  },
+  {
+    "id": "university-of-london",
+    "name": "University of London",
+    "city": "London",
+    "countryIso3": "GBR",
+    "lat": 51.52111,
+    "lng": -0.12889,
+    "logo": "/logos/university-of-london.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "326–350",
+      "arwu": "601–700"
+    },
+    "bestRank": 326,
+    "wikidata": "Q170027",
+    "ror": "04cw6st05",
+    "website": "https://london.ac.uk"
   },
   {
     "id": "university-of-rome-tor-vergata",
@@ -6787,7 +6804,8 @@
     "logoSource": "site",
     "rankings": {
       "the": "401–450",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1308"
     },
     "bestRank": 401,
     "wikidata": "Q892188",
@@ -6861,7 +6879,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "401–450",
-      "arwu": "601–700"
+      "arwu": "601–700",
+      "usnews": "1122"
     },
     "bestRank": 401,
     "wikidata": "Q689775",
@@ -7104,7 +7123,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "401–450",
-      "arwu": "401–500"
+      "arwu": "401–500",
+      "usnews": "1203"
     },
     "bestRank": 401,
     "wikidata": "Q700758",
@@ -7127,23 +7147,6 @@
     "wikidata": "Q220144",
     "ror": "04vrxay34",
     "website": "https://www.soas.ac.uk"
-  },
-  {
-    "id": "state-university-of-new-york",
-    "name": "State University of New York",
-    "city": "Albany, NY",
-    "countryIso3": "USA",
-    "lat": 42.64834,
-    "lng": -73.74972,
-    "logo": "/logos/state-university-of-new-york.png",
-    "logoSource": "commons",
-    "rankings": {
-      "arwu": "401–500"
-    },
-    "bestRank": 401,
-    "wikidata": "Q1140241",
-    "ror": "01q1z8k08",
-    "website": "https://www.suny.edu/"
   },
   {
     "id": "the-graduate-center-cuny",
@@ -7660,7 +7663,8 @@
     "logo": "/logos/campus-bio-medico-university.jpg",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "451–500"
+      "the": "451–500",
+      "usnews": "1163"
     },
     "bestRank": 451,
     "wikidata": "Q1440288",
@@ -7733,7 +7737,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "451–500",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1090"
     },
     "bestRank": 451,
     "wikidata": "Q1610024",
@@ -7750,7 +7755,8 @@
     "logo": "/logos/imt-atlantique.png",
     "logoSource": "site",
     "rankings": {
-      "the": "451–500"
+      "the": "451–500",
+      "usnews": "1259"
     },
     "bestRank": 451,
     "wikidata": "Q27962533",
@@ -7900,7 +7906,8 @@
     "logo": "/logos/university-of-huddersfield.gif",
     "logoSource": "commons",
     "rankings": {
-      "the": "451–500"
+      "the": "451–500",
+      "usnews": "1125"
     },
     "bestRank": 451,
     "wikidata": "Q3056815",
@@ -7917,7 +7924,8 @@
     "logo": "/logos/university-of-vaasa.ico",
     "logoSource": "site",
     "rankings": {
-      "the": "451–500"
+      "the": "451–500",
+      "usnews": "1158"
     },
     "bestRank": 451,
     "wikidata": "Q1724372",
@@ -7972,7 +7980,8 @@
     "logo": "/logos/wroclaw-medical-university.svg",
     "logoSource": "initials",
     "rankings": {
-      "the": "451–500"
+      "the": "451–500",
+      "usnews": "1127"
     },
     "bestRank": 451,
     "wikidata": "Q1916589",
@@ -8140,7 +8149,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "801–1000",
-      "arwu": "501–600"
+      "arwu": "501–600",
+      "usnews": "1332"
     },
     "bestRank": 501,
     "wikidata": "Q863813",
@@ -8194,7 +8204,8 @@
     "logo": "/logos/carl-von-ossietzky-universitat-oldenburg.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "arwu": "501–600"
+      "arwu": "501–600",
+      "usnews": "1096"
     },
     "bestRank": 501,
     "wikidata": "Q597758",
@@ -8267,7 +8278,8 @@
     "logo": "/logos/cyprus-university-of-technology.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1290"
     },
     "bestRank": 501,
     "wikidata": "Q1518320",
@@ -8321,7 +8333,8 @@
     "logo": "/logos/leuphana-university-of-luneburg.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1224"
     },
     "bestRank": 501,
     "wikidata": "Q505170",
@@ -8394,7 +8407,8 @@
     "logoSource": "initials",
     "rankings": {
       "the": "501–550",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1197"
     },
     "bestRank": 501,
     "wikidata": "Q2601879",
@@ -8430,7 +8444,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "601–650",
-      "arwu": "501–600"
+      "arwu": "501–600",
+      "usnews": "1090"
     },
     "bestRank": 501,
     "wikidata": "Q49211",
@@ -8447,7 +8462,8 @@
     "logo": "/logos/roskilde-university.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1167"
     },
     "bestRank": 501,
     "wikidata": "Q1542386",
@@ -8464,7 +8480,8 @@
     "logo": "/logos/stevens-institute-of-technology.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1158"
     },
     "bestRank": 501,
     "wikidata": "Q657222",
@@ -8742,7 +8759,8 @@
     "logo": "/logos/university-of-limerick.ico",
     "logoSource": "site",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1030"
     },
     "bestRank": 501,
     "wikidata": "Q573954",
@@ -8777,7 +8795,8 @@
     "logo": "/logos/university-of-maine.png",
     "logoSource": "site",
     "rankings": {
-      "arwu": "501–600"
+      "arwu": "501–600",
+      "usnews": "1254"
     },
     "bestRank": 501,
     "wikidata": "Q1307345",
@@ -8830,7 +8849,8 @@
     "logo": "/logos/university-of-nicosia.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1167"
     },
     "bestRank": 501,
     "wikidata": "Q338645",
@@ -8940,7 +8960,8 @@
     "logo": "/logos/university-of-siegen.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "501–550"
+      "the": "501–550",
+      "usnews": "1308"
     },
     "bestRank": 501,
     "wikidata": "Q504723",
@@ -8996,7 +9017,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "701–800",
-      "arwu": "501–600"
+      "arwu": "501–600",
+      "usnews": "1147"
     },
     "bestRank": 501,
     "wikidata": "Q2302319",
@@ -9157,7 +9179,8 @@
     "logo": "/logos/hamburg-university-of-technology.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "551–600"
+      "the": "551–600",
+      "usnews": "1410"
     },
     "bestRank": 551,
     "wikidata": "Q1060",
@@ -9174,7 +9197,8 @@
     "logo": "/logos/institut-d-etudes-politiques-de-paris.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "551–600"
+      "the": "551–600",
+      "usnews": "1015"
     },
     "bestRank": 551,
     "wikidata": "Q859363",
@@ -9248,7 +9272,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "551–600",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1266"
     },
     "bestRank": 551,
     "wikidata": "Q268411",
@@ -9265,7 +9290,8 @@
     "logo": "/logos/southern-cross-university.png",
     "logoSource": "site",
     "rankings": {
-      "the": "551–600"
+      "the": "551–600",
+      "usnews": "1033"
     },
     "bestRank": 551,
     "wikidata": "Q1278780",
@@ -9376,7 +9402,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "551–600",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1147"
     },
     "bestRank": 551,
     "wikidata": "Q1423677",
@@ -9412,7 +9439,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "551–600",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1174"
     },
     "bestRank": 551,
     "wikidata": "Q2065769",
@@ -9577,7 +9605,8 @@
     "logo": "/logos/coventry-university.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "601–650"
+      "the": "601–650",
+      "usnews": "1033"
     },
     "bestRank": 601,
     "wikidata": "Q1138080",
@@ -9670,7 +9699,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "601–650",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1049"
     },
     "bestRank": 601,
     "wikidata": "Q622137",
@@ -9705,7 +9735,8 @@
     "logo": "/logos/middlesex-university-london.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "601–650"
+      "the": "601–650",
+      "usnews": "1259"
     },
     "bestRank": 601,
     "wikidata": "Q1760791",
@@ -9760,7 +9791,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "601–650",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1070"
     },
     "bestRank": 601,
     "wikidata": "Q3272013",
@@ -9777,7 +9809,8 @@
     "logo": "/logos/paderborn-university.jpg",
     "logoSource": "commons",
     "rankings": {
-      "the": "601–650"
+      "the": "601–650",
+      "usnews": "1424"
     },
     "bestRank": 601,
     "wikidata": "Q679134",
@@ -9905,7 +9938,8 @@
     "logo": "/logos/university-of-augsburg.ico",
     "logoSource": "site",
     "rankings": {
-      "arwu": "601–700"
+      "arwu": "601–700",
+      "usnews": "1298"
     },
     "bestRank": 601,
     "wikidata": "Q616905",
@@ -9922,7 +9956,8 @@
     "logo": "/logos/university-of-bradford.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "601–650"
+      "the": "601–650",
+      "usnews": "1043"
     },
     "bestRank": 601,
     "wikidata": "Q954035",
@@ -9957,7 +9992,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "601–650",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1174"
     },
     "bestRank": 601,
     "wikidata": "Q2261128",
@@ -10105,7 +10141,8 @@
     "logo": "/logos/university-of-neuchatel.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "601–650"
+      "the": "601–650",
+      "usnews": "1388"
     },
     "bestRank": 601,
     "wikidata": "Q541548",
@@ -10422,7 +10459,8 @@
     "logo": "/logos/iscte-university-institute-of-lisbon.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "651–700"
+      "the": "651–700",
+      "usnews": "1359"
     },
     "bestRank": 651,
     "wikidata": "Q2886844",
@@ -10475,7 +10513,8 @@
     "logo": "/logos/orebro-university.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "651–700"
+      "the": "651–700",
+      "usnews": "1021"
     },
     "bestRank": 651,
     "wikidata": "Q2002420",
@@ -10512,7 +10551,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "651–700",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1002"
     },
     "bestRank": 651,
     "wikidata": "Q734324",
@@ -10548,7 +10588,8 @@
     "logo": "/logos/university-of-denver.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "651–700"
+      "the": "651–700",
+      "usnews": "1105"
     },
     "bestRank": 651,
     "wikidata": "Q519427",
@@ -10787,7 +10828,8 @@
     "logo": "/logos/aberystwyth-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1298"
     },
     "bestRank": 701,
     "wikidata": "Q319761",
@@ -10842,7 +10884,8 @@
     "logo": "/logos/augusta-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1061"
     },
     "bestRank": 701,
     "wikidata": "Q5547686",
@@ -10859,7 +10902,8 @@
     "logo": "/logos/de-montfort-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1081"
     },
     "bestRank": 701,
     "wikidata": "Q3551402",
@@ -10894,7 +10938,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "801–1000",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1238"
     },
     "bestRank": 701,
     "wikidata": "Q429863",
@@ -10911,7 +10956,8 @@
     "logo": "/logos/jonkoping-university.jpg",
     "logoSource": "commons",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1484"
     },
     "bestRank": 701,
     "wikidata": "Q2496060",
@@ -10929,7 +10975,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1015"
     },
     "bestRank": 701,
     "wikidata": "Q1473615",
@@ -10946,7 +10993,8 @@
     "logo": "/logos/lincoln-university.jpg",
     "logoSource": "commons",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1384"
     },
     "bestRank": 701,
     "wikidata": "Q1048626",
@@ -10963,7 +11011,8 @@
     "logo": "/logos/london-south-bank-university.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1147"
     },
     "bestRank": 701,
     "wikidata": "Q289348",
@@ -10998,7 +11047,8 @@
     "logo": "/logos/obuda-university.jpg",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1101"
     },
     "bestRank": 701,
     "wikidata": "Q1412435",
@@ -11016,7 +11066,8 @@
     "logoSource": "initials",
     "rankings": {
       "the": "801–1000",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1081"
     },
     "bestRank": 701,
     "wikidata": "Q1474100",
@@ -11033,7 +11084,8 @@
     "logo": "/logos/oxford-brookes-university.png",
     "logoSource": "site",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1174"
     },
     "bestRank": 701,
     "wikidata": "Q132478",
@@ -11102,7 +11154,8 @@
     "logo": "/logos/suny-downstate-health-sciences-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1410"
     },
     "bestRank": 701,
     "wikidata": "Q3246712",
@@ -11119,7 +11172,8 @@
     "logo": "/logos/teesside-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1224"
     },
     "bestRank": 701,
     "wikidata": "Q3695910",
@@ -11137,7 +11191,8 @@
     "logoSource": "site",
     "rankings": {
       "the": "701–800",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1049"
     },
     "bestRank": 701,
     "wikidata": "Q611723",
@@ -11193,7 +11248,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "701–800",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1112"
     },
     "bestRank": 701,
     "wikidata": "Q1285262",
@@ -11211,7 +11267,8 @@
     "logoSource": "site",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1224"
     },
     "bestRank": 701,
     "wikidata": "Q1538727",
@@ -11228,7 +11285,8 @@
     "logo": "/logos/university-of-beira-interior.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1380"
     },
     "bestRank": 701,
     "wikidata": "Q846725",
@@ -11245,7 +11303,8 @@
     "logo": "/logos/university-of-brighton.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1049"
     },
     "bestRank": 701,
     "wikidata": "Q3056813",
@@ -11262,7 +11321,8 @@
     "logo": "/logos/university-of-extremadura.jpg",
     "logoSource": "commons",
     "rankings": {
-      "arwu": "701–800"
+      "arwu": "701–800",
+      "usnews": "1359"
     },
     "bestRank": 701,
     "wikidata": "Q729391",
@@ -11279,7 +11339,8 @@
     "logo": "/logos/university-of-insubria.ico",
     "logoSource": "site",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1132"
     },
     "bestRank": 701,
     "wikidata": "Q1309998",
@@ -11297,7 +11358,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "701–800",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1246"
     },
     "bestRank": 701,
     "wikidata": "Q1494671",
@@ -11351,7 +11413,8 @@
     "logo": "/logos/university-of-mons.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1142"
     },
     "bestRank": 701,
     "wikidata": "Q1742161",
@@ -11387,7 +11450,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "701–800",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1009"
     },
     "bestRank": 701,
     "wikidata": "Q1112515",
@@ -11405,7 +11469,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "701–800",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1233"
     },
     "bestRank": 701,
     "wikidata": "Q27265",
@@ -11422,7 +11487,8 @@
     "logo": "/logos/university-of-tuscia.jpg",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "701–800"
+      "the": "701–800",
+      "usnews": "1495"
     },
     "bestRank": 701,
     "wikidata": "Q1780458",
@@ -11458,7 +11524,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "701–800",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1449"
     },
     "bestRank": 701,
     "wikidata": "Q195046",
@@ -11655,7 +11722,8 @@
     "logo": "/logos/birmingham-city-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1351"
     },
     "bestRank": 801,
     "wikidata": "Q3547145",
@@ -11743,7 +11811,8 @@
     "logo": "/logos/catholic-university-of-america.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1101"
     },
     "bestRank": 801,
     "wikidata": "Q179036",
@@ -11831,7 +11900,8 @@
     "logo": "/logos/glasgow-caledonian-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1322"
     },
     "bestRank": 801,
     "wikidata": "Q1353139",
@@ -11917,7 +11987,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1358"
     },
     "bestRank": 801,
     "wikidata": "Q29718",
@@ -11968,7 +12039,8 @@
     "logo": "/logos/marie-and-louis-pasteur-university.png",
     "logoSource": "site",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1043"
     },
     "bestRank": 801,
     "wikidata": "Q829449",
@@ -11985,7 +12057,8 @@
     "logo": "/logos/medical-university-of-lodz.svg",
     "logoSource": "initials",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1238"
     },
     "bestRank": 801,
     "wikidata": "Q495957",
@@ -12003,7 +12076,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1002"
     },
     "bestRank": 801,
     "wikidata": "Q1861687",
@@ -12037,7 +12111,8 @@
     "logo": "/logos/norwegian-university-of-life-sciences.png",
     "logoSource": "site",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1043"
     },
     "bestRank": 801,
     "wikidata": "Q1725075",
@@ -12054,7 +12129,8 @@
     "logo": "/logos/ontario-tech-university.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1435"
     },
     "bestRank": 801,
     "wikidata": "Q2495899",
@@ -12105,7 +12181,8 @@
     "logo": "/logos/parthenope-university-of-naples.svg",
     "logoSource": "initials",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1216"
     },
     "bestRank": 801,
     "wikidata": "Q3551650",
@@ -12122,7 +12199,8 @@
     "logo": "/logos/portland-state-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1338"
     },
     "bestRank": 801,
     "wikidata": "Q1771717",
@@ -12139,7 +12217,8 @@
     "logo": "/logos/ramon-llull-university.svg",
     "logoSource": "initials",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1061"
     },
     "bestRank": 801,
     "wikidata": "Q24576",
@@ -12207,7 +12286,8 @@
     "logo": "/logos/sheffield-hallam-university.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1254"
     },
     "bestRank": 801,
     "wikidata": "Q1752117",
@@ -12242,7 +12322,8 @@
     "logo": "/logos/tallinn-university-of-technology.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1127"
     },
     "bestRank": 801,
     "wikidata": "Q604487",
@@ -12259,7 +12340,8 @@
     "logo": "/logos/the-open-university.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1056"
     },
     "bestRank": 801,
     "wikidata": "Q2413375",
@@ -12276,7 +12358,8 @@
     "logo": "/logos/the-university-of-notre-dame-australia.svg",
     "logoSource": "initials",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1429"
     },
     "bestRank": 801,
     "wikidata": "Q1887921",
@@ -12293,7 +12376,8 @@
     "logo": "/logos/universidad-europea-de-madrid.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1284"
     },
     "bestRank": 801,
     "wikidata": "Q2290716",
@@ -12310,7 +12394,8 @@
     "logo": "/logos/universidade-catolica-portuguesa.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1112"
     },
     "bestRank": 801,
     "wikidata": "Q970751",
@@ -12328,7 +12413,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "801–1000",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1021"
     },
     "bestRank": 801,
     "wikidata": "Q1814503",
@@ -12346,7 +12432,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "801–1000",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1075"
     },
     "bestRank": 801,
     "wikidata": "Q1243904",
@@ -12381,7 +12468,8 @@
     "logo": "/logos/university-of-derby.png",
     "logoSource": "site",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1481"
     },
     "bestRank": 801,
     "wikidata": "Q3183295",
@@ -12415,7 +12503,8 @@
     "logo": "/logos/university-of-foggia.png",
     "logoSource": "site",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1192"
     },
     "bestRank": 801,
     "wikidata": "Q617446",
@@ -12432,7 +12521,8 @@
     "logo": "/logos/university-of-hradec-kralove.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1153"
     },
     "bestRank": 801,
     "wikidata": "Q1712507",
@@ -12449,7 +12539,8 @@
     "logo": "/logos/university-of-jaen.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1449"
     },
     "bestRank": 801,
     "wikidata": "Q573144",
@@ -12466,7 +12557,8 @@
     "logo": "/logos/university-of-kassel.png",
     "logoSource": "commons",
     "rankings": {
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1138"
     },
     "bestRank": 801,
     "wikidata": "Q833822",
@@ -12483,7 +12575,8 @@
     "logo": "/logos/university-of-lleida.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1375"
     },
     "bestRank": 801,
     "wikidata": "Q1235594",
@@ -12554,7 +12647,8 @@
     "logo": "/logos/university-of-montana.png",
     "logoSource": "wikipedia",
     "rankings": {
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1002"
     },
     "bestRank": 801,
     "wikidata": "Q2302336",
@@ -12571,7 +12665,8 @@
     "logo": "/logos/university-of-namur.jpg",
     "logoSource": "wikipedia",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1500"
     },
     "bestRank": 801,
     "wikidata": "Q1391755",
@@ -12606,7 +12701,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1049"
     },
     "bestRank": 801,
     "wikidata": "Q2303432",
@@ -12641,7 +12737,8 @@
     "logo": "/logos/university-of-picardie-jules-verne.png",
     "logoSource": "commons",
     "rankings": {
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1224"
     },
     "bestRank": 801,
     "wikidata": "Q947747",
@@ -12659,7 +12756,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "801–1000",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1075"
     },
     "bestRank": 801,
     "wikidata": "Q1235561",
@@ -12677,7 +12775,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "801–900"
+      "arwu": "801–900",
+      "usnews": "1254"
     },
     "bestRank": 801,
     "wikidata": "Q3104287",
@@ -12768,7 +12867,8 @@
     "logo": "/logos/university-of-salford.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1393"
     },
     "bestRank": 801,
     "wikidata": "Q2738622",
@@ -12889,7 +12989,8 @@
     "logo": "/logos/zhaw-zurich-university-of-applied-sciences.png",
     "logoSource": "commons",
     "rankings": {
-      "the": "801–1000"
+      "the": "801–1000",
+      "usnews": "1375"
     },
     "bestRank": 801,
     "wikidata": "Q2605554",
@@ -13083,7 +13184,8 @@
     "logo": "/logos/michigan-technological-university.png",
     "logoSource": "commons",
     "rankings": {
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1061"
     },
     "bestRank": 901,
     "wikidata": "Q12432",
@@ -13101,7 +13203,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1201–1400",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1112"
     },
     "bestRank": 901,
     "wikidata": "Q1752712",
@@ -13118,7 +13221,8 @@
     "logo": "/logos/north-dakota-state-university.png",
     "logoSource": "commons",
     "rankings": {
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1250"
     },
     "bestRank": 901,
     "wikidata": "Q2000624",
@@ -13136,7 +13240,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1401–1600",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1259"
     },
     "bestRank": 901,
     "wikidata": "Q2000629",
@@ -13154,7 +13259,8 @@
     "logoSource": "site",
     "rankings": {
       "the": "1601–1800",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1090"
     },
     "bestRank": 901,
     "wikidata": "Q841581",
@@ -13172,7 +13278,8 @@
     "logoSource": "site",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1061"
     },
     "bestRank": 901,
     "wikidata": "Q2496158",
@@ -13209,7 +13316,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1001–1200",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1105"
     },
     "bestRank": 901,
     "wikidata": "Q941806",
@@ -13227,7 +13335,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1401–1600",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1013"
     },
     "bestRank": 901,
     "wikidata": "Q661056",
@@ -13263,7 +13372,8 @@
     "logoSource": "commons",
     "rankings": {
       "the": "1201–1400",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1127"
     },
     "bestRank": 901,
     "wikidata": "Q768224",
@@ -13281,7 +13391,8 @@
     "logoSource": "wikipedia",
     "rankings": {
       "the": "1401–1600",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1158"
     },
     "bestRank": 901,
     "wikidata": "Q1718656",
@@ -13299,7 +13410,8 @@
     "logoSource": "site",
     "rankings": {
       "the": "1401–1600",
-      "arwu": "901–1000"
+      "arwu": "901–1000",
+      "usnews": "1210"
     },
     "bestRank": 901,
     "wikidata": "Q522109",
@@ -13479,6 +13591,2923 @@
     "wikidata": "Q1811146",
     "ror": "03e10x626",
     "website": "https://www.uib.cat/"
+  },
+  {
+    "id": "cardiff-metropolitan-university",
+    "name": "Cardiff Metropolitan University",
+    "city": "Cardiff",
+    "countryIso3": "GBR",
+    "lat": 51.4843,
+    "lng": -3.1649,
+    "logo": "/logos/cardiff-metropolitan-university.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q5038449",
+    "ror": "00bqvf857",
+    "website": "https://www.cardiffmet.ac.uk"
+  },
+  {
+    "id": "clark-university",
+    "name": "Clark University",
+    "city": "Worcester, MA",
+    "countryIso3": "USA",
+    "lat": 42.25098,
+    "lng": -71.82317,
+    "logo": "/logos/clark-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1095773",
+    "ror": "04123ky43",
+    "website": "https://www.clarku.edu/"
+  },
+  {
+    "id": "clausthal-university-of-technology",
+    "name": "Clausthal University of Technology",
+    "city": "Clausthal-Zellerfeld",
+    "countryIso3": "DEU",
+    "lat": 51.80472,
+    "lng": 10.33444,
+    "logo": "/logos/clausthal-university-of-technology.gif",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q447354",
+    "ror": "04qb8nc58",
+    "website": "https://www.tu-clausthal.de"
+  },
+  {
+    "id": "corvinus-university-of-budapest",
+    "name": "Corvinus University of Budapest",
+    "city": "Budapest",
+    "countryIso3": "HUN",
+    "lat": 47.48611,
+    "lng": 19.05806,
+    "logo": "/logos/corvinus-university-of-budapest.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q851164",
+    "ror": "01vxfm326",
+    "website": "https://www.uni-corvinus.hu"
+  },
+  {
+    "id": "ecole-nationale-veterinaire-d-alfort",
+    "name": "École Nationale Vétérinaire d'Alfort",
+    "city": "Maisons-Alfort",
+    "countryIso3": "FRA",
+    "lat": 48.81171,
+    "lng": 2.43945,
+    "logo": "/logos/ecole-nationale-veterinaire-d-alfort.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q273600",
+    "ror": "04k031t90",
+    "website": "https://www.vet-alfort.fr/"
+  },
+  {
+    "id": "edge-hill-university",
+    "name": "Edge Hill University",
+    "city": "Ormskirk",
+    "countryIso3": "GBR",
+    "lat": 53.55962,
+    "lng": -2.87384,
+    "logo": "/logos/edge-hill-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q937482",
+    "ror": "028ndzd53",
+    "website": "https://www.edgehill.ac.uk"
+  },
+  {
+    "id": "florida-agricultural-and-mechanical-university",
+    "name": "Florida Agricultural and Mechanical University",
+    "city": "Tallahassee, FL",
+    "countryIso3": "USA",
+    "lat": 30.4178,
+    "lng": -84.2845,
+    "logo": "/logos/florida-agricultural-and-mechanical-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1430048",
+    "ror": "00c4wc133",
+    "website": "https://www.famu.edu"
+  },
+  {
+    "id": "gdansk-medical-university",
+    "name": "Gdańsk Medical University",
+    "city": "Gdansk",
+    "countryIso3": "POL",
+    "lat": 54.36611,
+    "lng": 18.63056,
+    "logo": "/logos/gdansk-medical-university.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1147"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q5529378",
+    "ror": "019sbgd69",
+    "website": "https://gumed.edu.pl/"
+  },
+  {
+    "id": "howard-university",
+    "name": "Howard University",
+    "city": "Washington, DC",
+    "countryIso3": "USA",
+    "lat": 38.92167,
+    "lng": -77.02,
+    "logo": "/logos/howard-university.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1009"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1068752",
+    "ror": "05gt1vc06",
+    "website": "https://howard.edu/"
+  },
+  {
+    "id": "iuliu-hatieganu-university-of-medicine-and-pharmacy",
+    "name": "Iuliu Hațieganu University of Medicine and Pharmacy",
+    "city": "Cluj-Napoca",
+    "countryIso3": "ROU",
+    "lat": 46.76206,
+    "lng": 23.5836,
+    "logo": "/logos/iuliu-hatieganu-university-of-medicine-and-pharmacy.svg",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1141880",
+    "ror": "051h0cw83",
+    "website": "https://umfcluj.ro"
+  },
+  {
+    "id": "kaunas-university-of-technology",
+    "name": "Kaunas University of Technology",
+    "city": "Kaunas",
+    "countryIso3": "LTU",
+    "lat": 54.90156,
+    "lng": 23.90909,
+    "logo": "/logos/kaunas-university-of-technology.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q625158",
+    "ror": "01me6gb93",
+    "website": "https://en.ktu.edu"
+  },
+  {
+    "id": "kingston-university-london",
+    "name": "Kingston University London",
+    "city": "London",
+    "countryIso3": "GBR",
+    "lat": 51.4035,
+    "lng": -0.3039,
+    "logo": "/logos/kingston-university-london.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q2503809",
+    "ror": "05bbqza97",
+    "website": "https://www.kingston.ac.uk"
+  },
+  {
+    "id": "lithuanian-university-of-health-sciences",
+    "name": "Lithuanian University of Health Sciences",
+    "city": "Kaunas",
+    "countryIso3": "LTU",
+    "lat": 54.90272,
+    "lng": 23.90961,
+    "logo": "/logos/lithuanian-university-of-health-sciences.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q2092640",
+    "ror": "0069bkg23",
+    "website": "https://lsmu.lt"
+  },
+  {
+    "id": "medical-university-of-warsaw",
+    "name": "Medical University of Warsaw",
+    "city": "Warsaw",
+    "countryIso3": "POL",
+    "lat": 52.20588,
+    "lng": 20.98554,
+    "logo": "/logos/medical-university-of-warsaw.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1174"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q496351",
+    "ror": "04p2y4s44",
+    "website": "https://www.wum.edu.pl"
+  },
+  {
+    "id": "northern-illinois-university",
+    "name": "Northern Illinois University",
+    "city": "DeKalb, IL",
+    "countryIso3": "USA",
+    "lat": 41.93389,
+    "lng": -88.77778,
+    "logo": "/logos/northern-illinois-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1266"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1191344",
+    "ror": "012wxa772",
+    "website": "https://www.niu.edu"
+  },
+  {
+    "id": "nova-southeastern-university",
+    "name": "Nova Southeastern University",
+    "city": "Fort Lauderdale, FL",
+    "countryIso3": "USA",
+    "lat": 25.9882,
+    "lng": -80.30106,
+    "logo": "/logos/nova-southeastern-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1490"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1798499",
+    "ror": "042bbge36",
+    "website": "https://nova.edu/"
+  },
+  {
+    "id": "silesian-university-of-technology",
+    "name": "Silesian University of Technology",
+    "city": "Gliwice",
+    "countryIso3": "POL",
+    "lat": 50.29078,
+    "lng": 18.67492,
+    "logo": "/logos/silesian-university-of-technology.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1070"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1424978",
+    "ror": "02dyjk442",
+    "website": "https://www.polsl.pl"
+  },
+  {
+    "id": "tallinn-university",
+    "name": "Tallinn University",
+    "city": "Tallinn",
+    "countryIso3": "EST",
+    "lat": 59.43696,
+    "lng": 24.75353,
+    "logo": "/logos/tallinn-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1257946",
+    "ror": "05mey9k78",
+    "website": "https://www.tlu.ee"
+  },
+  {
+    "id": "technological-university-dublin",
+    "name": "Technological University Dublin",
+    "city": "Dublin",
+    "countryIso3": "IRL",
+    "lat": 53.35478,
+    "lng": -6.27919,
+    "logo": "/logos/technological-university-dublin.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q55619051",
+    "ror": "04t0qbt32",
+    "website": "https://www.tudublin.ie/"
+  },
+  {
+    "id": "universita-di-camerino",
+    "name": "Università di Camerino",
+    "city": "Camerino",
+    "countryIso3": "ITA",
+    "lat": 43.13589,
+    "lng": 13.06856,
+    "logo": "/logos/universita-di-camerino.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1351"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q676817",
+    "ror": "0005w8d69",
+    "website": "https://www.unicam.it"
+  },
+  {
+    "id": "universite-de-bretagne-occidentale",
+    "name": "Université de Bretagne Occidentale",
+    "city": "Brest",
+    "countryIso3": "FRA",
+    "lat": 48.39029,
+    "lng": -4.48628,
+    "logo": "/logos/universite-de-bretagne-occidentale.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1238"
+    },
+    "bestRank": 1001,
+    "wikidata": null,
+    "ror": "0372th171",
+    "website": "https://www.univ-brest.fr"
+  },
+  {
+    "id": "university-north",
+    "name": "University North",
+    "city": "Koprivnica",
+    "countryIso3": "HRV",
+    "lat": 46.17421,
+    "lng": 16.84252,
+    "logo": "/logos/university-north.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q57978195",
+    "ror": "01afbkc02",
+    "website": "https://www.unin.hr"
+  },
+  {
+    "id": "university-of-algarve",
+    "name": "University of Algarve",
+    "city": "Faro",
+    "countryIso3": "PRT",
+    "lat": 37.0224,
+    "lng": -7.92764,
+    "logo": "/logos/university-of-algarve.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1972136",
+    "ror": "014g34x36",
+    "website": "https://www.ualg.pt"
+  },
+  {
+    "id": "university-of-cordoba",
+    "name": "University of Córdoba",
+    "city": "Córdoba",
+    "countryIso3": "ESP",
+    "lat": 37.8847,
+    "lng": -4.78833,
+    "logo": "/logos/university-of-cordoba.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1090"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q734010",
+    "ror": "05yc77b46",
+    "website": "https://www.uco.es"
+  },
+  {
+    "id": "university-of-gloucestershire",
+    "name": "University of Gloucestershire",
+    "city": "Cheltenham",
+    "countryIso3": "GBR",
+    "lat": 51.8879,
+    "lng": -2.0888,
+    "logo": "/logos/university-of-gloucestershire.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1816872",
+    "ror": "00wygct11",
+    "website": "https://www.glos.ac.uk"
+  },
+  {
+    "id": "university-of-lancashire",
+    "name": "University of Lancashire",
+    "city": "Preston",
+    "countryIso3": "GBR",
+    "lat": 53.763,
+    "lng": -2.7074,
+    "logo": "/logos/university-of-lancashire.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1500"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1857773",
+    "ror": "010jbqd54",
+    "website": "https://www.lancashire.ac.uk"
+  },
+  {
+    "id": "university-of-latvia",
+    "name": "University of Latvia",
+    "city": "Riga",
+    "countryIso3": "LVA",
+    "lat": 56.95056,
+    "lng": 24.11611,
+    "logo": "/logos/university-of-latvia.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1393"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q498407",
+    "ror": "05g3mes96",
+    "website": "https://www.lu.lv"
+  },
+  {
+    "id": "university-of-medicine-and-pharmacy-of-craiova",
+    "name": "University of Medicine and Pharmacy of Craiova",
+    "city": "Craiova",
+    "countryIso3": "ROU",
+    "lat": 44.3055,
+    "lng": 23.7942,
+    "logo": "/logos/university-of-medicine-and-pharmacy-of-craiova.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1468"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q636048",
+    "ror": "031d5vw30",
+    "website": "https://www.umfcv.ro/"
+  },
+  {
+    "id": "university-of-memphis",
+    "name": "University of Memphis",
+    "city": "Memphis, TN",
+    "countryIso3": "USA",
+    "lat": 35.11889,
+    "lng": -89.93722,
+    "logo": "/logos/university-of-memphis.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1435"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q2094177",
+    "ror": "01cq23130",
+    "website": "https://www.memphis.edu"
+  },
+  {
+    "id": "university-of-pecs",
+    "name": "University of Pécs",
+    "city": "Pécs",
+    "countryIso3": "HUN",
+    "lat": 46.07418,
+    "lng": 18.23772,
+    "logo": "/logos/university-of-pecs.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1332"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1187444",
+    "ror": "037b5pv06",
+    "website": "https://pte.hu"
+  },
+  {
+    "id": "university-of-piraeus",
+    "name": "University of Piraeus",
+    "city": "Piraeus",
+    "countryIso3": "GRC",
+    "lat": 37.94169,
+    "lng": 23.65303,
+    "logo": "/logos/university-of-piraeus.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q550263",
+    "ror": "02qs84g94",
+    "website": "https://unipi.gr"
+  },
+  {
+    "id": "university-of-sannio",
+    "name": "University of Sannio",
+    "city": "Benevento",
+    "countryIso3": "ITA",
+    "lat": 41.12737,
+    "lng": 14.78141,
+    "logo": "/logos/university-of-sannio.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1424"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q3551769",
+    "ror": "04vc81p87",
+    "website": "https://unisannio.it"
+  },
+  {
+    "id": "university-of-sassari",
+    "name": "University of Sassari",
+    "city": "Sassari",
+    "countryIso3": "ITA",
+    "lat": 40.7248,
+    "lng": 8.55975,
+    "logo": "/logos/university-of-sassari.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1266"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q532822",
+    "ror": "01bnjbv91",
+    "website": "https://www.uniss.it"
+  },
+  {
+    "id": "university-of-technology-of-compiegne",
+    "name": "University of Technology of Compiègne",
+    "city": "Compiègne",
+    "countryIso3": "FRA",
+    "lat": 49.40027,
+    "lng": 2.79977,
+    "logo": "/logos/university-of-technology-of-compiegne.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q622906",
+    "ror": "04y5kwa70",
+    "website": "https://www.utc.fr"
+  },
+  {
+    "id": "university-of-the-aegean",
+    "name": "University of the Aegean",
+    "city": "Mytilene",
+    "countryIso3": "GRC",
+    "lat": 39.08512,
+    "lng": 26.56679,
+    "logo": "/logos/university-of-the-aegean.gif",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q593556",
+    "ror": "03zsp3p94",
+    "website": "https://www.aegean.gr"
+  },
+  {
+    "id": "university-of-the-azores",
+    "name": "University of the Azores",
+    "city": "Ponta Delgada",
+    "countryIso3": "PRT",
+    "lat": 37.74583,
+    "lng": -25.66389,
+    "logo": "/logos/university-of-the-azores.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1461089",
+    "ror": "04276xd64",
+    "website": "https://www.uac.pt"
+  },
+  {
+    "id": "university-of-thessaly",
+    "name": "University of Thessaly",
+    "city": "Volos",
+    "countryIso3": "GRC",
+    "lat": 39.35768,
+    "lng": 22.94843,
+    "logo": "/logos/university-of-thessaly.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1021"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1471684",
+    "ror": "04v4g9h31",
+    "website": "https://www.uth.gr"
+  },
+  {
+    "id": "university-of-tours",
+    "name": "University of Tours",
+    "city": "Tours",
+    "countryIso3": "FRA",
+    "lat": 47.35633,
+    "lng": 0.70312,
+    "logo": "/logos/university-of-tours.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1001–1200",
+      "usnews": "1457"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q494335",
+    "ror": "02wwzvj46",
+    "website": "https://www.univ-tours.fr"
+  },
+  {
+    "id": "university-of-vic-central-university-of-catalonia",
+    "name": "University of Vic - Central University of Catalonia",
+    "city": "Vic",
+    "countryIso3": "ESP",
+    "lat": 41.9338,
+    "lng": 2.24719,
+    "logo": "/logos/university-of-vic-central-university-of-catalonia.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q935460",
+    "ror": "006zjws59",
+    "website": "https://uvic-ucc.cat/"
+  },
+  {
+    "id": "vsb-technical-university-of-ostrava",
+    "name": "VSB - Technical University of Ostrava",
+    "city": "Ostrava",
+    "countryIso3": "CZE",
+    "lat": 49.83465,
+    "lng": 18.28204,
+    "logo": "/logos/vsb-technical-university-of-ostrava.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q1247543",
+    "ror": "05x8mcb75",
+    "website": "https://www.vsb.cz"
+  },
+  {
+    "id": "york-st-john-university",
+    "name": "York St John University",
+    "city": "York",
+    "countryIso3": "GBR",
+    "lat": 53.96491,
+    "lng": -1.0801,
+    "logo": "/logos/york-st-john-university.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1001–1200"
+    },
+    "bestRank": 1001,
+    "wikidata": "Q8055565",
+    "ror": "00z5fkj61",
+    "website": "http://www.yorksj.ac.uk/"
+  },
+  {
+    "id": "california-state-university-los-angeles",
+    "name": "California State University Los Angeles",
+    "city": "Los Angeles, CA",
+    "countryIso3": "USA",
+    "lat": 34.06667,
+    "lng": -118.16778,
+    "logo": "/logos/california-state-university-los-angeles.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1013"
+    },
+    "bestRank": 1013,
+    "wikidata": "Q1026932",
+    "ror": "0294hxs80",
+    "website": "https://www.calstatela.edu"
+  },
+  {
+    "id": "university-of-st-gallen",
+    "name": "University of St.Gallen",
+    "city": "Saint Gallen",
+    "countryIso3": "CHE",
+    "lat": 47.43167,
+    "lng": 9.37472,
+    "logo": "/logos/university-of-st-gallen.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1030"
+    },
+    "bestRank": 1030,
+    "wikidata": "Q673354",
+    "ror": "0561a3s31",
+    "website": "https://www.unisg.ch/"
+  },
+  {
+    "id": "western-norway-university-of-applied-sciences",
+    "name": "Western Norway University of Applied Sciences",
+    "city": "Bergen",
+    "countryIso3": "NOR",
+    "lat": 60.39299,
+    "lng": 5.32415,
+    "logo": "/logos/western-norway-university-of-applied-sciences.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1033"
+    },
+    "bestRank": 1033,
+    "wikidata": null,
+    "ror": "05phns765",
+    "website": "https://www.hvl.no/"
+  },
+  {
+    "id": "university-of-split",
+    "name": "University of Split",
+    "city": "Split",
+    "countryIso3": "HRV",
+    "lat": 43.51096,
+    "lng": 16.46815,
+    "logo": "/logos/university-of-split.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600",
+      "usnews": "1049"
+    },
+    "bestRank": 1049,
+    "wikidata": "Q609301",
+    "ror": "00m31ft63",
+    "website": "https://www.unist.hr"
+  },
+  {
+    "id": "vienna-university-of-economics-and-business",
+    "name": "Vienna University of Economics and Business",
+    "city": "Vienna",
+    "countryIso3": "AUT",
+    "lat": 48.2141,
+    "lng": 16.4082,
+    "logo": "/logos/vienna-university-of-economics-and-business.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1056"
+    },
+    "bestRank": 1056,
+    "wikidata": "Q278044",
+    "ror": "03yn8s215",
+    "website": "https://www.wu.ac.at"
+  },
+  {
+    "id": "paracelsus-medical-university",
+    "name": "Paracelsus Medical University",
+    "city": "Salzburg",
+    "countryIso3": "AUT",
+    "lat": 47.8092,
+    "lng": 13.0331,
+    "logo": "/logos/paracelsus-medical-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1070"
+    },
+    "bestRank": 1070,
+    "wikidata": "Q1476364",
+    "ror": "03z3mg085",
+    "website": "http://www.pmu.ac.at/"
+  },
+  {
+    "id": "brno-university-of-technology",
+    "name": "Brno University of Technology",
+    "city": "Brno",
+    "countryIso3": "CZE",
+    "lat": 49.20154,
+    "lng": 16.60361,
+    "logo": "/logos/brno-university-of-technology.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1075"
+    },
+    "bestRank": 1075,
+    "wikidata": "Q1122171",
+    "ror": "03613d656",
+    "website": "https://www.vut.cz"
+  },
+  {
+    "id": "university-of-south-bohemia-in-ceske-budejovice",
+    "name": "University of South Bohemia in České Budějovice",
+    "city": "České Budějovice",
+    "countryIso3": "CZE",
+    "lat": 48.97868,
+    "lng": 14.44851,
+    "logo": "/logos/university-of-south-bohemia-in-ceske-budejovice.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1075"
+    },
+    "bestRank": 1075,
+    "wikidata": "Q1428711",
+    "ror": "033n3pw66",
+    "website": "https://www.jcu.cz"
+  },
+  {
+    "id": "university-of-caen-normandy",
+    "name": "University of Caen Normandy",
+    "city": "Caen",
+    "countryIso3": "FRA",
+    "lat": 49.19282,
+    "lng": -0.36384,
+    "logo": "/logos/university-of-caen-normandy.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1081"
+    },
+    "bestRank": 1081,
+    "wikidata": "Q568554",
+    "ror": "051kpcy16",
+    "website": "https://www.unicaen.fr"
+  },
+  {
+    "id": "suny-upstate-medical-university",
+    "name": "SUNY Upstate Medical University",
+    "city": "Syracuse, NY",
+    "countryIso3": "USA",
+    "lat": 43.0414,
+    "lng": -76.1397,
+    "logo": "/logos/suny-upstate-medical-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1096"
+    },
+    "bestRank": 1096,
+    "wikidata": "Q3297997",
+    "ror": "040kfrw16",
+    "website": "http://www.upstate.edu/"
+  },
+  {
+    "id": "transilvania-university-of-brasov",
+    "name": "Transilvania University of Brașov",
+    "city": "Brasov",
+    "countryIso3": "ROU",
+    "lat": 45.64519,
+    "lng": 25.58911,
+    "logo": "/logos/transilvania-university-of-brasov.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1105"
+    },
+    "bestRank": 1105,
+    "wikidata": "Q1475400",
+    "ror": "01cg9ws23",
+    "website": "https://www.unitbv.ro"
+  },
+  {
+    "id": "universitatea-nationala-de-stiinta-si-tehnologie-politehnica-bucuresti",
+    "name": "Universitatea Națională de Știință și Tehnologie Politehnica București",
+    "city": "Bucharest",
+    "countryIso3": "ROU",
+    "lat": 44.43833,
+    "lng": 26.05139,
+    "logo": "/logos/universitatea-nationala-de-stiinta-si-tehnologie-politehnica-bucuresti.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1136"
+    },
+    "bestRank": 1136,
+    "wikidata": "Q1465448",
+    "ror": "0558j5q12",
+    "website": "https://upb.ro"
+  },
+  {
+    "id": "gustave-eiffel-university",
+    "name": "Gustave Eiffel University",
+    "city": "Champs-sur-Marne",
+    "countryIso3": "FRA",
+    "lat": 48.83918,
+    "lng": 2.58751,
+    "logo": "/logos/gustave-eiffel-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1142"
+    },
+    "bestRank": 1142,
+    "wikidata": "Q65153823",
+    "ror": "03x42jk29",
+    "website": "https://www.univ-gustave-eiffel.fr/"
+  },
+  {
+    "id": "the-university-of-texas-rio-grande-valley",
+    "name": "The University of Texas Rio Grande Valley",
+    "city": "Edinburg, TX",
+    "countryIso3": "USA",
+    "lat": 26.30455,
+    "lng": -98.17417,
+    "logo": "/logos/the-university-of-texas-rio-grande-valley.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1153"
+    },
+    "bestRank": 1153,
+    "wikidata": "Q17028121",
+    "ror": "02p5xjf12",
+    "website": "https://www.utrgv.edu/"
+  },
+  {
+    "id": "magna-graecia-university",
+    "name": "Magna Graecia University",
+    "city": "Catanzaro",
+    "countryIso3": "ITA",
+    "lat": 38.8675,
+    "lng": 16.57306,
+    "logo": "/logos/magna-graecia-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1167"
+    },
+    "bestRank": 1167,
+    "wikidata": "Q266537",
+    "ror": "0530bdk91",
+    "website": "https://web.unicz.it"
+  },
+  {
+    "id": "marquette-university",
+    "name": "Marquette University",
+    "city": "Milwaukee, WI",
+    "countryIso3": "USA",
+    "lat": 43.03917,
+    "lng": -87.9325,
+    "logo": "/logos/marquette-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1167"
+    },
+    "bestRank": 1167,
+    "wikidata": "Q188370",
+    "ror": "04gr4te78",
+    "website": "https://www.marquette.edu"
+  },
+  {
+    "id": "universite-de-rouen-normandie",
+    "name": "Université de Rouen Normandie",
+    "city": "Rouen",
+    "countryIso3": "FRA",
+    "lat": 49.46,
+    "lng": 1.067,
+    "logo": "/logos/universite-de-rouen-normandie.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600",
+      "usnews": "1174"
+    },
+    "bestRank": 1174,
+    "wikidata": "Q494247",
+    "ror": "03nhjew95",
+    "website": "https://www.univ-rouen.fr"
+  },
+  {
+    "id": "east-carolina-university",
+    "name": "East Carolina University",
+    "city": "Greenville, NC",
+    "countryIso3": "USA",
+    "lat": 35.6075,
+    "lng": -77.37,
+    "logo": "/logos/east-carolina-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1183"
+    },
+    "bestRank": 1183,
+    "wikidata": "Q1277776",
+    "ror": "01vx35703",
+    "website": "https://www.ecu.edu"
+  },
+  {
+    "id": "athens-university-of-economics-and-business",
+    "name": "Athens University of Economics and Business",
+    "city": "Athens",
+    "countryIso3": "GRC",
+    "lat": 37.99389,
+    "lng": 23.73222,
+    "logo": "/logos/athens-university-of-economics-and-business.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1474656",
+    "ror": "03s262162",
+    "website": "https://aueb.gr"
+  },
+  {
+    "id": "bentley-university",
+    "name": "Bentley University",
+    "city": "Waltham, MA",
+    "countryIso3": "USA",
+    "lat": 42.3876,
+    "lng": -71.2206,
+    "logo": "/logos/bentley-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q693674",
+    "ror": "01px48m89",
+    "website": "https://www.bentley.edu/"
+  },
+  {
+    "id": "canterbury-christ-church-university",
+    "name": "Canterbury Christ Church University",
+    "city": "Canterbury",
+    "countryIso3": "GBR",
+    "lat": 51.27972,
+    "lng": 1.08917,
+    "logo": "/logos/canterbury-christ-church-university.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q3182956",
+    "ror": "0489ggv38",
+    "website": "https://www.canterbury.ac.uk"
+  },
+  {
+    "id": "central-michigan-university",
+    "name": "Central Michigan University",
+    "city": "Mount Pleasant, MI",
+    "countryIso3": "USA",
+    "lat": 43.5898,
+    "lng": -84.7775,
+    "logo": "/logos/central-michigan-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q250205",
+    "ror": "02xawj266",
+    "website": "https://www.cmich.edu"
+  },
+  {
+    "id": "cy-cergy-paris-university",
+    "name": "CY Cergy Paris University",
+    "city": "Cergy-Pontoise",
+    "countryIso3": "FRA",
+    "lat": 49.03889,
+    "lng": 2.075,
+    "logo": "/logos/cy-cergy-paris-university.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q74452784",
+    "ror": "043htjv09",
+    "website": "https://www.cyu.fr"
+  },
+  {
+    "id": "democritus-university-of-thrace",
+    "name": "Democritus University of Thrace",
+    "city": "Komotini",
+    "countryIso3": "GRC",
+    "lat": 41.14167,
+    "lng": 24.895,
+    "logo": "/logos/democritus-university-of-thrace.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1351"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1121584",
+    "ror": "03bfqnx40",
+    "website": "https://duth.gr"
+  },
+  {
+    "id": "estonian-university-of-life-sciences",
+    "name": "Estonian University of Life Sciences",
+    "city": "Tartu",
+    "countryIso3": "EST",
+    "lat": 58.38062,
+    "lng": 26.72509,
+    "logo": "/logos/estonian-university-of-life-sciences.svg",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q655542",
+    "ror": "00s67c790",
+    "website": "https://www.emu.ee"
+  },
+  {
+    "id": "florida-institute-of-technology",
+    "name": "Florida Institute of Technology",
+    "city": "Melbourne, FL",
+    "countryIso3": "USA",
+    "lat": 28.06577,
+    "lng": -80.62448,
+    "logo": "/logos/florida-institute-of-technology.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1495"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q3152650",
+    "ror": "04atsbb87",
+    "website": "https://www.fit.edu/"
+  },
+  {
+    "id": "hungarian-university-of-agriculture-and-life-sciences",
+    "name": "Hungarian University of Agriculture and Life Sciences",
+    "city": "Gödöllő",
+    "countryIso3": "HUN",
+    "lat": 47.5938,
+    "lng": 19.3612,
+    "logo": "/logos/hungarian-university-of-agriculture-and-life-sciences.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1296434",
+    "ror": "01394d192",
+    "website": "https://www.uni-mate.hu"
+  },
+  {
+    "id": "medical-university-of-silesia",
+    "name": "Medical University of Silesia",
+    "city": "Katowice",
+    "countryIso3": "POL",
+    "lat": 50.25097,
+    "lng": 19.01022,
+    "logo": "/logos/medical-university-of-silesia.svg",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q2239217",
+    "ror": "005k7hp45",
+    "website": "https://sum.edu.pl"
+  },
+  {
+    "id": "mendel-university-in-brno",
+    "name": "Mendel University in Brno",
+    "city": "Brno",
+    "countryIso3": "CZE",
+    "lat": 49.19522,
+    "lng": 16.60796,
+    "logo": "/logos/mendel-university-in-brno.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1322"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1783765",
+    "ror": "058aeep47",
+    "website": "https://mendelu.cz"
+  },
+  {
+    "id": "miguel-hernandez-university-of-elche",
+    "name": "Miguel Hernández University of Elche",
+    "city": "Elche",
+    "countryIso3": "ESP",
+    "lat": 38.275,
+    "lng": -0.68417,
+    "logo": "/logos/miguel-hernandez-university-of-elche.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q24676",
+    "ror": "01azzms13",
+    "website": "https://www.umh.es"
+  },
+  {
+    "id": "oakland-university",
+    "name": "Oakland University",
+    "city": "Rochester, MI",
+    "countryIso3": "USA",
+    "lat": 42.67266,
+    "lng": -83.21578,
+    "logo": "/logos/oakland-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q782116",
+    "ror": "01ythxj32",
+    "website": "https://oakland.edu"
+  },
+  {
+    "id": "poznan-university-of-medical-sciences",
+    "name": "Poznan University of Medical Sciences",
+    "city": "Poznan",
+    "countryIso3": "POL",
+    "lat": 52.40944,
+    "lng": 16.91889,
+    "logo": "/logos/poznan-university-of-medical-sciences.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q741563",
+    "ror": "02zbb2597",
+    "website": "https://pums.ump.edu.pl/"
+  },
+  {
+    "id": "public-university-of-navarre",
+    "name": "Public University of Navarre",
+    "city": "Pamplona",
+    "countryIso3": "ESP",
+    "lat": 42.80056,
+    "lng": -1.63694,
+    "logo": "/logos/public-university-of-navarre.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1410"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q3179598",
+    "ror": "02z0cah89",
+    "website": "https://www.unavarra.es"
+  },
+  {
+    "id": "riga-stradins-university",
+    "name": "Riga Stradiņš University",
+    "city": "Riga",
+    "countryIso3": "LVA",
+    "lat": 56.95361,
+    "lng": 24.05528,
+    "logo": "/logos/riga-stradins-university.svg",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q2007643",
+    "ror": "03nadks56",
+    "website": "https://www.rsu.lv"
+  },
+  {
+    "id": "rowan-university",
+    "name": "Rowan University",
+    "city": "Glassboro, NJ",
+    "countryIso3": "USA",
+    "lat": 39.71092,
+    "lng": -75.11844,
+    "logo": "/logos/rowan-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1799872",
+    "ror": "049v69k10",
+    "website": "https://www.rowan.edu/"
+  },
+  {
+    "id": "sgh-warsaw-school-of-economics",
+    "name": "SGH Warsaw School of Economics",
+    "city": "Warsaw",
+    "countryIso3": "POL",
+    "lat": 52.20889,
+    "lng": 21.00889,
+    "logo": "/logos/sgh-warsaw-school-of-economics.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1394594",
+    "ror": "032cph770",
+    "website": "https://www.sgh.waw.pl"
+  },
+  {
+    "id": "south-dakota-school-of-mines-and-technology",
+    "name": "South Dakota School of Mines and Technology",
+    "city": "Rapid City, SD",
+    "countryIso3": "USA",
+    "lat": 44.07389,
+    "lng": -103.20611,
+    "logo": "/logos/south-dakota-school-of-mines-and-technology.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q7566983",
+    "ror": "00ch7yk27",
+    "website": "https://www.sdsmt.edu/"
+  },
+  {
+    "id": "texas-state-university",
+    "name": "Texas State University",
+    "city": "San Marcos, TX",
+    "countryIso3": "USA",
+    "lat": 29.8892,
+    "lng": -97.9389,
+    "logo": "/logos/texas-state-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1495387",
+    "ror": "05h9q1g27",
+    "website": "https://www.txst.edu"
+  },
+  {
+    "id": "the-new-school",
+    "name": "The New School",
+    "city": "New York, NY",
+    "countryIso3": "USA",
+    "lat": 40.73534,
+    "lng": -73.99704,
+    "logo": "/logos/the-new-school.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q599316",
+    "ror": "02tvcev59",
+    "website": "https://www.newschool.edu/"
+  },
+  {
+    "id": "universidade-da-coruna",
+    "name": "Universidade da Coruña",
+    "city": "A Coruña",
+    "countryIso3": "ESP",
+    "lat": 43.3506,
+    "lng": -8.41595,
+    "logo": "/logos/universidade-da-coruna.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1393"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q280305",
+    "ror": "01qckj285",
+    "website": "https://www.udc.gal/"
+  },
+  {
+    "id": "universite-de-montpellier-paul-valery",
+    "name": "Université de Montpellier Paul-Valéry",
+    "city": "Montpellier",
+    "countryIso3": "FRA",
+    "lat": 43.61093,
+    "lng": 3.87635,
+    "logo": "/logos/universite-de-montpellier-paul-valery.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1233"
+    },
+    "bestRank": 1201,
+    "wikidata": null,
+    "ror": "05pbb8783",
+    "website": "https://www.univ-montp3.fr"
+  },
+  {
+    "id": "university-of-agricultural-sciences-and-veterinary-medicine-of-cluj-napoca",
+    "name": "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca",
+    "city": "Cluj-Napoca",
+    "countryIso3": "ROU",
+    "lat": 46.7611,
+    "lng": 23.5711,
+    "logo": "/logos/university-of-agricultural-sciences-and-veterinary-medicine-of-cluj-napoca.gif",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q528377",
+    "ror": "05hak1h47",
+    "website": "https://www.usamvcluj.ro"
+  },
+  {
+    "id": "university-of-almeria",
+    "name": "University of Almería",
+    "city": "Almería",
+    "countryIso3": "ESP",
+    "lat": 36.83389,
+    "lng": -2.40167,
+    "logo": "/logos/university-of-almeria.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1495"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1218488",
+    "ror": "003d3xx08",
+    "website": "https://www.ual.es"
+  },
+  {
+    "id": "university-of-bedfordshire",
+    "name": "University of Bedfordshire",
+    "city": "Luton",
+    "countryIso3": "GBR",
+    "lat": 51.8778,
+    "lng": -0.41139,
+    "logo": "/logos/university-of-bedfordshire.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q3047150",
+    "ror": "0400avk24",
+    "website": "https://www.beds.ac.uk"
+  },
+  {
+    "id": "university-of-greater-manchester",
+    "name": "University of Greater Manchester",
+    "city": "Bolton",
+    "countryIso3": "GBR",
+    "lat": 53.57361,
+    "lng": -2.43583,
+    "logo": "/logos/university-of-greater-manchester.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1683230",
+    "ror": "01t884y44",
+    "website": "https://greatermanchester.ac.uk"
+  },
+  {
+    "id": "university-of-leon",
+    "name": "University of Leon",
+    "city": "León",
+    "countryIso3": "ESP",
+    "lat": 42.6121,
+    "lng": -5.56022,
+    "logo": "/logos/university-of-leon.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q781108",
+    "ror": "02tzt0b78",
+    "website": "https://www.unileon.es"
+  },
+  {
+    "id": "university-of-macedonia",
+    "name": "University of Macedonia",
+    "city": "Thessaloniki",
+    "countryIso3": "GRC",
+    "lat": 40.6253,
+    "lng": 22.96,
+    "logo": "/logos/university-of-macedonia.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1637117",
+    "ror": "05fg6gr82",
+    "website": "https://www.uom.gr"
+  },
+  {
+    "id": "university-of-maribor",
+    "name": "University of Maribor",
+    "city": "Maribor",
+    "countryIso3": "SVN",
+    "lat": 46.55944,
+    "lng": 15.64444,
+    "logo": "/logos/university-of-maribor.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1216"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1378",
+    "ror": "01d5jce07",
+    "website": "https://www.um.si"
+  },
+  {
+    "id": "university-of-northern-british-columbia",
+    "name": "University of Northern British Columbia",
+    "city": "Prince George, BC",
+    "countryIso3": "CAN",
+    "lat": 53.88733,
+    "lng": -122.81372,
+    "logo": "/logos/university-of-northern-british-columbia.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1165458",
+    "ror": "025wzwv46",
+    "website": "https://www.unbc.ca"
+  },
+  {
+    "id": "university-of-orleans",
+    "name": "University of Orléans",
+    "city": "Orléans",
+    "countryIso3": "FRA",
+    "lat": 47.84546,
+    "lng": 1.93391,
+    "logo": "/logos/university-of-orleans.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400",
+      "usnews": "1317"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q13334",
+    "ror": "014zrew76",
+    "website": "https://www.univ-orleans.fr"
+  },
+  {
+    "id": "university-of-south-dakota",
+    "name": "University of South Dakota",
+    "city": "Vermillion, SD",
+    "countryIso3": "USA",
+    "lat": 42.786,
+    "lng": -96.9253,
+    "logo": "/logos/university-of-south-dakota.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1305521",
+    "ror": "0043h8f16",
+    "website": "https://www.usd.edu"
+  },
+  {
+    "id": "university-of-staffordshire",
+    "name": "University of Staffordshire",
+    "city": "Stoke-on-Trent",
+    "countryIso3": "GBR",
+    "lat": 53.0097,
+    "lng": -2.18166,
+    "logo": "/logos/university-of-staffordshire.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q1534573",
+    "ror": "00d6k8y35",
+    "website": "https://www.staffs.ac.uk"
+  },
+  {
+    "id": "university-of-teramo",
+    "name": "University of Teramo",
+    "city": "Teramo",
+    "countryIso3": "ITA",
+    "lat": 42.66963,
+    "lng": 13.70068,
+    "logo": "/logos/university-of-teramo.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q2303527",
+    "ror": "01yetye73",
+    "website": "https://www.unite.it"
+  },
+  {
+    "id": "university-of-tras-os-montes-and-alto-douro",
+    "name": "University of Trás-os-Montes and Alto Douro",
+    "city": "Vila Real",
+    "countryIso3": "PRT",
+    "lat": 41.28738,
+    "lng": -7.73894,
+    "logo": "/logos/university-of-tras-os-montes-and-alto-douro.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q3309132",
+    "ror": "03qc8vh97",
+    "website": "https://www.utad.pt"
+  },
+  {
+    "id": "university-of-winchester",
+    "name": "University of Winchester",
+    "city": "Winchester",
+    "countryIso3": "GBR",
+    "lat": 51.05974,
+    "lng": -1.32825,
+    "logo": "/logos/university-of-winchester.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1201–1400"
+    },
+    "bestRank": 1201,
+    "wikidata": "Q3551690",
+    "ror": "03fmjzx88",
+    "website": "https://winchester.ac.uk"
+  },
+  {
+    "id": "new-york-medical-college",
+    "name": "New York Medical College",
+    "city": "Valhalla, NY",
+    "countryIso3": "USA",
+    "lat": 41.08502,
+    "lng": -73.81004,
+    "logo": "/logos/new-york-medical-college.gif",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1224"
+    },
+    "bestRank": 1224,
+    "wikidata": "Q4115972",
+    "ror": "03dkvy735",
+    "website": "https://www.nymc.edu/"
+  },
+  {
+    "id": "university-of-massachusetts-lowell",
+    "name": "University of Massachusetts Lowell",
+    "city": "Lowell, MA",
+    "countryIso3": "USA",
+    "lat": 42.65,
+    "lng": -71.323,
+    "logo": "/logos/university-of-massachusetts-lowell.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1233"
+    },
+    "bestRank": 1233,
+    "wikidata": "Q15143",
+    "ror": "03hamhx47",
+    "website": "https://www.uml.edu/"
+  },
+  {
+    "id": "the-university-of-texas-at-el-paso",
+    "name": "The University of Texas at El Paso",
+    "city": "El Paso, TX",
+    "countryIso3": "USA",
+    "lat": 31.77,
+    "lng": -106.505,
+    "logo": "/logos/the-university-of-texas-at-el-paso.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1238"
+    },
+    "bestRank": 1238,
+    "wikidata": "Q2093110",
+    "ror": "04d5vba33",
+    "website": "https://www.utep.edu/"
+  },
+  {
+    "id": "medical-university-of-sofia",
+    "name": "Medical University of Sofia",
+    "city": "Sofia",
+    "countryIso3": "BGR",
+    "lat": 42.68333,
+    "lng": 23.30722,
+    "logo": "/logos/medical-university-of-sofia.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1259"
+    },
+    "bestRank": 1259,
+    "wikidata": "Q1485112",
+    "ror": "01n9zy652",
+    "website": "https://mu-sofia.bg/"
+  },
+  {
+    "id": "university-of-basilicata",
+    "name": "University of Basilicata",
+    "city": "Potenza",
+    "countryIso3": "ITA",
+    "lat": 40.6471,
+    "lng": 15.8085,
+    "logo": "/logos/university-of-basilicata.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1259"
+    },
+    "bestRank": 1259,
+    "wikidata": "Q1084383",
+    "ror": "03tc05689",
+    "website": "http://portale.unibas.it/site/home.html"
+  },
+  {
+    "id": "west-university-of-timisoara",
+    "name": "West University of Timişoara",
+    "city": "Timișoara",
+    "countryIso3": "ROU",
+    "lat": 45.7471,
+    "lng": 21.2315,
+    "logo": "/logos/west-university-of-timisoara.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600",
+      "usnews": "1274"
+    },
+    "bestRank": 1274,
+    "wikidata": "Q837657",
+    "ror": "0583a0t97",
+    "website": "https://www.uvt.ro"
+  },
+  {
+    "id": "california-polytechnic-state-university",
+    "name": "California Polytechnic State University",
+    "city": "San Luis Obispo, CA",
+    "countryIso3": "USA",
+    "lat": 35.30167,
+    "lng": -120.65982,
+    "logo": "/logos/california-polytechnic-state-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1278"
+    },
+    "bestRank": 1278,
+    "wikidata": "Q1026846",
+    "ror": "001gpfp45",
+    "website": "https://www.calpoly.edu"
+  },
+  {
+    "id": "national-institute-for-applied-sciences-toulouse",
+    "name": "National Institute for Applied Sciences Toulouse",
+    "city": "Toulouse",
+    "countryIso3": "FRA",
+    "lat": 43.57073,
+    "lng": 1.46824,
+    "logo": "/logos/national-institute-for-applied-sciences-toulouse.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1284"
+    },
+    "bestRank": 1284,
+    "wikidata": "Q858979",
+    "ror": "01h8pf755",
+    "website": "https://www.insa-toulouse.fr"
+  },
+  {
+    "id": "abo-akademi-university",
+    "name": "Åbo Akademi University",
+    "city": "Turku",
+    "countryIso3": "FIN",
+    "lat": 60.45389,
+    "lng": 22.27861,
+    "logo": "/logos/abo-akademi-university.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "1290"
+    },
+    "bestRank": 1290,
+    "wikidata": "Q917874",
+    "ror": "029pk6x14",
+    "website": "https://www.abo.fi"
+  },
+  {
+    "id": "university-of-north-carolina-at-greensboro",
+    "name": "University of North Carolina at Greensboro",
+    "city": "Greensboro, NC",
+    "countryIso3": "USA",
+    "lat": 36.0695,
+    "lng": -79.8114,
+    "logo": "/logos/university-of-north-carolina-at-greensboro.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "1298"
+    },
+    "bestRank": 1298,
+    "wikidata": "Q1321380",
+    "ror": "04fnxsj42",
+    "website": "https://www.uncg.edu/"
+  },
+  {
+    "id": "alexandru-ioan-cuza-university",
+    "name": "Alexandru Ioan Cuza University",
+    "city": "Iași",
+    "countryIso3": "ROU",
+    "lat": 47.17423,
+    "lng": 27.57169,
+    "logo": "/logos/alexandru-ioan-cuza-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1801–2000",
+      "usnews": "1316"
+    },
+    "bestRank": 1316,
+    "wikidata": "Q1523902",
+    "ror": "022kvet57",
+    "website": "https://www.uaic.ro"
+  },
+  {
+    "id": "fordham-university",
+    "name": "Fordham University",
+    "city": "New York, NY",
+    "countryIso3": "USA",
+    "lat": 40.86283,
+    "lng": -73.88575,
+    "logo": "/logos/fordham-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1332"
+    },
+    "bestRank": 1332,
+    "wikidata": "Q130965",
+    "ror": "03qnxaf80",
+    "website": "https://www.fordham.edu"
+  },
+  {
+    "id": "loma-linda-university",
+    "name": "Loma Linda University",
+    "city": "Loma Linda, CA",
+    "countryIso3": "USA",
+    "lat": 34.053,
+    "lng": -117.261,
+    "logo": "/logos/loma-linda-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1338"
+    },
+    "bestRank": 1338,
+    "wikidata": "Q1057447",
+    "ror": "04bj28v14",
+    "website": "https://llu.edu"
+  },
+  {
+    "id": "university-of-gdansk",
+    "name": "University of Gdańsk",
+    "city": "Gdansk",
+    "countryIso3": "POL",
+    "lat": 54.39944,
+    "lng": 18.56861,
+    "logo": "/logos/university-of-gdansk.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600",
+      "usnews": "1338"
+    },
+    "bestRank": 1338,
+    "wikidata": "Q1758009",
+    "ror": "011dv8m48",
+    "website": "https://ug.edu.pl"
+  },
+  {
+    "id": "university-of-ostrava",
+    "name": "University of Ostrava",
+    "city": "Ostrava",
+    "countryIso3": "CZE",
+    "lat": 49.83465,
+    "lng": 18.28204,
+    "logo": "/logos/university-of-ostrava.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1338"
+    },
+    "bestRank": 1338,
+    "wikidata": "Q1783294",
+    "ror": "00pyqav47",
+    "website": "https://www.osu.cz"
+  },
+  {
+    "id": "california-state-university-fullerton",
+    "name": "California State University, Fullerton",
+    "city": "Fullerton, CA",
+    "countryIso3": "USA",
+    "lat": 33.88056,
+    "lng": -117.88528,
+    "logo": "/logos/california-state-university-fullerton.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "usnews": "1348"
+    },
+    "bestRank": 1348,
+    "wikidata": "Q1026925",
+    "ror": "02avqqw26",
+    "website": "https://www.fullerton.edu"
+  },
+  {
+    "id": "bi-norwegian-business-school",
+    "name": "BI Norwegian Business School",
+    "city": "Oslo",
+    "countryIso3": "NOR",
+    "lat": 59.94861,
+    "lng": 10.76806,
+    "logo": "/logos/bi-norwegian-business-school.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1359"
+    },
+    "bestRank": 1359,
+    "wikidata": "Q604629",
+    "ror": "03ez40v33",
+    "website": "https://www.bi.no/"
+  },
+  {
+    "id": "california-state-university-sacramento",
+    "name": "California State University, Sacramento",
+    "city": "Sacramento, CA",
+    "countryIso3": "USA",
+    "lat": 38.56639,
+    "lng": -121.428,
+    "logo": "/logos/california-state-university-sacramento.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1370"
+    },
+    "bestRank": 1370,
+    "wikidata": "Q1026941",
+    "ror": "03e26wv14",
+    "website": "https://www.csus.edu"
+  },
+  {
+    "id": "university-of-akron",
+    "name": "University of Akron",
+    "city": "Akron, OH",
+    "countryIso3": "USA",
+    "lat": 41.0752,
+    "lng": -81.5115,
+    "logo": "/logos/university-of-akron.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1380"
+    },
+    "bestRank": 1380,
+    "wikidata": "Q1346135",
+    "ror": "02kyckx55",
+    "website": "http://www.uakron.edu/"
+  },
+  {
+    "id": "embry-riddle-aeronautical-university",
+    "name": "Embry–Riddle Aeronautical University",
+    "city": "Daytona, FL",
+    "countryIso3": "USA",
+    "lat": 29.21081,
+    "lng": -81.02283,
+    "logo": "/logos/embry-riddle-aeronautical-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1388"
+    },
+    "bestRank": 1388,
+    "wikidata": "Q3052113",
+    "ror": "010jskt71",
+    "website": "https://erau.edu/"
+  },
+  {
+    "id": "university-of-cadiz",
+    "name": "University of Cádiz",
+    "city": "Cadiz",
+    "countryIso3": "ESP",
+    "lat": 36.53583,
+    "lng": -6.29417,
+    "logo": "/logos/university-of-cadiz.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600",
+      "usnews": "1393"
+    },
+    "bestRank": 1393,
+    "wikidata": "Q2000065",
+    "ror": "04mxxkb11",
+    "website": "https://www.uca.es"
+  },
+  {
+    "id": "catholic-university-of-murcia",
+    "name": "Catholic University of Murcia",
+    "city": "Murcia",
+    "countryIso3": "ESP",
+    "lat": 37.99163,
+    "lng": -1.1852,
+    "logo": "/logos/catholic-university-of-murcia.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2422685",
+    "ror": "05b1rsv17",
+    "website": "https://www.ucam.edu"
+  },
+  {
+    "id": "egas-moniz-cooperativa-de-ensino-superior-crl",
+    "name": "Egas Moniz - Cooperativa de Ensino Superior Crl",
+    "city": "Caparica",
+    "countryIso3": "PRT",
+    "lat": 38.66179,
+    "lng": -9.20032,
+    "logo": "/logos/egas-moniz-cooperativa-de-ensino-superior-crl.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": null,
+    "ror": "05j5esv78",
+    "website": "https://legacy.egasmoniz.com.pt"
+  },
+  {
+    "id": "francisco-de-vitoria-university",
+    "name": "Francisco de Vitoria University",
+    "city": "Pozuelo de Alarcón",
+    "countryIso3": "ESP",
+    "lat": 40.43964,
+    "lng": -3.83552,
+    "logo": "/logos/francisco-de-vitoria-university.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2495688",
+    "ror": "03ha64j07",
+    "website": "https://www.ufv.es/"
+  },
+  {
+    "id": "hellenic-open-university",
+    "name": "Hellenic Open University",
+    "city": "Pátrai",
+    "countryIso3": "GRC",
+    "lat": 38.20639,
+    "lng": 21.765,
+    "logo": "/logos/hellenic-open-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q3035299",
+    "ror": "02kq26x23",
+    "website": "http://www.eap.gr/"
+  },
+  {
+    "id": "john-paul-ii-catholic-university-of-lublin",
+    "name": "John Paul II Catholic University of Lublin",
+    "city": "Lublin",
+    "countryIso3": "POL",
+    "lat": 51.24778,
+    "lng": 22.54472,
+    "logo": "/logos/john-paul-ii-catholic-university-of-lublin.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q175529",
+    "ror": "04qyefj88",
+    "website": "https://www.kul.pl"
+  },
+  {
+    "id": "linnaeus-university",
+    "name": "Linnaeus University",
+    "city": "Vaxjo",
+    "countryIso3": "SWE",
+    "lat": 56.85417,
+    "lng": 14.83083,
+    "logo": "/logos/linnaeus-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1401"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1751928",
+    "ror": "00j9qag85",
+    "website": "https://lnu.se"
+  },
+  {
+    "id": "liverpool-hope-university",
+    "name": "Liverpool Hope University",
+    "city": "Liverpool",
+    "countryIso3": "GBR",
+    "lat": 53.39146,
+    "lng": -2.89193,
+    "logo": "/logos/liverpool-hope-university.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1818020",
+    "ror": "03ctjbj91",
+    "website": "https://www.hope.ac.uk"
+  },
+  {
+    "id": "loyola-university-andalusia",
+    "name": "Loyola University Andalusia",
+    "city": "Seville",
+    "countryIso3": "ESP",
+    "lat": 37.30698,
+    "lng": -5.94187,
+    "logo": "/logos/loyola-university-andalusia.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q11222484",
+    "ror": "0075gfd51",
+    "website": "https://www.uloyola.es/"
+  },
+  {
+    "id": "lucian-blaga-university-of-sibiu",
+    "name": "Lucian Blaga University of Sibiu",
+    "city": "Sibiu",
+    "countryIso3": "ROU",
+    "lat": 45.7905,
+    "lng": 24.14572,
+    "logo": "/logos/lucian-blaga-university-of-sibiu.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1619447",
+    "ror": "026gdz537",
+    "website": "https://www.ulbsibiu.ro"
+  },
+  {
+    "id": "lusofona-university",
+    "name": "Lusófona University",
+    "city": "Lisbon",
+    "countryIso3": "PRT",
+    "lat": 38.75793,
+    "lng": -9.15264,
+    "logo": "/logos/lusofona-university.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q7894386",
+    "ror": "05xxfer42",
+    "website": "https://www.ulusofona.pt"
+  },
+  {
+    "id": "medical-university-of-bia-ystok",
+    "name": "Medical University of Białystok",
+    "city": "Bialystok",
+    "countryIso3": "POL",
+    "lat": 53.13028,
+    "lng": 23.16583,
+    "logo": "/logos/medical-university-of-bia-ystok.jpg",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q3894788",
+    "ror": "00y4ya841",
+    "website": "https://www.umb.edu.pl"
+  },
+  {
+    "id": "medical-university-of-lublin",
+    "name": "Medical University of Lublin",
+    "city": "Lublin",
+    "countryIso3": "POL",
+    "lat": 51.24833,
+    "lng": 22.54884,
+    "logo": "/logos/medical-university-of-lublin.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1916610",
+    "ror": "016f61126",
+    "website": "http://www.umlub.pl"
+  },
+  {
+    "id": "national-university-of-distance-education",
+    "name": "National University of Distance Education",
+    "city": "Madrid",
+    "countryIso3": "ESP",
+    "lat": 40.41889,
+    "lng": -3.69194,
+    "logo": "/logos/national-university-of-distance-education.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q421739",
+    "ror": "02msb5n36",
+    "website": "https://www.uned.es"
+  },
+  {
+    "id": "opole-university-of-technology",
+    "name": "Opole University of Technology",
+    "city": "Opole",
+    "countryIso3": "POL",
+    "lat": 50.7,
+    "lng": 17.95,
+    "logo": "/logos/opole-university-of-technology.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2399339",
+    "ror": "05sj5k538",
+    "website": "https://po.edu.pl/"
+  },
+  {
+    "id": "polytechnic-university-of-hauts-de-france",
+    "name": "Polytechnic University of Hauts-de-France",
+    "city": "Valenciennes",
+    "countryIso3": "FRA",
+    "lat": 50.32623,
+    "lng": 3.51393,
+    "logo": "/logos/polytechnic-university-of-hauts-de-france.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1548539",
+    "ror": "02ezch769",
+    "website": "https://www.uphf.fr"
+  },
+  {
+    "id": "poznan-university-of-life-sciences",
+    "name": "Poznań University of Life Sciences",
+    "city": "Poznan",
+    "countryIso3": "POL",
+    "lat": 52.4256,
+    "lng": 16.9064,
+    "logo": "/logos/poznan-university-of-life-sciences.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2364321",
+    "ror": "03tth1e03",
+    "website": "https://www.up.poznan.pl/"
+  },
+  {
+    "id": "slovak-university-of-agriculture-in-nitra",
+    "name": "Slovak University of Agriculture in Nitra",
+    "city": "Nitra",
+    "countryIso3": "SVK",
+    "lat": 48.30763,
+    "lng": 18.08453,
+    "logo": "/logos/slovak-university-of-agriculture-in-nitra.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600",
+      "usnews": "1449"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1668416",
+    "ror": "03rfvyw43",
+    "website": "https://www.uniag.sk"
+  },
+  {
+    "id": "slovak-university-of-technology-in-bratislava",
+    "name": "Slovak University of Technology in Bratislava",
+    "city": "Bratislava",
+    "countryIso3": "SVK",
+    "lat": 48.15467,
+    "lng": 17.11744,
+    "logo": "/logos/slovak-university-of-technology-in-bratislava.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1778355",
+    "ror": "0561ghm58",
+    "website": "https://www.stuba.sk"
+  },
+  {
+    "id": "sorbonne-nouvelle-university",
+    "name": "Sorbonne Nouvelle University",
+    "city": "Paris",
+    "countryIso3": "FRA",
+    "lat": 48.84489,
+    "lng": 2.39699,
+    "logo": "/logos/sorbonne-nouvelle-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q571293",
+    "ror": "03z6jp965",
+    "website": "http://www.univ-paris3.fr/"
+  },
+  {
+    "id": "st-francis-xavier-university",
+    "name": "St. Francis Xavier University",
+    "city": "Antigonish Nova Scotia, NS",
+    "countryIso3": "CAN",
+    "lat": 45.6168,
+    "lng": -61.98289,
+    "logo": "/logos/st-francis-xavier-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2038889",
+    "ror": "01wcaxs37",
+    "website": "https://www.stfx.ca"
+  },
+  {
+    "id": "swps-university",
+    "name": "SWPS University",
+    "city": "Warsaw",
+    "countryIso3": "POL",
+    "lat": 52.24842,
+    "lng": 21.06589,
+    "logo": "/logos/swps-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q7970913",
+    "ror": "0407f1r36",
+    "website": "https://www.swps.pl"
+  },
+  {
+    "id": "technical-university-of-crete",
+    "name": "Technical University of Crete",
+    "city": "Chania",
+    "countryIso3": "GRC",
+    "lat": 35.52989,
+    "lng": 24.0663,
+    "logo": "/logos/technical-university-of-crete.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1974562",
+    "ror": "03f8bz564",
+    "website": "https://www.tuc.gr"
+  },
+  {
+    "id": "tomas-bata-university-in-zlin",
+    "name": "Tomas Bata University in Zlín",
+    "city": "Zlín",
+    "countryIso3": "CZE",
+    "lat": 49.22266,
+    "lng": 17.66486,
+    "logo": "/logos/tomas-bata-university-in-zlin.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1267725",
+    "ror": "04nayfw11",
+    "website": "https://www.utb.cz"
+  },
+  {
+    "id": "university-of-burgos",
+    "name": "University of Burgos",
+    "city": "Burgos",
+    "countryIso3": "ESP",
+    "lat": 42.34111,
+    "lng": -3.72833,
+    "logo": "/logos/university-of-burgos.jpg",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1510657",
+    "ror": "049da5t36",
+    "website": "https://www.ubu.es"
+  },
+  {
+    "id": "university-of-chemistry-and-technology-prague",
+    "name": "University of Chemistry and Technology, Prague",
+    "city": "Prague",
+    "countryIso3": "CZE",
+    "lat": 50.10332,
+    "lng": 14.38989,
+    "logo": "/logos/university-of-chemistry-and-technology-prague.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1476341",
+    "ror": "05ggn0a85",
+    "website": "https://www.vscht.cz"
+  },
+  {
+    "id": "university-of-deusto",
+    "name": "University of Deusto",
+    "city": "Bilbao",
+    "countryIso3": "ESP",
+    "lat": 43.27083,
+    "lng": -2.9375,
+    "logo": "/logos/university-of-deusto.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1468481",
+    "ror": "00ne6sr39",
+    "website": "https://www.deusto.es"
+  },
+  {
+    "id": "university-of-evora",
+    "name": "University of Évora",
+    "city": "Evora",
+    "countryIso3": "PRT",
+    "lat": 38.573,
+    "lng": -7.90427,
+    "logo": "/logos/university-of-evora.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1557861",
+    "ror": "02gyps716",
+    "website": "https://www.uevora.pt"
+  },
+  {
+    "id": "university-of-las-palmas-de-gran-canaria",
+    "name": "University of Las Palmas de Gran Canaria",
+    "city": "Las Palmas de Gran Canaria",
+    "countryIso3": "ESP",
+    "lat": 28.07257,
+    "lng": -15.4539,
+    "logo": "/logos/university-of-las-palmas-de-gran-canaria.ico",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q940302",
+    "ror": "01teme464",
+    "website": "https://www.ulpgc.es"
+  },
+  {
+    "id": "university-of-lethbridge",
+    "name": "University of Lethbridge",
+    "city": "Lethbridge, AB",
+    "countryIso3": "CAN",
+    "lat": 49.66667,
+    "lng": -112.86389,
+    "logo": "/logos/university-of-lethbridge.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1689439",
+    "ror": "044j76961",
+    "website": "https://www.ulethbridge.ca"
+  },
+  {
+    "id": "university-of-odz",
+    "name": "University of Łódź",
+    "city": "Lodz",
+    "countryIso3": "POL",
+    "lat": 51.77208,
+    "lng": 19.47401,
+    "logo": "/logos/university-of-odz.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1401"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q137503",
+    "ror": "05cq64r17",
+    "website": "https://www.uni.lodz.pl"
+  },
+  {
+    "id": "university-of-south-wales",
+    "name": "University of South Wales",
+    "city": "Pontypridd",
+    "countryIso3": "GBR",
+    "lat": 51.47946,
+    "lng": -3.16928,
+    "logo": "/logos/university-of-south-wales.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1971174",
+    "ror": "02mzn7s88",
+    "website": "https://www.southwales.ac.uk"
+  },
+  {
+    "id": "university-of-sunderland",
+    "name": "University of Sunderland",
+    "city": "Sunderland",
+    "countryIso3": "GBR",
+    "lat": 54.9051,
+    "lng": -1.3914,
+    "logo": "/logos/university-of-sunderland.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1094742",
+    "ror": "04p55hr04",
+    "website": "https://www.sunderland.ac.uk"
+  },
+  {
+    "id": "university-of-technology-of-troyes",
+    "name": "University of Technology of Troyes",
+    "city": "Troyes",
+    "countryIso3": "FRA",
+    "lat": 48.26915,
+    "lng": 4.06709,
+    "logo": "/logos/university-of-technology-of-troyes.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1037208",
+    "ror": "01qhqcj41",
+    "website": "https://www.utt.fr"
+  },
+  {
+    "id": "university-of-the-arts-london",
+    "name": "University of the Arts London",
+    "city": "London",
+    "countryIso3": "GBR",
+    "lat": 51.5178,
+    "lng": -0.11639,
+    "logo": "/logos/university-of-the-arts-london.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2065666",
+    "ror": "04cnfrn26",
+    "website": "http://www.arts.ac.uk/"
+  },
+  {
+    "id": "university-of-urbino",
+    "name": "University of Urbino",
+    "city": "Urbino",
+    "countryIso3": "ITA",
+    "lat": 43.722,
+    "lng": 12.637,
+    "logo": "/logos/university-of-urbino.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2119752",
+    "ror": "04q4kt073",
+    "website": "https://www.uniurb.it"
+  },
+  {
+    "id": "university-of-west-london",
+    "name": "University of West London",
+    "city": "London",
+    "countryIso3": "GBR",
+    "lat": 51.50639,
+    "lng": -0.30417,
+    "logo": "/logos/university-of-west-london.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2007778",
+    "ror": "03e5mzp60",
+    "website": "https://www.uwl.ac.uk"
+  },
+  {
+    "id": "university-of-zilina",
+    "name": "University of Žilina",
+    "city": "Žilina",
+    "countryIso3": "SVK",
+    "lat": 49.2228,
+    "lng": 18.74,
+    "logo": "/logos/university-of-zilina.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2003858",
+    "ror": "031wwwj55",
+    "website": "https://www.uniza.sk"
+  },
+  {
+    "id": "vilnius-gediminas-technical-university",
+    "name": "Vilnius Gediminas Technical University",
+    "city": "Vilnius",
+    "countryIso3": "LTU",
+    "lat": 54.72222,
+    "lng": 25.33583,
+    "logo": "/logos/vilnius-gediminas-technical-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q389852",
+    "ror": "02x3e4q36",
+    "website": "https://vilniustech.lt"
+  },
+  {
+    "id": "vytautas-magnus-university",
+    "name": "Vytautas Magnus University",
+    "city": "Kaunas",
+    "countryIso3": "LTU",
+    "lat": 54.89833,
+    "lng": 23.91389,
+    "logo": "/logos/vytautas-magnus-university.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q1756541",
+    "ror": "04y7eh037",
+    "website": "https://www.vdu.lt"
+  },
+  {
+    "id": "wilfrid-laurier-university",
+    "name": "Wilfrid Laurier University",
+    "city": "Waterloo, ON",
+    "countryIso3": "CAN",
+    "lat": 43.4753,
+    "lng": -80.5272,
+    "logo": "/logos/wilfrid-laurier-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "the": "1401–1600"
+    },
+    "bestRank": 1401,
+    "wikidata": "Q2166701",
+    "ror": "00fn7gb05",
+    "website": "https://wlu.ca"
+  },
+  {
+    "id": "st-john-s-university",
+    "name": "St. John's University",
+    "city": "New York, NY",
+    "countryIso3": "USA",
+    "lat": 40.72194,
+    "lng": -73.79556,
+    "logo": "/logos/st-john-s-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1410"
+    },
+    "bestRank": 1410,
+    "wikidata": "Q1138374",
+    "ror": "00bgtad15",
+    "website": "https://www.stjohns.edu/"
+  },
+  {
+    "id": "universite-sorbonne-paris-nord",
+    "name": "Université Sorbonne Paris Nord",
+    "city": "Villetaneuse",
+    "countryIso3": "FRA",
+    "lat": 48.95621,
+    "lng": 2.34193,
+    "logo": "/logos/universite-sorbonne-paris-nord.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1410"
+    },
+    "bestRank": 1410,
+    "wikidata": "Q1780212",
+    "ror": "0199hds37",
+    "website": "https://www.univ-spn.fr"
+  },
+  {
+    "id": "university-of-bia-ystok",
+    "name": "University of Białystok",
+    "city": "Bialystok",
+    "countryIso3": "POL",
+    "lat": 53.12778,
+    "lng": 23.15833,
+    "logo": "/logos/university-of-bia-ystok.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "usnews": "1410"
+    },
+    "bestRank": 1410,
+    "wikidata": "Q1658883",
+    "ror": "01qaqcf60",
+    "website": "https://uwb.edu.pl"
+  },
+  {
+    "id": "university-of-south-eastern-norway",
+    "name": "University of South-Eastern Norway",
+    "city": "Kongsberg",
+    "countryIso3": "NOR",
+    "lat": 59.66858,
+    "lng": 9.65017,
+    "logo": "/logos/university-of-south-eastern-norway.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1424"
+    },
+    "bestRank": 1424,
+    "wikidata": "Q20112014",
+    "ror": "05ecg5h20",
+    "website": "https://www.usn.no"
+  },
+  {
+    "id": "university-of-idaho",
+    "name": "University of Idaho",
+    "city": "Moscow, ID",
+    "countryIso3": "USA",
+    "lat": 46.72583,
+    "lng": -117.01056,
+    "logo": "/logos/university-of-idaho.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1435"
+    },
+    "bestRank": 1435,
+    "wikidata": "Q1854488",
+    "ror": "03hbp5t65",
+    "website": "https://uidaho.edu"
+  },
+  {
+    "id": "technical-university-of-porto",
+    "name": "Technical University of Porto",
+    "city": "Porto",
+    "countryIso3": "PRT",
+    "lat": 41.1485,
+    "lng": -8.61097,
+    "logo": "/logos/technical-university-of-porto.svg",
+    "logoSource": "initials",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1443"
+    },
+    "bestRank": 1443,
+    "wikidata": "Q4348556",
+    "ror": "04988re48",
+    "website": "https://www.utporto.pt/"
+  },
+  {
+    "id": "university-of-limoges",
+    "name": "University of Limoges",
+    "city": "Limoges",
+    "countryIso3": "FRA",
+    "lat": 45.82639,
+    "lng": 1.25831,
+    "logo": "/logos/university-of-limoges.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1457"
+    },
+    "bestRank": 1457,
+    "wikidata": "Q2661290",
+    "ror": "02cp04407",
+    "website": "https://www.unilim.fr"
+  },
+  {
+    "id": "university-of-arkansas-for-medical-sciences",
+    "name": "University of Arkansas for Medical Sciences",
+    "city": "Little Rock, AR",
+    "countryIso3": "USA",
+    "lat": 34.7494,
+    "lng": -92.32,
+    "logo": "/logos/university-of-arkansas-for-medical-sciences.png",
+    "logoSource": "commons",
+    "rankings": {
+      "usnews": "1461"
+    },
+    "bestRank": 1461,
+    "wikidata": "Q941298",
+    "ror": "00xcryt71",
+    "website": "https://uams.edu"
+  },
+  {
+    "id": "suny-college-of-environmental-science-and-forestry",
+    "name": "SUNY College of Environmental Science and Forestry",
+    "city": "Syracuse, NY",
+    "countryIso3": "USA",
+    "lat": 43.0348,
+    "lng": -76.1355,
+    "logo": "/logos/suny-college-of-environmental-science-and-forestry.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1468"
+    },
+    "bestRank": 1468,
+    "wikidata": "Q7603610",
+    "ror": "00qv0tw17",
+    "website": "https://www.esf.edu"
+  },
+  {
+    "id": "nord-university",
+    "name": "Nord University",
+    "city": "Bodø",
+    "countryIso3": "NOR",
+    "lat": 67.28889,
+    "lng": 14.56028,
+    "logo": "/logos/nord-university.png",
+    "logoSource": "site",
+    "rankings": {
+      "usnews": "1471"
+    },
+    "bestRank": 1471,
+    "wikidata": "Q21079372",
+    "ror": "030mwrt98",
+    "website": "https://www.nord.no/"
+  },
+  {
+    "id": "warsaw-university-of-life-sciences",
+    "name": "Warsaw University of Life Sciences",
+    "city": "Warsaw",
+    "countryIso3": "POL",
+    "lat": 52.16167,
+    "lng": 21.04806,
+    "logo": "/logos/warsaw-university-of-life-sciences.png",
+    "logoSource": "commons",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1481"
+    },
+    "bestRank": 1481,
+    "wikidata": "Q681",
+    "ror": "05srvzs48",
+    "website": "https://www.sggw.edu.pl/"
+  },
+  {
+    "id": "university-of-rijeka",
+    "name": "University of Rijeka",
+    "city": "Rijeka",
+    "countryIso3": "HRV",
+    "lat": 45.32569,
+    "lng": 14.45414,
+    "logo": "/logos/university-of-rijeka.png",
+    "logoSource": "wikipedia",
+    "rankings": {
+      "the": "1601–1800",
+      "usnews": "1500"
+    },
+    "bestRank": 1500,
+    "wikidata": "Q787388",
+    "ror": "05r8dqr10",
+    "website": "https://uniri.hr"
   },
   {
     "id": "pontificia-universidad-catolica-madre-y-maestra-pucmm",

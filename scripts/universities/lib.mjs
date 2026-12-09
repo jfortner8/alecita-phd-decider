@@ -93,6 +93,7 @@ for (const [alias, iso3] of Object.entries({
   "slovak republic": "SVK",
   "united states of america": "USA",
   usa: "USA",
+  "puerto rico": "USA",
   uk: "GBR",
 })) {
   NAME_TO_ISO3.set(alias, iso3);
