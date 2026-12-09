@@ -91,7 +91,7 @@ const LAYOUT: { iso3: string[]; slot: Bounds; projection: () => GeoProjection }[
   {
     // Together, so they keep their true size and position relative to each other.
     iso3: ["AUS", "NZL"],
-    slot: [[1285, 90], [1595, 470]],
+    slot: [[1130, 90], [1555, 560]],
     projection: () => geoConicEqualArea().parallels([-18, -40]).rotate([-148, 0]),
   },
 ];

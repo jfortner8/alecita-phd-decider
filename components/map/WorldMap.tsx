@@ -45,7 +45,7 @@ export default function WorldMap({ data }: { data: MapData }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [settled, setSettled] = useState<string | null>(null);
-  const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
+  const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const byIso = useMemo(
@@ -89,7 +89,7 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function moveTip(e: React.MouseEvent) {
     const r = wrapRef.current?.getBoundingClientRect();
-    if (r) setTip({ x: e.clientX - r.left, y: e.clientY - r.top });
+    if (r) setTip({ x: e.clientX - r.left, y: e.clientY - r.top, w: r.width });
   }
 
   function pinXY(p: MapPin) {
@@ -224,7 +224,11 @@ export default function WorldMap({ data }: { data: MapData }) {
       {hov && tip && (
         <div
           className="pointer-events-none absolute z-20 rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
-          style={{ left: tip.x + 14, top: tip.y + 14 }}
+          style={
+            tip.x > tip.w - 220
+              ? { right: tip.w - tip.x + 14, top: tip.y + 14 }
+              : { left: tip.x + 14, top: tip.y + 14 }
+          }
         >
           <div className="font-medium">{hov.name}</div>
           <div className="flex items-center gap-1.5 text-xs text-muted">
