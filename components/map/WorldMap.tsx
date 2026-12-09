@@ -2,12 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BASIS_INFO, type Basis } from "@/data/countries";
+import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universities";
 import type { MapCountry, MapData, MapPin, MapState } from "@/lib/geo";
 import { BASIS_COLOR } from "./basis";
 
 const VIEW_W = 1600;
 const VIEW_H = 900;
 const ZOOM_MS = 750;
+/** Pins drop in one after another, finishing within this time however many there are. */
+const PIN_STAGGER_MS = 90;
+const PIN_STAGGER_TOTAL_MS = 1200;
 const COUNTRY_MAX_ZOOM = 40;
 const STATE_MAX_ZOOM = 400;
 /** Where a selected state is fit (view coordinates); insets are hidden then. */
@@ -70,6 +74,7 @@ export default function WorldMap({ data }: { data: MapData }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedState, setSelectedState] = useState<string | null>(null);
   const [settled, setSettled] = useState<string | null>(null);
+  const [hoveredPin, setHoveredPin] = useState<MapPin | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -109,6 +114,9 @@ export default function WorldMap({ data }: { data: MapData }) {
         (p) => p.countryIso3 === sel.iso3 && (!selState || p.stateId === selState.id),
       )
     : [];
+  // Drawn last = on top, so the best-ranked pins win where they overlap.
+  const drawPins = [...viewPins].sort((a, b) => b.bestRank - a.bestRank);
+  const pinStagger = Math.min(PIN_STAGGER_MS, PIN_STAGGER_TOTAL_MS / Math.max(drawPins.length, 1));
 
   // Show pins once the zoom transition has finished.
   useEffect(() => {
@@ -119,6 +127,7 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function clearHover() {
     setHovered(null);
+    setHoveredPin(null);
     setTip(null);
   }
 
@@ -332,19 +341,31 @@ export default function WorldMap({ data }: { data: MapData }) {
         </defs>
 
         {pinsVisible &&
-          viewPins.map((p, i) => {
+          drawPins.map((p, i) => {
             const { x, y } = pinXY(p);
             return (
               <g
                 key={p.universityId}
                 className="pin"
+                data-hovered={hoveredPin?.universityId === p.universityId || undefined}
                 transform={`translate(${x} ${y})`}
-                style={{ animationDelay: `${i * 90}ms` }}
+                style={{ animationDelay: `${Math.round(i * pinStagger)}ms` }}
                 onClick={(e) => e.stopPropagation()}
+                onMouseEnter={(e) => {
+                  setHoveredPin(p);
+                  moveTip(e);
+                }}
+                onMouseMove={moveTip}
+                onMouseLeave={() => {
+                  setHoveredPin((h) => (h?.universityId === p.universityId ? null : h));
+                  setTip(null);
+                }}
               >
                 {/* Tip sits exactly on the university's location. */}
                 <g className="pin-body">
                   <path d={PIN_PATH} className="pin-shape" />
+                  {/* Logos are drawn for light backgrounds, so keep them on white in dark mode too. */}
+                  <circle cy={-PIN_HEAD_Y} r={PIN_LOGO_R + 2} className="pin-logo-bg" />
                   <image
                     href={p.logo}
                     x={-PIN_LOGO_R}
@@ -352,11 +373,8 @@ export default function WorldMap({ data }: { data: MapData }) {
                     width={PIN_LOGO_R * 2}
                     height={PIN_LOGO_R * 2}
                     clipPath="url(#pin-logo-clip)"
-                    preserveAspectRatio="xMidYMid slice"
+                    preserveAspectRatio="xMidYMid meet"
                   />
-                  <text y={-PIN_HEAD_Y - PIN_HEAD_R - 14} className="pin-label">
-                    {p.name}
-                  </text>
                 </g>
               </g>
             );
@@ -364,16 +382,35 @@ export default function WorldMap({ data }: { data: MapData }) {
       </svg>
 
       {/* Tooltip */}
-      {tip && (hov || (sel && !selState && hovered)) && (
+      {tip && (hoveredPin || hov || (sel && !selState && hovered)) && (
         <div
-          className="pointer-events-none absolute z-20 rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
+          className="pointer-events-none absolute z-20 max-w-xs rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
           style={
-            tip.x > tip.w - 220
+            tip.x > tip.w - 280
               ? { right: tip.w - tip.x + 14, top: tip.y + 14 }
               : { left: tip.x + 14, top: tip.y + 14 }
           }
         >
-          {hov?.kind === "country" ? (
+          {hoveredPin ? (
+            <>
+              <div className="font-medium">{hoveredPin.name}</div>
+              <div className="text-xs text-muted">{hoveredPin.city}</div>
+              <div className="mt-1 flex gap-3 text-xs tabular-nums">
+                {RANKING_SOURCES.map((s) => (
+                  <span key={s.key}>
+                    <span className="text-muted">{s.label}</span>{" "}
+                    {formatRank(hoveredPin.rankings[s.key])}
+                  </span>
+                ))}
+              </div>
+              {REGIONAL_SOURCES.filter((s) => hoveredPin.rankings[s.key]).map((s) => (
+                <div key={s.key} className="text-xs tabular-nums">
+                  <span className="text-muted">{s.label}</span>{" "}
+                  {formatRank(hoveredPin.rankings[s.key])}
+                </div>
+              ))}
+            </>
+          ) : hov?.kind === "country" ? (
             <>
               <div className="font-medium">{hov.country.name}</div>
               <div className="flex items-center gap-1.5 text-xs text-muted">

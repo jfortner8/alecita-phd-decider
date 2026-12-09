@@ -190,26 +190,11 @@ body {
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
-.pin-label {
-  fill: var(--foreground);
-  font-size: 20px;
-  font-weight: 600;
-  text-anchor: middle;
-  paint-order: stroke;
-  stroke: var(--background);
-  stroke-width: 5px;
-  stroke-linejoin: round;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 150ms ease, transform 150ms ease;
-  pointer-events: none;
+.pin-logo-bg {
+  fill: #fff;
 }
-.pin:hover .pin-label {
-  opacity: 1;
-  transform: none;
-}
-.pin:hover .pin-shape {
-  stroke-width: 2.5;
+.pin[data-hovered] .pin-shape {
+  stroke-width: 3;
 }
 
 @keyframes rise {
