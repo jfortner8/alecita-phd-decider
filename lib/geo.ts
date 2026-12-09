@@ -1,0 +1,244 @@
+import type { Feature, FeatureCollection, MultiPolygon, Polygon, Position } from "geojson";
+import {
+  geoCentroid,
+  geoConicConformal,
+  geoConicEqualArea,
+  geoContains,
+  geoPath,
+  type GeoProjection,
+} from "d3-geo";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import worldTopo from "world-atlas/countries-50m.json";
+import { BASIS_INFO, COUNTRIES, type Basis, type Region } from "@/data/countries";
+import { UNIVERSITIES } from "@/data/universities";
+import {
+  classifyPart,
+  EXTRA_FEATURES,
+  INSET_ORDER,
+  SKIP_FEATURE_NAMES,
+} from "@/lib/territories";
+
+export const VIEW_W = 1600;
+export const VIEW_H = 900;
+
+type Box = { x: number; y: number; w: number; h: number };
+type Bounds = [[number, number], [number, number]];
+
+export type MapInset = { name: string; d: string; box: Box };
+
+export type MapCountry = {
+  id: string;
+  iso3: string;
+  name: string;
+  region: Region;
+  basis: Basis;
+  basisLabel: string;
+  workNote: string;
+  /** Mainland path in overview coordinates. */
+  d: string;
+  /** Parts shown only in the overview (e.g. Alaska), hidden when zoomed. */
+  dOverviewOnly: string | null;
+  /** Bounds of the mainland path in overview coordinates. */
+  bounds: Bounds;
+  centroid: [number, number];
+  /** Where the mainland should fit when this country is zoomed (view coordinates). */
+  zoomArea: Box;
+  /** Territory boxes drawn when zoomed (view coordinates). */
+  insets: MapInset[];
+};
+
+export type MapPin = {
+  universityId: string;
+  name: string;
+  city: string;
+  logo: string;
+  countryIso3: string;
+  x: number;
+  y: number;
+  /** "overview": transform with the zoom; "view": already in view coordinates (inset). */
+  space: "overview" | "view";
+};
+
+export type MapData = { countries: MapCountry[]; pins: MapPin[] };
+
+const REGION_SLOTS: Record<Region, Bounds> = {
+  americas: [[30, 130], [560, 790]],
+  europe: [[600, 40], [1220, 860]],
+  oceania: [[1270, 300], [1575, 760]],
+};
+
+function regionProjection(region: Region): GeoProjection {
+  switch (region) {
+    case "americas":
+      return geoConicEqualArea().parallels([25, 60]).rotate([100, 0]);
+    case "europe":
+      return geoConicConformal().parallels([40, 65]).rotate([-10, 0]);
+    case "oceania":
+      return geoConicEqualArea().parallels([-15, -40]).rotate([-150, 0]);
+  }
+}
+
+const INSET_COLUMN = { x: 1300, w: 270, top: 80, bottom: 870, gap: 14 };
+// Leave room at the top for the country header + info panel.
+const ZOOM_TOP = 230;
+const ZOOM_BOTTOM = 870;
+
+function multi(polys: Position[][][]): Feature<MultiPolygon> {
+  return { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: polys } };
+}
+
+function polygonsOf(f: Feature): Position[][][] {
+  const g = f.geometry;
+  if (g.type === "Polygon") return [(g as Polygon).coordinates];
+  if (g.type === "MultiPolygon") return (g as MultiPolygon).coordinates;
+  return [];
+}
+
+type CountryParts = {
+  main: Position[][][];
+  overviewOnly: Position[][][];
+  insets: Map<string, Position[][][]>;
+};
+
+function splitCountries(): Map<string, CountryParts> {
+  const topo = worldTopo as unknown as Topology<{ countries: GeometryCollection }>;
+  const fc = feature(topo, topo.objects.countries) as FeatureCollection;
+  const iso3ById = new Map(COUNTRIES.map((c) => [c.id, c.iso3]));
+  const parts = new Map<string, CountryParts>(
+    COUNTRIES.map((c) => [c.iso3, { main: [], overviewOnly: [], insets: new Map() }]),
+  );
+
+  for (const f of fc.features) {
+    const id = String(f.id);
+    const name = (f.properties as { name?: string } | null)?.name ?? "";
+    if (SKIP_FEATURE_NAMES.has(name)) continue;
+    const iso3 = iso3ById.get(id) ?? EXTRA_FEATURES[id];
+    if (!iso3) continue;
+    const target = parts.get(iso3)!;
+    for (const poly of polygonsOf(f)) {
+      const c = geoCentroid({ type: "Polygon", coordinates: poly }) as [number, number];
+      const role = classifyPart(iso3, id, c);
+      if (role.kind === "main") target.main.push(poly);
+      else if (role.kind === "inset") {
+        if (role.inOverview) target.overviewOnly.push(poly);
+        const list = target.insets.get(role.inset) ?? [];
+        list.push(poly);
+        target.insets.set(role.inset, list);
+      }
+    }
+  }
+  return parts;
+}
+
+function insetProjection(f: Feature, box: Box): GeoProjection {
+  const [lon, lat] = geoCentroid(f);
+  return geoConicEqualArea()
+    .rotate([-lon, 0])
+    .parallels([lat - 4, lat + 4])
+    .fitExtent(
+      [
+        [box.x + 14, box.y + 30],
+        [box.x + box.w - 14, box.y + box.h - 12],
+      ],
+      f,
+    );
+}
+
+let cached: MapData | null = null;
+
+/** Projects all eligible countries and universities. Pure and static, so it runs at build time. */
+export function getMapData(): MapData {
+  if (cached) return cached;
+  const parts = splitCountries();
+  const countries: MapCountry[] = [];
+  const pins: MapPin[] = [];
+  const projections = new Map<string, GeoProjection>();
+  const insetProjections = new Map<string, { feature: Feature; projection: GeoProjection }[]>();
+
+  for (const region of Object.keys(REGION_SLOTS) as Region[]) {
+    const regionCountries = COUNTRIES.filter((c) => c.region === region);
+    const extent: FeatureCollection = {
+      type: "FeatureCollection",
+      features: regionCountries.map((c) => {
+        const p = parts.get(c.iso3)!;
+        return multi([...p.main, ...p.overviewOnly]);
+      }),
+    };
+    const projection = regionProjection(region).fitExtent(REGION_SLOTS[region], extent);
+    const path = geoPath(projection).digits(2);
+
+    for (const c of regionCountries) {
+      projections.set(c.iso3, projection);
+      const p = parts.get(c.iso3)!;
+      const mainFeature = multi(p.main);
+
+      const rank = (name: string) => {
+        const i = INSET_ORDER.indexOf(name);
+        return i === -1 ? INSET_ORDER.length : i;
+      };
+      const insetNames = [...p.insets.keys()].sort((a, b) => rank(a) - rank(b));
+      const n = insetNames.length;
+      const insetH =
+        n === 0
+          ? 0
+          : Math.min(
+              220,
+              (INSET_COLUMN.bottom - INSET_COLUMN.top - INSET_COLUMN.gap * (n - 1)) / n,
+            );
+      const insets: MapInset[] = [];
+      const insetProj: { feature: Feature; projection: GeoProjection }[] = [];
+      insetNames.forEach((name, i) => {
+        const box: Box = {
+          x: INSET_COLUMN.x,
+          y: INSET_COLUMN.top + i * (insetH + INSET_COLUMN.gap),
+          w: INSET_COLUMN.w,
+          h: insetH,
+        };
+        const f = multi(p.insets.get(name)!);
+        const proj = insetProjection(f, box);
+        insets.push({ name, d: geoPath(proj).digits(2)(f) ?? "", box });
+        insetProj.push({ feature: f, projection: proj });
+      });
+      insetProjections.set(c.iso3, insetProj);
+
+      const zoomRight = n > 0 ? INSET_COLUMN.x - 40 : VIEW_W - 40;
+      countries.push({
+        id: c.id,
+        iso3: c.iso3,
+        name: c.name,
+        region,
+        basis: c.basis,
+        basisLabel: BASIS_INFO[c.basis].label,
+        workNote: c.workNote,
+        d: path(mainFeature) ?? "",
+        dOverviewOnly: p.overviewOnly.length ? path(multi(p.overviewOnly)) : null,
+        bounds: path.bounds(mainFeature) as Bounds,
+        centroid: path.centroid(mainFeature) as [number, number],
+        zoomArea: { x: 40, y: ZOOM_TOP, w: zoomRight - 40, h: ZOOM_BOTTOM - ZOOM_TOP },
+        insets,
+      });
+    }
+  }
+
+  for (const u of UNIVERSITIES) {
+    const point: [number, number] = [u.lng, u.lat];
+    const base = {
+      universityId: u.id,
+      name: u.name,
+      city: u.city,
+      logo: u.logo,
+      countryIso3: u.countryIso3,
+    };
+    const inInset = insetProjections
+      .get(u.countryIso3)
+      ?.find((ip) => geoContains(ip.feature, point));
+    const projection = inInset?.projection ?? projections.get(u.countryIso3);
+    const xy = projection?.(point);
+    if (!xy) continue;
+    pins.push({ ...base, x: xy[0], y: xy[1], space: inInset ? "view" : "overview" });
+  }
+
+  cached = { countries, pins };
+  return cached;
+}
