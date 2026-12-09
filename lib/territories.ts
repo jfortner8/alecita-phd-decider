@@ -32,16 +32,24 @@ export const INSET_ORDER = [
 export type PartRole =
   | { kind: "main" }
   | { kind: "drop" }
-  /** `inOverview` keeps the part in the floating overview (e.g. Alaska touches Canada). */
-  | { kind: "inset"; inset: string; inOverview: boolean };
+  /**
+   * `inOverview` keeps the part in the floating overview (e.g. Alaska).
+   * `overviewScale` enlarges tiny parts there (around their shared centre) so
+   * they're visible; zoomed insets stay true to scale.
+   */
+  | { kind: "inset"; inset: string; inOverview: boolean; overviewScale?: number };
 
 const MAIN: PartRole = { kind: "main" };
 const DROP: PartRole = { kind: "drop" };
-const inset = (name: string, inOverview = false): PartRole => ({
+const inset = (name: string, inOverview = false, overviewScale?: number): PartRole => ({
   kind: "inset",
   inset: name,
   inOverview,
+  overviewScale,
 });
+
+/** Caribbean US territories are only a few pixels wide in the overview. */
+const CARIBBEAN_OVERVIEW_SCALE = 2;
 
 export function classifyPart(
   iso3: string,
@@ -50,8 +58,9 @@ export function classifyPart(
 ): PartRole {
   switch (iso3) {
     case "USA":
-      if (featureId === "630") return inset("Puerto Rico");
-      if (featureId === "850") return inset("U.S. Virgin Islands");
+      if (featureId === "630") return inset("Puerto Rico", true, CARIBBEAN_OVERVIEW_SCALE);
+      if (featureId === "850")
+        return inset("U.S. Virgin Islands", true, CARIBBEAN_OVERVIEW_SCALE);
       if (lon > 0) return DROP; // Aleutians across the antimeridian
       if (lat < 25 && lon < -150) return inset("Hawaii");
       if (lat > 50 && lon < -129) return inset("Alaska", true);

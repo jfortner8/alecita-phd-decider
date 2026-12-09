@@ -5,7 +5,9 @@ import {
   geoConicEqualArea,
   geoContains,
   geoPath,
+  geoTransform,
   type GeoProjection,
+  type GeoStreamWrapper,
 } from "d3-geo";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -34,6 +36,9 @@ export type MapCountry = {
   region: Region;
   basis: Basis;
   basisLabel: string;
+  /** Why Alecita can study here (addressed to her). */
+  studyNote: string;
+  /** Why John can work here (third person). */
   workNote: string;
   /** Mainland path in overview coordinates. */
   d: string;
@@ -98,6 +103,8 @@ function polygonsOf(f: Feature): Position[][][] {
 type CountryParts = {
   main: Position[][][];
   overviewOnly: Position[][][];
+  /** Overview-only parts drawn enlarged around their shared centre. */
+  overviewScaled: { polys: Position[][][]; scale: number };
   insets: Map<string, Position[][][]>;
 };
 
@@ -106,7 +113,10 @@ function splitCountries(): Map<string, CountryParts> {
   const fc = feature(topo, topo.objects.countries) as FeatureCollection;
   const iso3ById = new Map(COUNTRIES.map((c) => [c.id, c.iso3]));
   const parts = new Map<string, CountryParts>(
-    COUNTRIES.map((c) => [c.iso3, { main: [], overviewOnly: [], insets: new Map() }]),
+    COUNTRIES.map((c) => [
+      c.iso3,
+      { main: [], overviewOnly: [], overviewScaled: { polys: [], scale: 1 }, insets: new Map() },
+    ]),
   );
 
   for (const f of fc.features) {
@@ -121,7 +131,10 @@ function splitCountries(): Map<string, CountryParts> {
       const role = classifyPart(iso3, id, c);
       if (role.kind === "main") target.main.push(poly);
       else if (role.kind === "inset") {
-        if (role.inOverview) target.overviewOnly.push(poly);
+        if (role.inOverview && role.overviewScale) {
+          target.overviewScaled.polys.push(poly);
+          target.overviewScaled.scale = role.overviewScale;
+        } else if (role.inOverview) target.overviewOnly.push(poly);
         const list = target.insets.get(role.inset) ?? [];
         list.push(poly);
         target.insets.set(role.inset, list);
@@ -143,6 +156,27 @@ function insetProjection(f: Feature, box: Box): GeoProjection {
       ],
       f,
     );
+}
+
+/** Overview-only parts, with tiny ones enlarged around their shared projected centre. */
+function overviewOnlyPath(p: CountryParts, projection: GeoProjection): string | null {
+  const out: string[] = [];
+  if (p.overviewOnly.length) out.push(geoPath(projection).digits(2)(multi(p.overviewOnly)) ?? "");
+  const { polys, scale } = p.overviewScaled;
+  if (polys.length) {
+    const f = multi(polys);
+    const [cx, cy] = geoPath(projection).centroid(f);
+    const enlarge = geoTransform({
+      point(x, y) {
+        this.stream.point(cx + (x - cx) * scale, cy + (y - cy) * scale);
+      },
+    });
+    const scaled: GeoStreamWrapper = {
+      stream: (s) => projection.stream(enlarge.stream(s)),
+    };
+    out.push(geoPath(scaled).digits(2)(f) ?? "");
+  }
+  return out.length ? out.join("") : null;
 }
 
 let cached: MapData | null = null;
@@ -210,9 +244,10 @@ export function getMapData(): MapData {
         region,
         basis: c.basis,
         basisLabel: BASIS_INFO[c.basis].label,
+        studyNote: c.studyNote,
         workNote: c.workNote,
         d: path(mainFeature) ?? "",
-        dOverviewOnly: p.overviewOnly.length ? path(multi(p.overviewOnly)) : null,
+        dOverviewOnly: overviewOnlyPath(p, projection),
         bounds: path.bounds(mainFeature) as Bounds,
         centroid: path.centroid(mainFeature) as [number, number],
         zoomArea: { x: 40, y: ZOOM_TOP, w: zoomRight - 40, h: ZOOM_BOTTOM - ZOOM_TOP },

@@ -265,14 +265,15 @@ export default function WorldMap({ data }: { data: MapData }) {
                     : `${selPins.length} ${selPins.length === 1 ? "university" : "universities"}`}
                 </span>
               </div>
-              <p className="mt-1 text-muted">{sel.workNote}</p>
+              <p className="mt-1.5 text-foreground/85">{sel.studyNote}</p>
+              <p className="mt-0.5 text-muted">{sel.workNote}</p>
             </div>
           </div>
         ) : (
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">Where could we go?</h1>
             <p className="mt-1 text-sm text-muted">
-              {countries.length} countries where Alecita can do a PhD and you can work.
+              {countries.length} countries where you can do your PhD and John can work.
             </p>
           </div>
         )}
