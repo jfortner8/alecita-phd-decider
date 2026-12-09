@@ -143,10 +143,11 @@ body {
   animation-delay: inherit;
   filter: drop-shadow(0 4px 8px var(--shadow));
 }
-.pin-ring {
+.pin-shape {
   fill: var(--background);
   stroke: var(--foreground);
   stroke-width: 1.5;
+  stroke-linejoin: round;
 }
 .pin-label {
   fill: var(--foreground);
@@ -155,8 +156,19 @@ body {
   text-anchor: middle;
   paint-order: stroke;
   stroke: var(--background);
-  stroke-width: 4px;
+  stroke-width: 5px;
   stroke-linejoin: round;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  pointer-events: none;
+}
+.pin:hover .pin-label {
+  opacity: 1;
+  transform: none;
+}
+.pin:hover .pin-shape {
+  stroke-width: 2.5;
 }
 
 @keyframes rise {

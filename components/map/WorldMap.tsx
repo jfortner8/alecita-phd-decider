@@ -10,6 +10,20 @@ const VIEW_H = 900;
 const ZOOM_MS = 750;
 const MAX_ZOOM = 40;
 
+// Map pin: a circular head holding the logo, tapering to a point at (0, 0).
+const PIN_HEAD_R = 32;
+const PIN_HEAD_Y = 50; // head centre above the tip
+const PIN_LOGO_R = 26;
+const PIN_PATH = (() => {
+  // Tangent points where the sides leave the circle toward the tip.
+  const d = PIN_HEAD_Y;
+  const r = PIN_HEAD_R;
+  const a = Math.asin(r / d);
+  const tx = r * Math.cos(a);
+  const ty = -d + r * Math.sin(a);
+  return `M0 0 L${-tx} ${ty} A${r} ${r} 0 1 1 ${tx} ${ty} Z`;
+})();
+
 type Transform = { k: number; tx: number; ty: number };
 const IDENTITY: Transform = { k: 1, tx: 0, ty: 0 };
 
@@ -196,6 +210,13 @@ export default function WorldMap({ data }: { data: MapData }) {
             </g>
           ))}
 
+        <defs>
+          {/* userSpaceOnUse: resolved in each pin's own (translated) coordinates. */}
+          <clipPath id="pin-logo-clip" clipPathUnits="userSpaceOnUse">
+            <circle cx={0} cy={-PIN_HEAD_Y} r={PIN_LOGO_R} />
+          </clipPath>
+        </defs>
+
         {pinsVisible &&
           selPins.map((p, i) => {
             const { x, y } = pinXY(p);
@@ -207,13 +228,21 @@ export default function WorldMap({ data }: { data: MapData }) {
                 style={{ animationDelay: `${i * 90}ms` }}
                 onClick={(e) => e.stopPropagation()}
               >
+                {/* Tip sits exactly on the university's location. */}
                 <g className="pin-body">
-                  <circle r={32} className="pin-ring" />
-                  <image href={p.logo} x={-26} y={-26} width={52} height={52} />
-                  <text y={58} className="pin-label">
+                  <path d={PIN_PATH} className="pin-shape" />
+                  <image
+                    href={p.logo}
+                    x={-PIN_LOGO_R}
+                    y={-PIN_HEAD_Y - PIN_LOGO_R}
+                    width={PIN_LOGO_R * 2}
+                    height={PIN_LOGO_R * 2}
+                    clipPath="url(#pin-logo-clip)"
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                  <text y={-PIN_HEAD_Y - PIN_HEAD_R - 14} className="pin-label">
                     {p.name}
                   </text>
-                  <title>{`${p.name} · ${p.city}`}</title>
                 </g>
               </g>
             );
