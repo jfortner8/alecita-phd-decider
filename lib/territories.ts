@@ -49,7 +49,7 @@ const inset = (name: string, inOverview = false, overviewScale?: number): PartRo
 });
 
 /** Caribbean US territories are only a few pixels wide in the overview. */
-const CARIBBEAN_OVERVIEW_SCALE = 2;
+const CARIBBEAN_OVERVIEW_SCALE = 3.5;
 
 export function classifyPart(
   iso3: string,

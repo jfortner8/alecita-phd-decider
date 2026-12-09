@@ -67,22 +67,38 @@ export type MapPin = {
 
 export type MapData = { countries: MapCountry[]; pins: MapPin[] };
 
-const REGION_SLOTS: Record<Region, Bounds> = {
-  americas: [[30, 130], [560, 790]],
-  europe: [[600, 40], [1220, 860]],
-  oceania: [[1270, 300], [1575, 760]],
-};
-
-function regionProjection(region: Region): GeoProjection {
-  switch (region) {
-    case "americas":
-      return geoConicEqualArea().parallels([25, 60]).rotate([100, 0]);
-    case "europe":
-      return geoConicConformal().parallels([40, 65]).rotate([-10, 0]);
-    case "oceania":
-      return geoConicEqualArea().parallels([-15, -40]).rotate([-150, 0]);
-  }
-}
+/**
+ * Floating "islands" in the overview. Countries that touch share a group (and
+ * so a projection and scale); countries that touch nothing float on their own
+ * and can be drawn larger than true scale. Each group is fit into its slot.
+ */
+const LAYOUT: { iso3: string[]; slot: Bounds; projection: () => GeoProjection }[] = [
+  {
+    iso3: ["USA", "CAN"],
+    slot: [[10, 90], [540, 560]],
+    projection: () => geoConicEqualArea().parallels([25, 60]).rotate([100, 0]),
+  },
+  {
+    iso3: ["DOM"],
+    slot: [[400, 610], [570, 700]],
+    projection: () => geoConicConformal().parallels([17, 21]).rotate([70, 0]),
+  },
+  {
+    iso3: COUNTRIES.filter((c) => c.region === "europe").map((c) => c.iso3),
+    slot: [[650, 100], [1270, 890]],
+    projection: () => geoConicConformal().parallels([40, 65]).rotate([-10, 0]),
+  },
+  {
+    iso3: ["AUS"],
+    slot: [[1295, 330], [1590, 640]],
+    projection: () => geoConicEqualArea().parallels([-18, -36]).rotate([-134, 0]),
+  },
+  {
+    iso3: ["NZL"],
+    slot: [[1460, 640], [1590, 860]],
+    projection: () => geoConicConformal().parallels([-37, -45]).rotate([-173, 0]),
+  },
+];
 
 const INSET_COLUMN = { x: 1300, w: 270, top: 80, bottom: 870, gap: 14 };
 // Leave room at the top for the country header + info panel.
@@ -190,19 +206,20 @@ export function getMapData(): MapData {
   const projections = new Map<string, GeoProjection>();
   const insetProjections = new Map<string, { feature: Feature; projection: GeoProjection }[]>();
 
-  for (const region of Object.keys(REGION_SLOTS) as Region[]) {
-    const regionCountries = COUNTRIES.filter((c) => c.region === region);
+  for (const group of LAYOUT) {
+    const groupCountries = COUNTRIES.filter((c) => group.iso3.includes(c.iso3));
     const extent: FeatureCollection = {
       type: "FeatureCollection",
-      features: regionCountries.map((c) => {
+      features: groupCountries.map((c) => {
         const p = parts.get(c.iso3)!;
         return multi([...p.main, ...p.overviewOnly]);
       }),
     };
-    const projection = regionProjection(region).fitExtent(REGION_SLOTS[region], extent);
+    const projection = group.projection().fitExtent(group.slot, extent);
     const path = geoPath(projection).digits(2);
 
-    for (const c of regionCountries) {
+    for (const c of groupCountries) {
+      const region = c.region;
       projections.set(c.iso3, projection);
       const p = parts.get(c.iso3)!;
       const mainFeature = multi(p.main);
