@@ -12,6 +12,7 @@ import {
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import worldTopo from "world-atlas/countries-50m.json";
+import admin1Topo from "@/data/admin1.json";
 import { BASIS_INFO, COUNTRIES, type Basis, type Region } from "@/data/countries";
 import { UNIVERSITIES } from "@/data/universities";
 import {
@@ -27,7 +28,26 @@ export const VIEW_H = 900;
 type Box = { x: number; y: number; w: number; h: number };
 type Bounds = [[number, number], [number, number]];
 
-export type MapInset = { name: string; d: string; box: Box };
+export type MapInset = {
+  name: string;
+  d: string;
+  box: Box;
+  /** The state this inset shows (e.g. Alaska), so clicking it opens that state. */
+  stateId: string | null;
+  uniCount: number;
+};
+
+export type MapState = {
+  id: string;
+  name: string;
+  /** Path in overview coordinates (same projection as its country). */
+  d: string;
+  bounds: Bounds;
+  centroid: [number, number];
+  /** Set for states shown in an inset box in the country view (e.g. Alaska, Hawaii). */
+  inset: string | null;
+  uniCount: number;
+};
 
 export type MapCountry = {
   id: string;
@@ -51,6 +71,9 @@ export type MapCountry = {
   zoomArea: Box;
   /** Territory boxes drawn when zoomed (view coordinates). */
   insets: MapInset[];
+  /** States/provinces with their own government; empty if not subdivided. */
+  states: MapState[];
+  uniCount: number;
 };
 
 export type MapPin = {
@@ -59,10 +82,12 @@ export type MapPin = {
   city: string;
   logo: string;
   countryIso3: string;
+  stateId: string | null;
+  /** Overview coordinates: transformed with the zoom. */
   x: number;
   y: number;
-  /** "overview": transform with the zoom; "view": already in view coordinates (inset). */
-  space: "overview" | "view";
+  /** View coordinates inside an inset box, used in the country view. */
+  inset: { x: number; y: number } | null;
 };
 
 export type MapData = { countries: MapCountry[]; pins: MapPin[] };
@@ -211,6 +236,48 @@ function overviewOnlyPath(p: CountryParts, projection: GeoProjection): string | 
   return out.length ? out.join("") : null;
 }
 
+/** Raw (unprojected) state features by country, from data/admin1.json. */
+const stateFeatures: Map<string, Feature[]> = (() => {
+  const topo = admin1Topo as unknown as Topology<{ states: GeometryCollection }>;
+  const fc = feature(topo, topo.objects.states) as FeatureCollection;
+  const out = new Map<string, Feature[]>();
+  for (const f of fc.features) {
+    const iso3 = (f.properties as { iso3: string }).iso3;
+    out.set(iso3, [...(out.get(iso3) ?? []), f]);
+  }
+  return out;
+})();
+
+/** Projects a country's states with its overview projection, applying territory rules. */
+function projectStates(iso3: string, path: ReturnType<typeof geoPath>): MapState[] {
+  const out: MapState[] = [];
+  for (const f of stateFeatures.get(iso3) ?? []) {
+    const kept: Position[][][] = [];
+    let inset: string | null = null;
+    let allInset = true;
+    for (const poly of polygonsOf(f)) {
+      const c = geoCentroid({ type: "Polygon", coordinates: poly }) as [number, number];
+      const role = classifyPart(iso3, "", c);
+      if (role.kind === "drop") continue;
+      kept.push(poly);
+      if (role.kind === "inset") inset = role.inset;
+      else allInset = false;
+    }
+    if (!kept.length) continue;
+    const g = multi(kept);
+    out.push({
+      id: String(f.id),
+      name: (f.properties as { name: string }).name,
+      d: path(g) ?? "",
+      bounds: path.bounds(g) as Bounds,
+      centroid: path.centroid(g) as [number, number],
+      inset: allInset ? inset : null,
+      uniCount: 0,
+    });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 let cached: MapData | null = null;
 
 /** Projects all eligible countries and universities. Pure and static, so it runs at build time. */
@@ -264,10 +331,21 @@ export function getMapData(): MapData {
         };
         const f = multi(p.insets.get(name)!);
         const proj = insetProjection(f, box);
-        insets.push({ name, d: geoPath(proj).digits(2)(f) ?? "", box });
+        insets.push({
+          name,
+          d: geoPath(proj).digits(2)(f) ?? "",
+          box,
+          stateId: null,
+          uniCount: 0,
+        });
         insetProj.push({ feature: f, projection: proj });
       });
       insetProjections.set(c.iso3, insetProj);
+
+      const states = projectStates(c.iso3, path);
+      for (const inset of insets) {
+        inset.stateId = states.find((s) => s.inset === inset.name)?.id ?? null;
+      }
 
       const zoomRight = n > 0 ? INSET_COLUMN.x - 40 : VIEW_W - 40;
       countries.push({
@@ -285,26 +363,45 @@ export function getMapData(): MapData {
         centroid: path.centroid(mainFeature) as [number, number],
         zoomArea: { x: 40, y: ZOOM_TOP, w: zoomRight - 40, h: ZOOM_BOTTOM - ZOOM_TOP },
         insets,
+        states,
+        uniCount: 0,
       });
     }
   }
 
+  const countryByIso = new Map(countries.map((c) => [c.iso3, c]));
   for (const u of UNIVERSITIES) {
+    const country = countryByIso.get(u.countryIso3);
+    const projection = projections.get(u.countryIso3);
     const point: [number, number] = [u.lng, u.lat];
-    const base = {
+    const xy = projection?.(point);
+    if (!country || !xy) continue;
+
+    const insetIdx =
+      insetProjections.get(u.countryIso3)?.findIndex((ip) => geoContains(ip.feature, point)) ??
+      -1;
+    const insetXY =
+      insetIdx >= 0 ? insetProjections.get(u.countryIso3)![insetIdx].projection(point) : null;
+    const stateId =
+      stateFeatures.get(u.countryIso3)?.find((s) => geoContains(s, point))?.id?.toString() ??
+      null;
+
+    country.uniCount++;
+    if (insetIdx >= 0) country.insets[insetIdx].uniCount++;
+    const state = country.states.find((s) => s.id === stateId);
+    if (state) state.uniCount++;
+
+    pins.push({
       universityId: u.id,
       name: u.name,
       city: u.city,
       logo: u.logo,
       countryIso3: u.countryIso3,
-    };
-    const inInset = insetProjections
-      .get(u.countryIso3)
-      ?.find((ip) => geoContains(ip.feature, point));
-    const projection = inInset?.projection ?? projections.get(u.countryIso3);
-    const xy = projection?.(point);
-    if (!xy) continue;
-    pins.push({ ...base, x: xy[0], y: xy[1], space: inInset ? "view" : "overview" });
+      stateId,
+      x: xy[0],
+      y: xy[1],
+      inset: insetXY ? { x: insetXY[0], y: insetXY[1] } : null,
+    });
   }
 
   cached = { countries, pins };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import SideNav from "@/components/SideNav";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
@@ -27,10 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className="flex h-full">
+        {/* Injected into <head> before hydration so there's no theme flash. */}
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
         <ThemeProvider>
           <Suspense fallback={<div className="w-56 shrink-0 border-r border-line bg-nav" />}>
             <SideNav />

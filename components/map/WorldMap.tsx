@@ -2,13 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BASIS_INFO, type Basis } from "@/data/countries";
-import type { MapCountry, MapData, MapPin } from "@/lib/geo";
+import type { MapCountry, MapData, MapPin, MapState } from "@/lib/geo";
 import { BASIS_COLOR } from "./basis";
 
 const VIEW_W = 1600;
 const VIEW_H = 900;
 const ZOOM_MS = 750;
-const MAX_ZOOM = 40;
+const COUNTRY_MAX_ZOOM = 40;
+const STATE_MAX_ZOOM = 400;
+/** Where a selected state is fit (view coordinates); insets are hidden then. */
+const STATE_AREA = { x: 40, y: 230, w: VIEW_W - 80, h: 640 };
+const EMPTY_FILL = "var(--empty)";
 
 // Map pin: a circular head holding the logo, tapering to a point at (0, 0).
 const PIN_HEAD_R = 32;
@@ -24,15 +28,15 @@ const PIN_PATH = (() => {
   return `M0 0 L${-tx} ${ty} A${r} ${r} 0 1 1 ${tx} ${ty} Z`;
 })();
 
+type Bounds = MapCountry["bounds"];
+type Box = { x: number; y: number; w: number; h: number };
 type Transform = { k: number; tx: number; ty: number };
 const IDENTITY: Transform = { k: 1, tx: 0, ty: 0 };
 
-function zoomTo(c: MapCountry): Transform {
-  const [[x0, y0], [x1, y1]] = c.bounds;
+function fit([[x0, y0], [x1, y1]]: Bounds, a: Box, maxZoom: number): Transform {
   const bw = Math.max(x1 - x0, 0.01);
   const bh = Math.max(y1 - y0, 0.01);
-  const a = c.zoomArea;
-  const k = Math.min(a.w / bw, a.h / bh, MAX_ZOOM);
+  const k = Math.min(a.w / bw, a.h / bh, maxZoom);
   return {
     k,
     tx: a.x + (a.w - bw * k) / 2 - x0 * k,
@@ -40,24 +44,31 @@ function zoomTo(c: MapCountry): Transform {
   };
 }
 
-function sizeOf(c: MapCountry) {
-  const [[x0, y0], [x1, y1]] = c.bounds;
+function sizeOf([[x0, y0], [x1, y1]]: Bounds) {
   return Math.max(x1 - x0, y1 - y0);
 }
 
-/** Small countries pop more so they're readable on hover. */
-function popScale(c: MapCountry) {
-  const s = sizeOf(c);
-  if (s < 12) return 2.4;
-  if (s < 30) return 1.5;
-  if (s < 80) return 1.22;
-  return 1.08;
+/** Small shapes pop more so they're readable on hover (`screen` = on-screen size). */
+function popScale(screen: number) {
+  if (screen < 12) return 2.4;
+  if (screen < 30) return 1.5;
+  if (screen < 80) return 1.22;
+  if (screen < 250) return 1.1;
+  return 1.05;
 }
+
+const center = ([[x0, y0], [x1, y1]]: Bounds) => `${(x0 + x1) / 2}px ${(y0 + y1) / 2}px`;
+const plural = (n: number) => `${n} ${n === 1 ? "university" : "universities"}`;
+
+type Hover =
+  | { kind: "country"; country: MapCountry }
+  | { kind: "state"; country: MapCountry; state: MapState };
 
 export default function WorldMap({ data }: { data: MapData }) {
   const { countries, pins } = data;
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [selectedState, setSelectedState] = useState<string | null>(null);
   const [settled, setSettled] = useState<string | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -67,38 +78,78 @@ export default function WorldMap({ data }: { data: MapData }) {
     [countries],
   );
   const sel = selected ? byIso[selected] : null;
-  const hov = hovered && !selected ? byIso[hovered] : null;
-  const t = sel ? zoomTo(sel) : IDENTITY;
-  const pinsVisible = settled !== null && settled === selected;
+  const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
+  const t = selState
+    ? fit(selState.bounds, STATE_AREA, STATE_MAX_ZOOM)
+    : sel
+      ? fit(sel.bounds, sel.zoomArea, COUNTRY_MAX_ZOOM)
+      : IDENTITY;
+  const viewKey = `${selected ?? ""}/${selectedState ?? ""}`;
+  const pinsVisible = settled === viewKey && selected !== null;
+
+  // What's under the mouse: a country in the overview, or a state when zoomed.
+  const hov: Hover | null = useMemo(() => {
+    if (!hovered) return null;
+    if (!sel) return byIso[hovered] ? { kind: "country", country: byIso[hovered] } : null;
+    if (selState) return null;
+    // Inset states (Alaska…) are hovered in their side box, so no pop on the main map.
+    const state = sel.states.find((s) => s.id === hovered && !s.inset);
+    return state ? { kind: "state", country: sel, state } : null;
+  }, [hovered, sel, selState, byIso]);
 
   const counts = useMemo(() => {
     const out: Partial<Record<Basis, number>> = {};
     for (const c of countries) out[c.basis] = (out[c.basis] ?? 0) + 1;
     return out;
   }, [countries]);
+  const emptyCount = countries.filter((c) => c.uniCount === 0).length;
 
-  const selPins = sel ? pins.filter((p) => p.countryIso3 === sel.iso3) : [];
+  const viewPins = sel
+    ? pins.filter(
+        (p) => p.countryIso3 === sel.iso3 && (!selState || p.stateId === selState.id),
+      )
+    : [];
 
   // Show pins once the zoom transition has finished.
   useEffect(() => {
     if (!selected) return;
-    const id = window.setTimeout(() => setSettled(selected), ZOOM_MS);
+    const id = window.setTimeout(() => setSettled(viewKey), ZOOM_MS);
     return () => window.clearTimeout(id);
-  }, [selected]);
+  }, [selected, viewKey]);
 
+  function clearHover() {
+    setHovered(null);
+    setTip(null);
+  }
+
+  function goUp() {
+    clearHover();
+    if (selectedState) setSelectedState(null);
+    else setSelected(null);
+  }
+
+  // Esc goes up one level: state → country → overview.
+  const goUpRef = useRef(goUp);
+  useEffect(() => {
+    goUpRef.current = goUp;
+  });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") goUpRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  function select(iso3: string) {
-    setHovered(null);
-    setTip(null);
-    setSettled(null);
+  function selectCountry(iso3: string) {
+    clearHover();
+    setSelectedState(null);
     setSelected(iso3);
+  }
+
+  function selectState(id: string) {
+    clearHover();
+    setSelectedState(id);
   }
 
   function moveTip(e: React.MouseEvent) {
@@ -106,11 +157,29 @@ export default function WorldMap({ data }: { data: MapData }) {
     if (r) setTip({ x: e.clientX - r.left, y: e.clientY - r.top, w: r.width });
   }
 
-  function pinXY(p: MapPin) {
-    return p.space === "view"
-      ? { x: p.x, y: p.y }
-      : { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
+  function hoverHandlers(id: string) {
+    return {
+      onMouseEnter: (e: React.MouseEvent) => {
+        setHovered(id);
+        moveTip(e);
+      },
+      onMouseMove: moveTip,
+      onMouseLeave: () => {
+        setHovered((h) => (h === id ? null : h));
+        setTip(null);
+      },
+    };
   }
+
+  function pinXY(p: MapPin) {
+    // In the country view, pins inside a territory box sit in that box.
+    if (!selState && p.inset) return p.inset;
+    return { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
+  }
+
+  const countryFill = (c: MapCountry) => (c.uniCount > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL);
+  const stateFill = (c: MapCountry, s: { uniCount: number }) =>
+    s.uniCount > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL;
 
   return (
     <div ref={wrapRef} className="map-canvas relative h-full w-full overflow-hidden">
@@ -118,7 +187,7 @@ export default function WorldMap({ data }: { data: MapData }) {
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         preserveAspectRatio="xMidYMid meet"
         className="absolute inset-0 h-full w-full"
-        onClick={() => selected && setSelected(null)}
+        onClick={() => selected && goUp()}
         role="img"
         aria-label="Map of eligible countries"
       >
@@ -129,86 +198,131 @@ export default function WorldMap({ data }: { data: MapData }) {
           {countries.map((c) => {
             const isSel = c.iso3 === selected;
             const faded = selected !== null && !isSel;
-            const tiny = sizeOf(c) < 10;
+            const showStates = isSel && c.states.length > 0;
             return (
               <g
                 key={c.iso3}
                 className="country"
                 data-faded={faded || undefined}
                 data-selected={isSel || undefined}
+                data-has-states={showStates || undefined}
                 data-hovered={c.iso3 === hovered && !selected ? true : undefined}
-                style={{ "--fill": BASIS_COLOR[c.basis] } as CSSProperties}
-                onMouseEnter={(e) => {
-                  if (selected) return;
-                  setHovered(c.iso3);
-                  moveTip(e);
-                }}
-                onMouseMove={(e) => !selected && moveTip(e)}
-                onMouseLeave={() => {
-                  setHovered((h) => (h === c.iso3 ? null : h));
-                  setTip(null);
-                }}
+                style={{ "--fill": countryFill(c) } as CSSProperties}
+                {...(selected ? {} : hoverHandlers(c.iso3))}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (!selected) select(c.iso3);
+                  if (!selected) selectCountry(c.iso3);
                 }}
               >
-                <path d={c.d} />
+                <path d={c.d} className="country-shape" />
                 {c.dOverviewOnly && <path d={c.dOverviewOnly} className="overview-only" />}
-                {tiny && (
+                {!selected && sizeOf(c.bounds) < 10 && (
                   <circle cx={c.centroid[0]} cy={c.centroid[1]} r={8} className="hit" />
                 )}
+
+                {showStates &&
+                  c.states.map((s) => {
+                    const isSelState = s.id === selectedState;
+                    // Inset states (Alaska, Hawaii…) live in side boxes in the country view.
+                    const hidden = selectedState ? !isSelState : s.inset !== null;
+                    return (
+                      <g
+                        key={s.id}
+                        className="state"
+                        data-hidden={hidden || undefined}
+                        data-selected={isSelState || undefined}
+                        data-hovered={s.id === hovered && !selectedState ? true : undefined}
+                        style={{ "--fill": stateFill(c, s) } as CSSProperties}
+                        {...(selectedState ? {} : hoverHandlers(s.id))}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (!selectedState) selectState(s.id);
+                        }}
+                      >
+                        <path d={s.d} />
+                        {!selectedState && sizeOf(s.bounds) * t.k < 10 && (
+                          <circle
+                            cx={s.centroid[0]}
+                            cy={s.centroid[1]}
+                            r={8 / t.k}
+                            className="hit"
+                          />
+                        )}
+                      </g>
+                    );
+                  })}
               </g>
             );
           })}
 
           {hov && (
             <g
-              key={hov.iso3}
+              key={hov.kind === "state" ? hov.state.id : hov.country.iso3}
               className="hover-pop"
               style={
                 {
-                  "--fill": BASIS_COLOR[hov.basis],
-                  "--pop": popScale(hov),
-                  transformOrigin: `${(hov.bounds[0][0] + hov.bounds[1][0]) / 2}px ${
-                    (hov.bounds[0][1] + hov.bounds[1][1]) / 2
-                  }px`,
+                  "--fill":
+                    hov.kind === "state"
+                      ? stateFill(hov.country, hov.state)
+                      : countryFill(hov.country),
+                  "--pop": popScale(
+                    sizeOf(hov.kind === "state" ? hov.state.bounds : hov.country.bounds) * t.k,
+                  ),
+                  transformOrigin: center(
+                    hov.kind === "state" ? hov.state.bounds : hov.country.bounds,
+                  ),
                 } as CSSProperties
               }
             >
-              <path d={hov.d} />
-              {hov.dOverviewOnly && <path d={hov.dOverviewOnly} />}
+              {hov.kind === "state" ? (
+                <path d={hov.state.d} />
+              ) : (
+                <>
+                  <path d={hov.country.d} />
+                  {hov.country.dOverviewOnly && <path d={hov.country.dOverviewOnly} />}
+                </>
+              )}
             </g>
           )}
         </g>
 
         {sel &&
-          sel.insets.map((inset, i) => (
-            <g
-              key={`${sel.iso3}-${inset.name}`}
-              className="inset"
-              style={
-                {
-                  "--fill": BASIS_COLOR[sel.basis],
-                  animationDelay: `${ZOOM_MS * 0.5 + i * 60}ms`,
-                } as CSSProperties
-              }
-              onClick={(e) => e.stopPropagation()}
-            >
-              <rect
-                x={inset.box.x}
-                y={inset.box.y}
-                width={inset.box.w}
-                height={inset.box.h}
-                rx={14}
-                className="inset-frame"
-              />
-              <text x={inset.box.x + 14} y={inset.box.y + 21} className="inset-label">
-                {inset.name}
-              </text>
-              <path d={inset.d} />
-            </g>
-          ))}
+          !selState &&
+          sel.insets.map((inset, i) => {
+            const clickable = inset.stateId !== null;
+            return (
+              <g
+                key={`${sel.iso3}-${inset.name}`}
+                className="inset"
+                data-clickable={clickable || undefined}
+                data-hovered={clickable && hovered === inset.stateId ? true : undefined}
+                style={
+                  {
+                    "--fill": stateFill(sel, inset),
+                    animationDelay: `${ZOOM_MS * 0.5 + i * 60}ms`,
+                  } as CSSProperties
+                }
+                {...(clickable ? hoverHandlers(inset.stateId!) : {})}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (inset.stateId) selectState(inset.stateId);
+                }}
+              >
+                <rect
+                  x={inset.box.x}
+                  y={inset.box.y}
+                  width={inset.box.w}
+                  height={inset.box.h}
+                  rx={14}
+                  className="inset-frame"
+                />
+                <text x={inset.box.x + 14} y={inset.box.y + 21} className="inset-label">
+                  {inset.name}
+                </text>
+                <path d={inset.d} />
+              </g>
+            );
+          })}
 
         <defs>
           {/* userSpaceOnUse: resolved in each pin's own (translated) coordinates. */}
@@ -218,7 +332,7 @@ export default function WorldMap({ data }: { data: MapData }) {
         </defs>
 
         {pinsVisible &&
-          selPins.map((p, i) => {
+          viewPins.map((p, i) => {
             const { x, y } = pinXY(p);
             return (
               <g
@@ -250,7 +364,7 @@ export default function WorldMap({ data }: { data: MapData }) {
       </svg>
 
       {/* Tooltip */}
-      {hov && tip && (
+      {tip && (hov || (sel && !selState && hovered)) && (
         <div
           className="pointer-events-none absolute z-20 rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
           style={
@@ -259,14 +373,34 @@ export default function WorldMap({ data }: { data: MapData }) {
               : { left: tip.x + 14, top: tip.y + 14 }
           }
         >
-          <div className="font-medium">{hov.name}</div>
-          <div className="flex items-center gap-1.5 text-xs text-muted">
-            <span
-              className="inline-block size-2 rounded-full"
-              style={{ background: BASIS_COLOR[hov.basis] }}
-            />
-            {hov.basisLabel}
-          </div>
+          {hov?.kind === "country" ? (
+            <>
+              <div className="font-medium">{hov.country.name}</div>
+              <div className="flex items-center gap-1.5 text-xs text-muted">
+                <span
+                  className="inline-block size-2 rounded-full"
+                  style={{ background: BASIS_COLOR[hov.country.basis] }}
+                />
+                {hov.country.basisLabel}
+              </div>
+              <div className="text-xs text-muted">
+                {hov.country.uniCount ? plural(hov.country.uniCount) : "No universities yet"}
+              </div>
+            </>
+          ) : (
+            (() => {
+              const s = hov?.kind === "state" ? hov.state : sel?.states.find((x) => x.id === hovered);
+              if (!s) return null;
+              return (
+                <>
+                  <div className="font-medium">{s.name}</div>
+                  <div className="text-xs text-muted">
+                    {s.uniCount ? plural(s.uniCount) : "No universities yet"}
+                  </div>
+                </>
+              );
+            })()
+          )}
         </div>
       )}
 
@@ -276,12 +410,14 @@ export default function WorldMap({ data }: { data: MapData }) {
           <div className="pointer-events-auto max-w-xl">
             <div className="flex items-center gap-3">
               <button
-                onClick={() => setSelected(null)}
+                onClick={goUp}
                 className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm shadow-sm backdrop-blur transition hover:bg-foreground/5"
               >
-                ← All countries
+                ← {selState ? sel.name : "All countries"}
               </button>
-              <h1 className="text-2xl font-semibold tracking-tight">{sel.name}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">
+                {selState ? selState.name : sel.name}
+              </h1>
             </div>
             <div className="mt-3 text-sm">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -293,9 +429,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                   {sel.basisLabel}
                 </span>
                 <span className="text-muted">
-                  {selPins.length === 0
-                    ? "No universities added here yet"
-                    : `${selPins.length} ${selPins.length === 1 ? "university" : "universities"}`}
+                  {viewPins.length === 0 ? "No universities added here yet" : plural(viewPins.length)}
                 </span>
               </div>
               <p className="mt-1.5 text-foreground/85">{sel.studyNote}</p>
@@ -326,6 +460,14 @@ export default function WorldMap({ data }: { data: MapData }) {
                 <span className="text-muted">{counts[b] ?? 0}</span>
               </li>
             ))}
+            <li className="flex items-center gap-2 border-t border-line pt-1.5">
+              <span
+                className="inline-block size-2.5 rounded-full"
+                style={{ background: EMPTY_FILL }}
+              />
+              <span>No universities yet</span>
+              <span className="text-muted">{emptyCount}</span>
+            </li>
           </ul>
         )}
       </div>
