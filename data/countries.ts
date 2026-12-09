@@ -164,7 +164,7 @@ export const COUNTRIES: EligibleCountry[] = [
     region: "americas",
     basis: "johns-citizenship",
     studyNote:
-      "As John's spouse, you can get a green card and study here. This includes Puerto Rico and the US Virgin Islands.",
+      "You can study here on an F-1 visa again, like you did for your undergrad and master's, or on a green card as John's spouse. This includes Puerto Rico and the US Virgin Islands.",
     workNote: "John is a US citizen, so he can work here.",
   },
 ];
