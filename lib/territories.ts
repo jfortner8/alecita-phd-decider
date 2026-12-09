@@ -37,19 +37,34 @@ export type PartRole =
    * `overviewScale` enlarges tiny parts there (around their shared centre) so
    * they're visible; zoomed insets stay true to scale.
    */
-  | { kind: "inset"; inset: string; inOverview: boolean; overviewScale?: number };
+  | {
+      kind: "inset";
+      inset: string;
+      inOverview: boolean;
+      overviewScale?: number;
+      /** Extra enlargement around the inset's own centre, on top of `overviewScale`. */
+      overviewExtraScale?: number;
+    };
 
 const MAIN: PartRole = { kind: "main" };
 const DROP: PartRole = { kind: "drop" };
-const inset = (name: string, inOverview = false, overviewScale?: number): PartRole => ({
+const inset = (
+  name: string,
+  inOverview = false,
+  overviewScale?: number,
+  overviewExtraScale?: number,
+): PartRole => ({
   kind: "inset",
   inset: name,
   inOverview,
   overviewScale,
+  overviewExtraScale,
 });
 
 /** Caribbean US territories are only a few pixels wide in the overview. */
-const CARIBBEAN_OVERVIEW_SCALE = 3.5;
+const CARIBBEAN_OVERVIEW_SCALE = 5;
+/** The US Virgin Islands are much smaller than Puerto Rico, so they get extra. */
+const USVI_EXTRA_SCALE = 2.5;
 
 export function classifyPart(
   iso3: string,
@@ -60,7 +75,7 @@ export function classifyPart(
     case "USA":
       if (featureId === "630") return inset("Puerto Rico", true, CARIBBEAN_OVERVIEW_SCALE);
       if (featureId === "850")
-        return inset("U.S. Virgin Islands", true, CARIBBEAN_OVERVIEW_SCALE);
+        return inset("U.S. Virgin Islands", true, CARIBBEAN_OVERVIEW_SCALE, USVI_EXTRA_SCALE);
       if (lon > 0) return DROP; // Aleutians across the antimeridian
       if (lat < 25 && lon < -150) return inset("Hawaii");
       if (lat > 50 && lon < -129) return inset("Alaska", true);

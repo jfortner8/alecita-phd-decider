@@ -89,14 +89,10 @@ const LAYOUT: { iso3: string[]; slot: Bounds; projection: () => GeoProjection }[
     projection: () => geoConicConformal().parallels([40, 65]).rotate([-10, 0]),
   },
   {
-    iso3: ["AUS"],
-    slot: [[1295, 330], [1590, 640]],
-    projection: () => geoConicEqualArea().parallels([-18, -36]).rotate([-134, 0]),
-  },
-  {
-    iso3: ["NZL"],
-    slot: [[1460, 640], [1590, 860]],
-    projection: () => geoConicConformal().parallels([-37, -45]).rotate([-173, 0]),
+    // Together, so they keep their true size and position relative to each other.
+    iso3: ["AUS", "NZL"],
+    slot: [[1285, 90], [1595, 470]],
+    projection: () => geoConicEqualArea().parallels([-18, -40]).rotate([-148, 0]),
   },
 ];
 
@@ -120,7 +116,11 @@ type CountryParts = {
   main: Position[][][];
   overviewOnly: Position[][][];
   /** Overview-only parts drawn enlarged around their shared centre. */
-  overviewScaled: { polys: Position[][][]; scale: number };
+  overviewScaled: {
+    scale: number;
+    /** Grouped by inset, each with an extra scale around its own centre. */
+    groups: Map<string, { polys: Position[][][]; extra: number }>;
+  };
   insets: Map<string, Position[][][]>;
 };
 
@@ -131,7 +131,12 @@ function splitCountries(): Map<string, CountryParts> {
   const parts = new Map<string, CountryParts>(
     COUNTRIES.map((c) => [
       c.iso3,
-      { main: [], overviewOnly: [], overviewScaled: { polys: [], scale: 1 }, insets: new Map() },
+      {
+        main: [],
+        overviewOnly: [],
+        overviewScaled: { scale: 1, groups: new Map() },
+        insets: new Map(),
+      },
     ]),
   );
 
@@ -148,7 +153,10 @@ function splitCountries(): Map<string, CountryParts> {
       if (role.kind === "main") target.main.push(poly);
       else if (role.kind === "inset") {
         if (role.inOverview && role.overviewScale) {
-          target.overviewScaled.polys.push(poly);
+          const groups = target.overviewScaled.groups;
+          const g = groups.get(role.inset) ?? { polys: [], extra: role.overviewExtraScale ?? 1 };
+          g.polys.push(poly);
+          groups.set(role.inset, g);
           target.overviewScaled.scale = role.overviewScale;
         } else if (role.inOverview) target.overviewOnly.push(poly);
         const list = target.insets.get(role.inset) ?? [];
@@ -178,19 +186,27 @@ function insetProjection(f: Feature, box: Box): GeoProjection {
 function overviewOnlyPath(p: CountryParts, projection: GeoProjection): string | null {
   const out: string[] = [];
   if (p.overviewOnly.length) out.push(geoPath(projection).digits(2)(multi(p.overviewOnly)) ?? "");
-  const { polys, scale } = p.overviewScaled;
-  if (polys.length) {
-    const f = multi(polys);
-    const [cx, cy] = geoPath(projection).centroid(f);
-    const enlarge = geoTransform({
-      point(x, y) {
-        this.stream.point(cx + (x - cx) * scale, cy + (y - cy) * scale);
-      },
-    });
-    const scaled: GeoStreamWrapper = {
-      stream: (s) => projection.stream(enlarge.stream(s)),
-    };
-    out.push(geoPath(scaled).digits(2)(f) ?? "");
+  const { groups, scale } = p.overviewScaled;
+  if (groups.size) {
+    const plain = geoPath(projection);
+    // Scale every group around the shared centre, then each group around its own.
+    const [cx, cy] = plain.centroid(multi([...groups.values()].flatMap((g) => g.polys)));
+    for (const { polys, extra } of groups.values()) {
+      const f = multi(polys);
+      const [gx, gy] = plain.centroid(f);
+      const nx = cx + (gx - cx) * scale;
+      const ny = cy + (gy - cy) * scale;
+      const k = scale * extra;
+      const enlarge = geoTransform({
+        point(x, y) {
+          this.stream.point(nx + (x - gx) * k, ny + (y - gy) * k);
+        },
+      });
+      const scaled: GeoStreamWrapper = {
+        stream: (s) => projection.stream(enlarge.stream(s)),
+      };
+      out.push(geoPath(scaled).digits(2)(f) ?? "");
+    }
   }
   return out.length ? out.join("") : null;
 }
