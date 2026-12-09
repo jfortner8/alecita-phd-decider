@@ -30,10 +30,11 @@ type Bounds = [[number, number], [number, number]];
 
 export type MapInset = {
   name: string;
+  /** Path in view coordinates, drawn inside `box` with the inset's own projection. */
   d: string;
   box: Box;
-  /** The state this inset shows (e.g. Alaska), so clicking it opens that state. */
-  stateId: string | null;
+  /** Bounds of `d` (view coordinates), used to zoom the inset to fill the map. */
+  bounds: Bounds;
   uniCount: number;
 };
 
@@ -88,8 +89,10 @@ export type MapPin = {
   /** Overview coordinates: transformed with the zoom. */
   x: number;
   y: number;
-  /** View coordinates inside an inset box, used in the country view. */
+  /** View coordinates inside an inset box, used in the country and inset views. */
   inset: { x: number; y: number } | null;
+  /** Name of the inset box this pin sits in (e.g. "Hawaii"). */
+  insetName: string | null;
 };
 
 export type MapData = { countries: MapCountry[]; pins: MapPin[] };
@@ -333,11 +336,12 @@ export function getMapData(): MapData {
         };
         const f = multi(p.insets.get(name)!);
         const proj = insetProjection(f, box);
+        const insetPath = geoPath(proj).digits(2);
         insets.push({
           name,
-          d: geoPath(proj).digits(2)(f) ?? "",
+          d: insetPath(f) ?? "",
           box,
-          stateId: null,
+          bounds: insetPath.bounds(f) as Bounds,
           uniCount: 0,
         });
         insetProj.push({ feature: f, projection: proj });
@@ -345,9 +349,6 @@ export function getMapData(): MapData {
       insetProjections.set(c.iso3, insetProj);
 
       const states = projectStates(c.iso3, path);
-      for (const inset of insets) {
-        inset.stateId = states.find((s) => s.inset === inset.name)?.id ?? null;
-      }
 
       const zoomRight = n > 0 ? INSET_COLUMN.x - 40 : VIEW_W - 40;
       countries.push({
@@ -405,6 +406,7 @@ export function getMapData(): MapData {
       x: xy[0],
       y: xy[1],
       inset: insetXY ? { x: insetXY[0], y: insetXY[1] } : null,
+      insetName: insetIdx >= 0 ? country.insets[insetIdx].name : null,
     });
   }
 

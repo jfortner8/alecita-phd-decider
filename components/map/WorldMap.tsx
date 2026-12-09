@@ -14,6 +14,9 @@ const PIN_STAGGER_MS = 90;
 const PIN_STAGGER_TOTAL_MS = 1200;
 const COUNTRY_MAX_ZOOM = 40;
 const STATE_MAX_ZOOM = 400;
+/** Inset shapes are already drawn at inset-box size (view coordinates). */
+const INSET_MAX_ZOOM = 30;
+const insetKey = (name: string) => `inset:${name}`;
 /** Where a selected state is fit (view coordinates); insets are hidden then. */
 const STATE_AREA = { x: 40, y: 230, w: VIEW_W - 80, h: 640 };
 const EMPTY_FILL = "var(--empty)";
@@ -73,6 +76,8 @@ export default function WorldMap({ data }: { data: MapData }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedState, setSelectedState] = useState<string | null>(null);
+  /** An inset box (Alaska, Puerto Rico, Canary Islands…) expanded to fill the map. */
+  const [selectedInset, setSelectedInset] = useState<string | null>(null);
   const [settled, setSettled] = useState<string | null>(null);
   const [hoveredPin, setHoveredPin] = useState<MapPin | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
@@ -84,23 +89,26 @@ export default function WorldMap({ data }: { data: MapData }) {
   );
   const sel = selected ? byIso[selected] : null;
   const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
+  const selInset = sel?.insets.find((i) => i.name === selectedInset) ?? null;
   const t = selState
     ? fit(selState.bounds, STATE_AREA, STATE_MAX_ZOOM)
     : sel
       ? fit(sel.bounds, sel.zoomArea, COUNTRY_MAX_ZOOM)
       : IDENTITY;
-  const viewKey = `${selected ?? ""}/${selectedState ?? ""}`;
+  // Insets are drawn in view coordinates, so this transform is view → view.
+  const insetT = selInset ? fit(selInset.bounds, STATE_AREA, INSET_MAX_ZOOM) : IDENTITY;
+  const viewKey = `${selected ?? ""}/${selectedState ?? ""}/${selectedInset ?? ""}`;
   const pinsVisible = settled === viewKey && selected !== null;
 
   // What's under the mouse: a country in the overview, or a state when zoomed.
   const hov: Hover | null = useMemo(() => {
     if (!hovered) return null;
     if (!sel) return byIso[hovered] ? { kind: "country", country: byIso[hovered] } : null;
-    if (selState) return null;
+    if (selState || selInset) return null;
     // Inset states (Alaska…) are hovered in their side box, so no pop on the main map.
     const state = sel.states.find((s) => s.id === hovered && !s.inset);
     return state ? { kind: "state", country: sel, state } : null;
-  }, [hovered, sel, selState, byIso]);
+  }, [hovered, sel, selState, selInset, byIso]);
 
   const counts = useMemo(() => {
     const out: Partial<Record<Basis, number>> = {};
@@ -111,7 +119,10 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   const viewPins = sel
     ? pins.filter(
-        (p) => p.countryIso3 === sel.iso3 && (!selState || p.stateId === selState.id),
+        (p) =>
+          p.countryIso3 === sel.iso3 &&
+          (!selState || p.stateId === selState.id) &&
+          (!selInset || p.insetName === selInset.name),
       )
     : [];
   // Drawn last = on top, so the best-ranked pins win where they overlap.
@@ -133,11 +144,12 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function goUp() {
     clearHover();
-    if (selectedState) setSelectedState(null);
+    if (selectedInset) setSelectedInset(null);
+    else if (selectedState) setSelectedState(null);
     else setSelected(null);
   }
 
-  // Esc goes up one level: state → country → overview.
+  // Esc goes up one level: state or inset → country → overview.
   const goUpRef = useRef(goUp);
   useEffect(() => {
     goUpRef.current = goUp;
@@ -153,12 +165,18 @@ export default function WorldMap({ data }: { data: MapData }) {
   function selectCountry(iso3: string) {
     clearHover();
     setSelectedState(null);
+    setSelectedInset(null);
     setSelected(iso3);
   }
 
   function selectState(id: string) {
     clearHover();
     setSelectedState(id);
+  }
+
+  function selectInset(name: string) {
+    clearHover();
+    setSelectedInset(name);
   }
 
   function moveTip(e: React.MouseEvent) {
@@ -181,7 +199,10 @@ export default function WorldMap({ data }: { data: MapData }) {
   }
 
   function pinXY(p: MapPin) {
-    // In the country view, pins inside a territory box sit in that box.
+    // Pins inside a territory box sit in that box, or in the box zoomed up.
+    if (selInset && p.inset) {
+      return { x: p.inset.x * insetT.k + insetT.tx, y: p.inset.y * insetT.k + insetT.ty };
+    }
     if (!selState && p.inset) return p.inset;
     return { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
   }
@@ -202,6 +223,7 @@ export default function WorldMap({ data }: { data: MapData }) {
       >
         <g
           className="map-zoom"
+          data-hidden={selInset ? true : undefined}
           style={{ transform: `translate(${t.tx}px, ${t.ty}px) scale(${t.k})` }}
         >
           {countries.map((c) => {
@@ -298,23 +320,26 @@ export default function WorldMap({ data }: { data: MapData }) {
         {sel &&
           !selState &&
           sel.insets.map((inset, i) => {
-            const clickable = inset.stateId !== null;
+            const isSel = inset === selInset;
+            if (selInset && !isSel) return null;
+            const key = insetKey(inset.name);
             return (
               <g
                 key={`${sel.iso3}-${inset.name}`}
                 className="inset"
-                data-clickable={clickable || undefined}
-                data-hovered={clickable && hovered === inset.stateId ? true : undefined}
+                data-clickable={!selInset || undefined}
+                data-selected={isSel || undefined}
+                data-hovered={!selInset && hovered === key ? true : undefined}
                 style={
                   {
                     "--fill": stateFill(sel, inset),
                     animationDelay: `${ZOOM_MS * 0.5 + i * 60}ms`,
                   } as CSSProperties
                 }
-                {...(clickable ? hoverHandlers(inset.stateId!) : {})}
+                {...(selInset ? {} : hoverHandlers(key))}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (inset.stateId) selectState(inset.stateId);
+                  if (!selInset) selectInset(inset.name);
                 }}
               >
                 <rect
@@ -328,7 +353,14 @@ export default function WorldMap({ data }: { data: MapData }) {
                 <text x={inset.box.x + 14} y={inset.box.y + 21} className="inset-label">
                   {inset.name}
                 </text>
-                <path d={inset.d} />
+                <g
+                  className="inset-zoom"
+                  style={{
+                    transform: `translate(${insetT.tx}px, ${insetT.ty}px) scale(${insetT.k})`,
+                  }}
+                >
+                  <path d={inset.d} />
+                </g>
               </g>
             );
           })}
@@ -426,7 +458,11 @@ export default function WorldMap({ data }: { data: MapData }) {
             </>
           ) : (
             (() => {
-              const s = hov?.kind === "state" ? hov.state : sel?.states.find((x) => x.id === hovered);
+              const s =
+                hov?.kind === "state"
+                  ? hov.state
+                  : (sel?.insets.find((x) => insetKey(x.name) === hovered) ??
+                    sel?.states.find((x) => x.id === hovered));
               if (!s) return null;
               return (
                 <>
@@ -450,10 +486,10 @@ export default function WorldMap({ data }: { data: MapData }) {
                 onClick={goUp}
                 className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm shadow-sm backdrop-blur transition hover:bg-foreground/5"
               >
-                ← {selState ? sel.name : "All countries"}
+                ← {selState || selInset ? sel.name : "All countries"}
               </button>
               <h1 className="text-2xl font-semibold tracking-tight">
-                {selState ? selState.name : sel.name}
+                {selInset ? selInset.name : selState ? selState.name : sel.name}
               </h1>
             </div>
             <div className="mt-3 text-sm">

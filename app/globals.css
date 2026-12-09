@@ -62,7 +62,14 @@ body {
 
 .map-zoom {
   transform-origin: 0 0;
-  transition: transform 750ms cubic-bezier(0.22, 0.8, 0.2, 1);
+  transition:
+    transform 750ms cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 450ms ease;
+}
+/* An inset is expanded: the main map steps aside. */
+.map-zoom[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .country {
@@ -162,11 +169,22 @@ body {
 .inset-frame {
   fill: var(--panel);
   stroke: var(--line);
+  transition: opacity 300ms ease;
 }
 .inset-label {
   fill: var(--muted);
   font-size: 13px;
   font-weight: 500;
+  transition: opacity 300ms ease;
+}
+.inset-zoom {
+  transform-origin: 0 0;
+  transition: transform 750ms cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+/* Expanded inset: drop the box, keep the shape. */
+.inset[data-selected] .inset-frame,
+.inset[data-selected] .inset-label {
+  opacity: 0;
 }
 .inset path {
   fill: var(--fill);
@@ -220,6 +238,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .map-zoom,
+  .inset-zoom,
   .country,
   .country path {
     transition: none;
