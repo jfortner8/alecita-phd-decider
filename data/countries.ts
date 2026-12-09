@@ -24,7 +24,7 @@ export const BASIS_INFO: Record<Basis, { label: string }> = {
 };
 
 const EU_STUDY =
-  "As a Spanish citizen, you can live and study here with the same rights as any EU citizen. You just need health insurance and enough money to live on.";
+  "As a Spanish citizen, you can live and study here with the same rights as any EU citizen.";
 const EU_WORK =
   "As the spouse of an EU-citizen student, John gets a family residence card that includes the right to work.";
 
