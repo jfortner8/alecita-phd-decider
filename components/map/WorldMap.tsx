@@ -275,7 +275,7 @@ export default function WorldMap({ data }: { data: MapData }) {
           </div>
         ) : (
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Where could we go?</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Map</h1>
             <p className="mt-1 text-sm text-muted">
               {countries.length} countries where you can do your PhD and John can work.
             </p>
