@@ -29,6 +29,15 @@ export default function ListPage() {
       ) : (
         <UniversityList universities={UNIVERSITIES} />
       )}
+
+      <p className="mt-12 text-xs text-muted">
+        Enrollment and public/private status from Wikidata. Setting, water, weather and language sources: GHSL Degree of Urbanisation, population and
+        Functional Urban Areas (European Commission JRC, CC BY 4.0); Natural Earth coastline;
+        HydroLAKES (CC BY 4.0) with lake names from Wikidata; daily weather from Meteostat (CC BY-NC
+        4.0) and yearly rainfall from WorldClim 2.1; elevations from Open-Meteo. Lakes are those of
+        10 km² or more, as a stand-in for &ldquo;big enough to swim in&rdquo;. Teaching language is
+        the local default by country and region, not a guarantee for any one program.
+      </p>
     </div>
   );
 }

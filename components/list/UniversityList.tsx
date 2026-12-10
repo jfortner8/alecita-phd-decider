@@ -6,6 +6,7 @@ import { COUNTRY_BY_ISO3 } from "@/data/countries";
 import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank, type University } from "@/data/universities";
 import { RULE_OUT_REASONS, reasonLabel } from "@/lib/choices";
 import { FavoriteButton, Notes, RuleOut } from "@/components/choices/SchoolActions";
+import { SchoolFacts, host, languageFlag } from "@/components/choices/SchoolFacts";
 import { useChoices } from "@/components/choices/store";
 
 const countryName = (iso3: string) => COUNTRY_BY_ISO3[iso3]?.name ?? iso3;
@@ -114,7 +115,25 @@ function Row({ u, showCountry = false }: { u: University; showCountry?: boolean 
           <div className="text-sm text-muted">
             {u.city}
             {showCountry && `, ${countryName(u.countryIso3)}`}
+            {u.website && (
+              <>
+                {" · "}
+                <a
+                  href={u.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline-offset-2 hover:text-foreground hover:underline"
+                >
+                  {host(u.website)}
+                </a>
+              </>
+            )}
           </div>
+          {languageFlag(u.facts) && (
+            <div className="mt-1 inline-block rounded bg-[var(--star)]/15 px-1.5 py-0.5 text-xs font-medium">
+              Courses mainly in {languageFlag(u.facts)}
+            </div>
+          )}
           {/* Phones: the ranking columns don't fit, so one compact line instead. */}
           <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-xs tabular-nums sm:hidden">
             {RANKING_SOURCES.map((s) => (
@@ -143,7 +162,7 @@ function Row({ u, showCountry = false }: { u: University; showCountry?: boolean 
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            title={hasNotes ? "Notes & rule out (has notes)" : "Notes & rule out"}
+            title={hasNotes ? "Details, notes & rule out (has notes)" : "Details, notes & rule out"}
             className={`relative rounded-md p-1.5 transition hover:bg-foreground/5 hover:text-foreground ${open ? "text-foreground" : "text-muted"}`}
           >
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -151,14 +170,15 @@ function Row({ u, showCountry = false }: { u: University; showCountry?: boolean 
               <path d="m13.5 6.5 4 4" />
             </svg>
             {hasNotes && <span className="absolute top-1 right-1 size-1.5 rounded-full bg-[var(--star)]" />}
-            <span className="sr-only">Notes and rule out</span>
+            <span className="sr-only">Details, notes and rule out</span>
           </button>
         </div>
       </div>
       {open && (
         <div className="space-y-3 border-t border-line bg-background/40 px-4 py-3">
+          <SchoolFacts website={null} facts={u.facts} />
           <RuleOut id={u.id} />
-          <Notes id={u.id} autoFocus={!choice.ruledOut} />
+          <Notes id={u.id} />
         </div>
       )}
     </li>

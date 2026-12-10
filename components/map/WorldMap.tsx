@@ -6,6 +6,7 @@ import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universiti
 import type { MapCountry, MapData, MapInset, MapPin, MapState } from "@/lib/geo";
 import { FavoriteButton, Notes, RuleOut, STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
 import { useChoices } from "@/components/choices/store";
+import { SchoolFacts, factLines, host, languageFlag } from "@/components/choices/SchoolFacts";
 import { BASIS_COLOR } from "./basis";
 import { clusterPins, fitSpread, type Area, type PinGroup } from "./clusters";
 
@@ -810,7 +811,18 @@ export default function WorldMap({ data }: { data: MapData }) {
                   {formatRank(hoveredPin.rankings[s.key])}
                 </div>
               ))}
-              <div className="mt-1 text-xs text-muted">Click for favorite, rule out &amp; notes</div>
+              {languageFlag(hoveredPin.facts) && (
+                <div className="mt-1.5 rounded bg-[var(--star)]/15 px-1.5 py-0.5 text-xs font-medium">
+                  Courses mainly in {languageFlag(hoveredPin.facts)}
+                </div>
+              )}
+              <div className="mt-1.5 space-y-0.5 text-xs tabular-nums">
+                {factLines(hoveredPin.facts).map((l) => (
+                  <div key={l}>{l}</div>
+                ))}
+                {hoveredPin.website && <div className="text-muted">{host(hoveredPin.website)}</div>}
+              </div>
+              <div className="mt-1 text-xs text-muted">Click for website, details, favorite, rule out &amp; notes</div>
             </>
           ) : hoveredGroup ? (
             <>
@@ -887,14 +899,17 @@ export default function WorldMap({ data }: { data: MapData }) {
       {card && (
         <div
           className={`absolute z-30 overflow-y-auto rounded-xl border border-line bg-panel p-4 text-sm shadow-xl backdrop-blur ${
-            narrow ? "inset-x-2 bottom-2 max-h-[70%]" : "w-80"
+            narrow ? "inset-x-2 bottom-2 max-h-[75%]" : "w-80"
           }`}
           style={
             narrow
               ? undefined
               : {
                   left: Math.max(8, Math.min(card.x - 160, card.w - 328)),
-                  ...(card.y > card.h / 2 ? { bottom: card.h - card.y + 16 } : { top: card.y + 16 }),
+                  // Opens away from the pin, and scrolls if it's taller than the room left.
+                  ...(card.y > card.h / 2
+                    ? { bottom: card.h - card.y + 16, maxHeight: card.y - 24 }
+                    : { top: card.y + 16, maxHeight: card.h - card.y - 24 }),
                 }
           }
           onClick={(e) => e.stopPropagation()}
@@ -920,6 +935,9 @@ export default function WorldMap({ data }: { data: MapData }) {
             >
               ✕
             </button>
+          </div>
+          <div className="mt-3 border-t border-line pt-3">
+            <SchoolFacts website={card.pin.website} facts={card.pin.facts} />
           </div>
           <div className="mt-3">
             <RuleOut id={card.pin.universityId} />
@@ -977,7 +995,7 @@ export default function WorldMap({ data }: { data: MapData }) {
               <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Europe</h1>
             </div>
             <p className="mt-2 text-sm text-muted">
-              {europeCount} countries. Drag to move around, tap a country to zoom in.
+              {europeCount} countries. Drag to move around, pick a country to zoom in.
             </p>
           </div>
         ) : (
