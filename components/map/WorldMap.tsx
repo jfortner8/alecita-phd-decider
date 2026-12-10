@@ -34,6 +34,15 @@ const EUROPE_ZOOM = 2;
 const EUROPE_MARGIN = 20;
 /** Pointer travel (px) before a press on the Europe view counts as a drag, not a click. */
 const DRAG_THRESHOLD = 5;
+/**
+ * Pins and clusters are sized in view units, so on a phone (where the whole
+ * 1600-wide view is ~375px) they'd shrink to specks. Below this many screen
+ * pixels per view unit they're scaled up to compensate, by at most UI_MAX.
+ */
+const UI_MIN_PX = 0.55;
+const UI_MAX = 3;
+/** Below this map width (px) the school card becomes a sheet along the bottom. */
+const NARROW_PX = 640;
 
 // Map pin: a circular head holding the logo, tapering to a point at (0, 0).
 const PIN_HEAD_R = 22;
@@ -181,15 +190,32 @@ export default function WorldMap({ data }: { data: MapData }) {
     (europeBounds[0][1] + europeBounds[1][1]) / 2,
   ];
 
+  /** Screen px per view unit (the SVG letterboxes), and the letterbox margins in view units. */
+  const kS = screen ? Math.min(screen.w / VIEW_W, screen.h / VIEW_H) : 1;
+  const ox = screen ? (screen.w / kS - VIEW_W) / 2 : 0;
+  const oy = screen ? (screen.h / kS - VIEW_H) / 2 : 0;
+  /** Pin / cluster size multiplier (1 on desktop, larger on phones). */
+  const u = screen ? Math.min(UI_MAX, Math.max(1, UI_MIN_PX / kS)) : 1;
+  const narrow = screen !== null && screen.w < NARROW_PX;
+
+  /**
+   * On a tall screen (a phone held upright) the 1600×900 view only fills a
+   * band across the middle, so a country is fit into the full height below
+   * the header instead of into that band.
+   */
+  function tallArea(a: Box): Box {
+    if (!screen || oy <= 0) return a;
+    const y0 = Math.max(-oy + EUROPE_MARGIN, screen.header / kS - oy);
+    const y1 = VIEW_H + oy - EUROPE_MARGIN;
+    return y1 - y0 > a.h ? { x: a.x, y: y0, w: a.w, h: y1 - y0 } : a;
+  }
+
   /**
    * The Europe view's transform for a given pan, and that pan clamped so
    * Europe's edges can be dragged to the screen's edges but no further.
    */
   function europeView(want: { x: number; y: number }) {
     // The on-screen part of the view (the SVG letterboxes), below the header.
-    const kS = screen ? Math.min(screen.w / VIEW_W, screen.h / VIEW_H) : 1;
-    const ox = screen ? (screen.w / kS - VIEW_W) / 2 : 0;
-    const oy = screen ? (screen.h / kS - VIEW_H) / 2 : 0;
     const a = {
       x0: -ox + EUROPE_MARGIN,
       x1: VIEW_W + ox - EUROPE_MARGIN,
@@ -215,9 +241,9 @@ export default function WorldMap({ data }: { data: MapData }) {
   const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
   const selInset = sel?.insets.find((i) => i.name === selectedInset) ?? null;
   const t = selState
-    ? fit(selState.bounds, STATE_AREA, STATE_MAX_ZOOM)
+    ? fit(selState.bounds, tallArea(STATE_AREA), STATE_MAX_ZOOM)
     : sel
-      ? fit(sel.bounds, sel.zoomArea, COUNTRY_MAX_ZOOM)
+      ? fit(sel.bounds, tallArea(sel.zoomArea), COUNTRY_MAX_ZOOM)
       : europe
         ? europeView(pan).t
         : IDENTITY;
@@ -260,7 +286,7 @@ export default function WorldMap({ data }: { data: MapData }) {
     pinXY,
     (p) => p.universityId,
     (p) => p.bestRank,
-    CLUSTER_RADIUS,
+    CLUSTER_RADIUS * u,
   ).reverse();
   const spreadKey = spread?.startsWith(`${viewKey}|`) ? spread.slice(viewKey.length + 1) : null;
   const spreadGroup = groups.find((g) => g.key === spreadKey && g.items.length > 1) ?? null;
@@ -434,7 +460,7 @@ export default function WorldMap({ data }: { data: MapData }) {
         className="pin"
         data-dimmed={dimmed || undefined}
         data-hovered={hoveredPin?.universityId === p.universityId || undefined}
-        transform={`translate(${x} ${y})${scale === 1 ? "" : ` scale(${scale})`}`}
+        transform={`translate(${x} ${y})${scale * u === 1 ? "" : ` scale(${scale * u})`}`}
         style={{ animationDelay: `${delayMs}ms` }}
         onClick={(e) => {
           e.stopPropagation();
@@ -540,8 +566,8 @@ export default function WorldMap({ data }: { data: MapData }) {
               >
                 <path d={c.d} className="country-shape" />
                 {c.dOverviewOnly && <path d={c.dOverviewOnly} className="overview-only" />}
-                {!selected && sizeOf(c.bounds) * t.k < 10 && (
-                  <circle cx={c.centroid[0]} cy={c.centroid[1]} r={8 / t.k} className="hit" />
+                {!selected && sizeOf(c.bounds) * t.k < 10 * u && (
+                  <circle cx={c.centroid[0]} cy={c.centroid[1]} r={(8 * u) / t.k} className="hit" />
                 )}
 
                 {showStates &&
@@ -564,11 +590,11 @@ export default function WorldMap({ data }: { data: MapData }) {
                         }}
                       >
                         <path d={s.d} />
-                        {!selectedState && sizeOf(s.bounds) * t.k < 10 && (
+                        {!selectedState && sizeOf(s.bounds) * t.k < 10 * u && (
                           <circle
                             cx={s.centroid[0]}
                             cy={s.centroid[1]}
-                            r={8 / t.k}
+                            r={(8 * u) / t.k}
                             className="hit"
                           />
                         )}
@@ -681,7 +707,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                 className="cluster"
                 data-dimmed={spreadGroup ? true : undefined}
                 data-hovered={hoveredGroup?.key === g.key || undefined}
-                transform={`translate(${g.x} ${g.y})`}
+                transform={`translate(${g.x} ${g.y})${u === 1 ? "" : ` scale(${u})`}`}
                 style={{ animationDelay: `${delay}ms`, "--fill": sel ? BASIS_COLOR[sel.basis] : undefined } as CSSProperties}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -717,8 +743,13 @@ export default function WorldMap({ data }: { data: MapData }) {
             const { points, scale, grid } = fitSpread(
               spreadGroup.items.length,
               spreadGroup,
-              SPIDER_SPACING,
-              PIN_EXTENT,
+              SPIDER_SPACING * u,
+              {
+                left: PIN_EXTENT.left * u,
+                right: PIN_EXTENT.right * u,
+                top: PIN_EXTENT.top * u,
+                bottom: PIN_EXTENT.bottom * u,
+              },
               spreadArea ?? { x0: 0, y0: 0, x1: VIEW_W, y1: VIEW_H },
             );
             // A grid sits apart from the spot, so legs to it would be a tangle.
@@ -736,7 +767,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                       className="spider-leg"
                     />
                   ))}
-                <circle cx={spreadGroup.x} cy={spreadGroup.y} r={4} className="spider-centre" />
+                <circle cx={spreadGroup.x} cy={spreadGroup.y} r={4 * u} className="spider-centre" />
                 {/* Best-ranked last, so on top. */}
                 {spreadGroup.items
                   .map((p, i) => ({ p, pt: points[i] }))
@@ -751,7 +782,7 @@ export default function WorldMap({ data }: { data: MapData }) {
       {tip &&
         (hoveredPin || hoveredGroup || hov || hovered === EUROPE_KEY || (sel && !selState && hovered)) && (
         <div
-          className="pointer-events-none absolute z-20 max-w-xs rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
+          className="hover-tip pointer-events-none absolute z-20 max-w-xs rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
           style={
             tip.x > tip.w - 280
               ? { right: tip.w - tip.x + 14, top: tip.y + 14 }
@@ -855,11 +886,17 @@ export default function WorldMap({ data }: { data: MapData }) {
 
       {card && (
         <div
-          className="absolute z-30 w-80 rounded-xl border border-line bg-panel p-4 text-sm shadow-xl backdrop-blur"
-          style={{
-            left: Math.max(8, Math.min(card.x - 160, card.w - 328)),
-            ...(card.y > card.h / 2 ? { bottom: card.h - card.y + 16 } : { top: card.y + 16 }),
-          }}
+          className={`absolute z-30 overflow-y-auto rounded-xl border border-line bg-panel p-4 text-sm shadow-xl backdrop-blur ${
+            narrow ? "inset-x-2 bottom-2 max-h-[70%]" : "w-80"
+          }`}
+          style={
+            narrow
+              ? undefined
+              : {
+                  left: Math.max(8, Math.min(card.x - 160, card.w - 328)),
+                  ...(card.y > card.h / 2 ? { bottom: card.h - card.y + 16 } : { top: card.y + 16 }),
+                }
+          }
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start gap-2">
@@ -896,7 +933,7 @@ export default function WorldMap({ data }: { data: MapData }) {
       {/* Header */}
       <div
         ref={headerRef}
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-4 sm:p-6"
       >
         {sel ? (
           <div className="pointer-events-auto max-w-xl">
@@ -907,11 +944,11 @@ export default function WorldMap({ data }: { data: MapData }) {
               >
                 ← {selState || selInset ? sel.name : europe ? "Europe" : "All countries"}
               </button>
-              <h1 className="text-2xl font-semibold tracking-tight">
+              <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
                 {selInset ? selInset.name : selState ? selState.name : sel.name}
               </h1>
             </div>
-            <div className="mt-3 text-sm">
+            <div className="mt-2 text-[13px] sm:mt-3 sm:text-sm">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="flex items-center gap-1.5 font-medium">
                   <span
@@ -937,15 +974,15 @@ export default function WorldMap({ data }: { data: MapData }) {
               >
                 ← All countries
               </button>
-              <h1 className="text-2xl font-semibold tracking-tight">Europe</h1>
+              <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Europe</h1>
             </div>
             <p className="mt-2 text-sm text-muted">
-              {europeCount} countries. Drag to move around, click a country to zoom in.
+              {europeCount} countries. Drag to move around, tap a country to zoom in.
             </p>
           </div>
         ) : (
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Map</h1>
+            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Map</h1>
             <p className="mt-1 text-sm text-muted">
               {countries.length} countries where you can do your PhD and John can work.
             </p>
@@ -954,12 +991,12 @@ export default function WorldMap({ data }: { data: MapData }) {
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-6 left-6 z-10 max-w-sm">
+      <div className="absolute inset-x-4 bottom-4 z-10 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-sm">
         {/* Hidden in the Europe view, where it would sit on Spain and Portugal. */}
         {!sel && !europe && (
-          <ul className="space-y-1.5 rounded-xl border border-line bg-panel p-4 text-sm shadow-sm backdrop-blur">
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl border border-line bg-panel p-3 text-xs shadow-sm backdrop-blur sm:block sm:space-y-1.5 sm:p-4 sm:text-sm">
             {(Object.keys(BASIS_INFO) as Basis[]).map((b) => (
-              <li key={b} className="flex items-center gap-2">
+              <li key={b} className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                 <span
                   className="inline-block size-2.5 rounded-full"
                   style={{ background: BASIS_COLOR[b] }}
@@ -968,7 +1005,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                 <span className="text-muted">{counts[b] ?? 0}</span>
               </li>
             ))}
-            <li className="flex items-center gap-2 border-t border-line pt-1.5">
+            <li className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2 sm:border-t sm:border-line sm:pt-1.5">
               <span
                 className="inline-block size-2.5 rounded-full"
                 style={{ background: EMPTY_FILL }}

@@ -8,7 +8,7 @@ export default function ListPage() {
   const countryCount = new Set(UNIVERSITIES.map((u) => u.countryIso3)).size;
 
   return (
-    <div className="mx-auto max-w-3xl p-8">
+    <div className="mx-auto max-w-3xl p-4 sm:p-8">
       <h1 className="text-2xl font-semibold tracking-tight">Universities</h1>
       <p className="mt-1 text-sm text-muted">
         {UNIVERSITIES.length} {UNIVERSITIES.length === 1 ? "university" : "universities"} across{" "}

@@ -100,7 +100,7 @@ function Row({ u, showCountry = false }: { u: University; showCountry?: boolean 
 
   return (
     <li className={choice.ruledOut ? "opacity-70" : undefined}>
-      <div className="flex items-center gap-4 px-4 py-3">
+      <div className="flex items-center gap-3 px-3 py-3 sm:gap-4 sm:px-4">
         <Image
           src={u.logo}
           alt=""
@@ -114,6 +114,14 @@ function Row({ u, showCountry = false }: { u: University; showCountry?: boolean 
           <div className="text-sm text-muted">
             {u.city}
             {showCountry && `, ${countryName(u.countryIso3)}`}
+          </div>
+          {/* Phones: the ranking columns don't fit, so one compact line instead. */}
+          <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-xs tabular-nums sm:hidden">
+            {RANKING_SOURCES.map((s) => (
+              <span key={s.key} className="whitespace-nowrap">
+                <span className="text-muted">{s.label}</span> {formatRank(u.rankings[s.key])}
+              </span>
+            ))}
           </div>
           {REGIONAL_SOURCES.filter((s) => u.rankings[s.key]).map((s) => (
             <div key={s.key} className="text-xs text-muted tabular-nums">
