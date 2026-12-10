@@ -64,6 +64,11 @@ for (const line of readFileSync(join(RAW, "usnews-2026.tsv"), "utf8").trim().spl
   if (iso3) rows.push({ src: "usnews", name: name.replace(/--/g, ", "), iso3, rank: normRank(rank) });
 }
 
+// Hand-added universities that no ranking lists (overrides.manual: ROR id -> ISO3).
+for (const [ror, iso3] of Object.entries(overrides.manual ?? {})) {
+  rows.push({ src: "manual", name: ror, iso3, rank: undefined, ror });
+}
+
 const count = (src) => rows.filter((r) => r.src === src).length;
 console.log(`rows in eligible countries: THE ${count("the")}, ARWU ${count("arwu")}, US News ${count("usnews")}, QS LatAm (DR) ${count("qsLatam")}`);
 
@@ -139,7 +144,9 @@ async function getRor(id) {
 let done = 0;
 await pool(rows, 2, async (row) => {
   const key = `${row.src}:${row.name}`;
-  if (key in overrides.ror) {
+  if (row.src === "manual") {
+    row.org = await getRor(row.ror);
+  } else if (key in overrides.ror) {
     const id = overrides.ror[key];
     row.org = id ? await getRor(id) : null;
     row.excluded = !id;
@@ -184,6 +191,10 @@ for (const row of rows) {
     };
     byKey.set(id, u);
   }
+  if (row.src === "manual") {
+    u.manual = true;
+    continue;
+  }
   // Two rows of one source on the same ROR id usually means a bad match
   // (e.g. a campus matched to its university system). Keep the better rank.
   if (u.rankings[row.src]) {
@@ -209,7 +220,8 @@ const keep = (u) =>
   u.rankings.arwu != null ||
   rankLow(u.rankings.usnews) <= TOP_N ||
   (EXTRA_COUNTRIES.has(u.iso3) && (u.rankings.qsLatam != null || u.rankings.the === "reporter")) ||
-  Object.entries(u.sourceNames).some(([src, name]) => INCLUDE.has(`${src}:${name}`));
+  Object.entries(u.sourceNames).some(([src, name]) => INCLUDE.has(`${src}:${name}`)) ||
+  u.manual;
 const kept = [...byKey.values()].filter(keep);
 for (const u of kept) {
   // Dominican universities: use the local (Spanish) name with its acronym, as

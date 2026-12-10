@@ -17,7 +17,8 @@ export default function ListPage() {
         means not on that list. None of the three ranks any Dominican university, so for the
         Dominican Republic we
         list every university in QS Latin America &amp; The Caribbean 2027 or in THE&apos;s data
-        (&ldquo;unranked&rdquo;: it sent THE data but wasn&apos;t ranked).
+        (&ldquo;unranked&rdquo;: it sent THE data but wasn&apos;t ranked). A few are hand-picked
+        past the cutoff, like the University of Liechtenstein, the country&apos;s only university.
         {" "}Star a school to pin it to the top; rule one out and it moves to Hidden at the bottom.
       </p>
 

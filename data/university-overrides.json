@@ -58,7 +58,8 @@
   },
   "_notes": {
     "04mk5mk38": "Cyprus International University is in Northern Cyprus (THE lists it separately; EU rights do not apply in practice).",
-    "include": "Hand-picked universities kept even though they rank past the cutoff (asked for by name)."
+    "include": "Hand-picked universities kept even though they rank past the cutoff (asked for by name).",
+    "manual": "Universities in no ranking at all, added by hand (ROR id -> country), e.g. the only university in a country we cover."
   },
   "include": [
     "usnews:University of North Dakota",
@@ -66,5 +67,8 @@
     "usnews:University of Puerto Rico, Mayaguez",
     "usnews:South Dakota State University",
     "usnews:University of Puerto Rico, Medical Sciences Campus"
-  ]
+  ],
+  "manual": {
+    "01qjrx392": "LIE"
+  }
 }

@@ -16799,5 +16799,20 @@
     "wikidata": "Q7894266",
     "ror": "0250t7374",
     "website": "https://ufhec.edu.do"
+  },
+  {
+    "id": "university-of-liechtenstein",
+    "name": "University of Liechtenstein",
+    "city": "Vaduz",
+    "countryIso3": "LIE",
+    "lat": 47.1498,
+    "lng": 9.5162,
+    "logo": "/logos/university-of-liechtenstein.png",
+    "logoSource": "commons",
+    "rankings": {},
+    "bestRank": 19999,
+    "wikidata": "Q974328",
+    "ror": "01qjrx392",
+    "website": "https://www.uni.li"
   }
 ]
