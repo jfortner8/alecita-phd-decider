@@ -7,7 +7,7 @@ import type { MapCountry, MapData, MapInset, MapPin, MapState } from "@/lib/geo"
 import { FavoriteButton, Notes, RuleOut, STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
 import { useChoices } from "@/components/choices/store";
 import { BASIS_COLOR } from "./basis";
-import { clusterPins, spiderOffsets, type PinGroup } from "./clusters";
+import { clusterPins, fitSpread, type Area, type PinGroup } from "./clusters";
 
 const VIEW_W = 1600;
 const VIEW_H = 900;
@@ -36,6 +36,15 @@ const SPIDER_SPACING = PIN_HEAD_R * 2.3;
 const clusterR = (n: number) => 15 + 3 * Math.log2(n);
 /** Names listed in a cluster's tooltip (best-ranked first). */
 const CLUSTER_TIP_NAMES = 5;
+/** A pin's reach around its tip, including the favorite star badge. */
+const PIN_EXTENT = {
+  left: PIN_HEAD_R,
+  right: PIN_HEAD_R * 1.4,
+  top: PIN_HEAD_Y + PIN_HEAD_R * 1.3,
+  bottom: 2,
+};
+/** Gap kept between fanned-out pins and the edges / header / inset boxes. */
+const SPREAD_MARGIN = 12;
 const PIN_PATH = (() => {
   // Tangent points where the sides leave the circle toward the tip.
   const d = PIN_HEAD_Y;
@@ -98,6 +107,9 @@ export default function WorldMap({ data }: { data: MapData }) {
   /** A school's card, opened by clicking its pin (holds favorite / rule out / notes). */
   const [card, setCard] = useState<{ pin: MapPin; x: number; y: number; w: number; h: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  /** Visible map area (view units) when a cluster was opened; its pins stay inside. */
+  const [spreadArea, setSpreadArea] = useState<Area | null>(null);
   const { choices } = useChoices();
   const isOut = (id: string) => !!choices[id]?.ruledOut;
   const isFav = (id: string) => !!choices[id]?.favorite;
@@ -225,6 +237,30 @@ export default function WorldMap({ data }: { data: MapData }) {
     setSelectedInset(name);
   }
 
+  /**
+   * The part of the 1600×900 view that's actually on screen and free: the SVG
+   * letterboxes ("meet"), and the header and inset boxes sit on top of it.
+   */
+  function visibleArea(): Area {
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (!r || !r.width || !r.height) return { x0: 0, y0: 0, x1: VIEW_W, y1: VIEW_H };
+    const k = Math.min(r.width / VIEW_W, r.height / VIEW_H);
+    const ox = (r.width / k - VIEW_W) / 2;
+    const oy = (r.height / k - VIEW_H) / 2;
+    const area = {
+      x0: -ox + SPREAD_MARGIN,
+      y0: -oy + SPREAD_MARGIN,
+      x1: VIEW_W + ox - SPREAD_MARGIN,
+      y1: VIEW_H + oy - SPREAD_MARGIN,
+    };
+    const header = headerRef.current?.getBoundingClientRect();
+    if (header) area.y0 = Math.max(area.y0, (header.bottom - r.top) / k - oy);
+    if (sel && !selState && !selInset && sel.insets.length) {
+      area.x1 = Math.min(area.x1, Math.min(...sel.insets.map((i) => i.box.x)) - SPREAD_MARGIN);
+    }
+    return area;
+  }
+
   function moveTip(e: React.MouseEvent) {
     const r = wrapRef.current?.getBoundingClientRect();
     if (r) setTip({ x: e.clientX - r.left, y: e.clientY - r.top, w: r.width });
@@ -253,13 +289,14 @@ export default function WorldMap({ data }: { data: MapData }) {
     return { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
   }
 
-  function renderPin(p: MapPin, x: number, y: number, delayMs: number) {
+  function renderPin(p: MapPin, x: number, y: number, delayMs: number, scale = 1, dimmed = false) {
     return (
       <g
         key={p.universityId}
         className="pin"
+        data-dimmed={dimmed || undefined}
         data-hovered={hoveredPin?.universityId === p.universityId || undefined}
-        transform={`translate(${x} ${y})`}
+        transform={`translate(${x} ${y})${scale === 1 ? "" : ` scale(${scale})`}`}
         style={{ animationDelay: `${delayMs}ms` }}
         onClick={(e) => {
           e.stopPropagation();
@@ -476,7 +513,8 @@ export default function WorldMap({ data }: { data: MapData }) {
             const delay = Math.round(i * pinStagger);
             if (g.items.length === 1) {
               const { x, y } = pinXY(g.items[0]);
-              return renderPin(g.items[0], x, y, delay);
+              // While a cluster is open, everything else steps back.
+              return renderPin(g.items[0], x, y, delay, 1, spreadGroup !== null);
             }
             if (g === spreadGroup) return null; // drawn on top, below
             const r = clusterR(g.items.length);
@@ -484,12 +522,14 @@ export default function WorldMap({ data }: { data: MapData }) {
               <g
                 key={g.key}
                 className="cluster"
+                data-dimmed={spreadGroup ? true : undefined}
                 data-hovered={hoveredGroup?.key === g.key || undefined}
                 transform={`translate(${g.x} ${g.y})`}
                 style={{ animationDelay: `${delay}ms`, "--fill": sel ? BASIS_COLOR[sel.basis] : undefined } as CSSProperties}
                 onClick={(e) => {
                   e.stopPropagation();
                   clearHover();
+                  setSpreadArea(visibleArea());
                   setSpread(`${viewKey}|${g.key}`);
                 }}
                 onMouseEnter={(e) => {
@@ -517,27 +557,34 @@ export default function WorldMap({ data }: { data: MapData }) {
         {pinsVisible &&
           spreadGroup &&
           (() => {
-            const offsets = spiderOffsets(spreadGroup.items.length, SPIDER_SPACING);
+            const { points, scale, grid } = fitSpread(
+              spreadGroup.items.length,
+              spreadGroup,
+              SPIDER_SPACING,
+              PIN_EXTENT,
+              spreadArea ?? { x0: 0, y0: 0, x1: VIEW_W, y1: VIEW_H },
+            );
+            // A grid sits apart from the spot, so legs to it would be a tangle.
+            const legs = !grid;
             return (
               <g key={`spread-${spreadGroup.key}`} className="spider">
-                {offsets.map((o, i) => (
-                  <line
-                    key={i}
-                    x1={spreadGroup.x}
-                    y1={spreadGroup.y}
-                    x2={spreadGroup.x + o.x}
-                    y2={spreadGroup.y + o.y}
-                    className="spider-leg"
-                  />
-                ))}
+                {legs &&
+                  points.map((pt, i) => (
+                    <line
+                      key={i}
+                      x1={spreadGroup.x}
+                      y1={spreadGroup.y}
+                      x2={pt.x}
+                      y2={pt.y}
+                      className="spider-leg"
+                    />
+                  ))}
                 <circle cx={spreadGroup.x} cy={spreadGroup.y} r={4} className="spider-centre" />
                 {/* Best-ranked last, so on top. */}
                 {spreadGroup.items
-                  .map((p, i) => ({ p, o: offsets[i] }))
+                  .map((p, i) => ({ p, pt: points[i] }))
                   .reverse()
-                  .map(({ p, o }, i) =>
-                    renderPin(p, spreadGroup.x + o.x, spreadGroup.y + o.y, i * 15),
-                  )}
+                  .map(({ p, pt }, i) => renderPin(p, pt.x, pt.y, i * 15, scale))}
               </g>
             );
           })()}
@@ -676,7 +723,10 @@ export default function WorldMap({ data }: { data: MapData }) {
       )}
 
       {/* Header */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6">
+      <div
+        ref={headerRef}
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6"
+      >
         {sel ? (
           <div className="pointer-events-auto max-w-xl">
             <div className="flex items-center gap-3">

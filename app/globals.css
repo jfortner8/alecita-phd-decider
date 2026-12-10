@@ -243,6 +243,17 @@ body {
   opacity: 0.7;
 }
 
+/* Pins and clusters behind an opened cluster. */
+.pin,
+.cluster {
+  transition: opacity 200ms ease;
+}
+.pin[data-dimmed],
+.cluster[data-dimmed] {
+  opacity: 0.18;
+  pointer-events: none;
+}
+
 .spider-leg {
   stroke: var(--foreground);
   stroke-opacity: 0.45;
