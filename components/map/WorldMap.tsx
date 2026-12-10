@@ -5,7 +5,7 @@ import { BASIS_INFO, type Basis } from "@/data/countries";
 import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universities";
 import type { MapCountry, MapData, MapInset, MapPin, MapState } from "@/lib/geo";
 import { STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
-import { useChoices } from "@/components/choices/store";
+import { choiceFor, useChoices } from "@/components/choices/store";
 import { briefLines, languageFlag } from "@/components/choices/SchoolFacts";
 import { SchoolModal } from "./SchoolModal";
 import { BASIS_COLOR } from "./basis";
@@ -155,8 +155,8 @@ export default function WorldMap({ data }: { data: MapData }) {
     return () => ro.disconnect();
   }, []);
   const { choices } = useChoices();
-  const isOut = (id: string) => !!choices[id]?.ruledOut;
-  const isFav = (id: string) => !!choices[id]?.favorite;
+  const isOut = (id: string) => !!choiceFor(choices, id).ruledOut;
+  const isFav = (id: string) => !!choiceFor(choices, id).favorite;
 
   // Schools still in the running per country / state / inset; areas at 0 turn gray.
   const remaining = useMemo(() => {
@@ -164,7 +164,7 @@ export default function WorldMap({ data }: { data: MapData }) {
     const state: Record<string, number> = {};
     const inset: Record<string, number> = {};
     for (const p of pins) {
-      if (choices[p.universityId]?.ruledOut) continue;
+      if (choiceFor(choices, p.universityId).ruledOut) continue;
       country[p.countryIso3] = (country[p.countryIso3] ?? 0) + 1;
       if (p.stateId) state[p.stateId] = (state[p.stateId] ?? 0) + 1;
       if (p.insetName) inset[`${p.countryIso3}|${p.insetName}`] = (inset[`${p.countryIso3}|${p.insetName}`] ?? 0) + 1;
@@ -863,7 +863,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                   ? "No universities yet"
                   : remaining.country[hov.country.iso3]
                     ? plural(remaining.country[hov.country.iso3])
-                    : `All ${hov.country.uniCount} ruled out`}
+                    : `All ${hov.country.uniCount} hidden`}
               </div>
             </>
           ) : (
@@ -882,7 +882,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                       ? "No universities yet"
                       : leftIn(sel!, s)
                         ? plural(leftIn(sel!, s))
-                        : `All ${s.uniCount} ruled out`}
+                        : `All ${s.uniCount} hidden`}
                   </div>
                 </>
               );

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RULE_OUT_REASONS, reasonLabel, MAX_NOTES } from "@/lib/choices";
-import { updateChoice, useChoices } from "./store";
+import { AUTO_HIDE, RULE_OUT_REASONS, reasonLabel, MAX_NOTES } from "@/lib/choices";
+import { restoredValue, updateChoice, useChoices } from "./store";
 
 const NOTES_DEBOUNCE_MS = 600;
 
@@ -48,10 +48,12 @@ export function RuleOut({ id }: { id: string }) {
   if (ruledOut) {
     return (
       <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="text-muted">Ruled out: {reasonLabel(ruledOut)}</span>
+        <span className="text-muted">
+          {ruledOut === AUTO_HIDE.key ? "Hidden: not in the top 500 of any ranking" : `Ruled out: ${reasonLabel(ruledOut)}`}
+        </span>
         <button
           type="button"
-          onClick={() => void updateChoice(id, { ruledOut: null })}
+          onClick={() => void updateChoice(id, { ruledOut: restoredValue(id) })}
           className="rounded-md border border-line px-2.5 py-1 text-xs font-medium transition hover:bg-foreground/5"
         >
           Restore

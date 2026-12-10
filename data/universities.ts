@@ -95,6 +95,16 @@ export const REGIONAL_SOURCES = [
   { key: "qsLatam", label: "QS Latin America" },
 ] as const satisfies readonly { key: keyof Rankings; label: string }[];
 
+/** Schools outside the top TOP_N of every ranking start out hidden (she can restore any of them). */
+export const TOP_N = 500;
+
+/** Whether a rank is inside the top `n`: an exact rank, or a band that ends by `n` ("451–500" yes, "401+" no). */
+export function inTop(r: Rank | undefined, n = TOP_N) {
+  const m = r?.match(/^(\d+)(?:[–-](\d+))?(\+)?$/);
+  if (!m || m[3]) return false;
+  return Number(m[2] ?? m[1]) <= n;
+}
+
 /** "#29" for an exact rank, "601–800" for a band, "—" when not ranked. */
 export function formatRank(r: Rank | undefined) {
   if (!r) return "—";
@@ -111,3 +121,8 @@ export const UNIVERSITIES: University[] = (data as Omit<University, "facts">[]).
   ...u,
   facts: ((factsData as Record<string, UniversityFacts>)[u.id] ?? null),
 }));
+
+/** Ids of schools in no ranking's top TOP_N (regional rankings count too). */
+export const OUTSIDE_TOP = new Set(
+  UNIVERSITIES.filter((u) => !Object.values(u.rankings).some((r) => inTop(r))).map((u) => u.id),
+);

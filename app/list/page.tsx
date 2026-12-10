@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import UniversityList from "@/components/list/UniversityList";
-import { UNIVERSITIES } from "@/data/universities";
+import { OUTSIDE_TOP, UNIVERSITIES } from "@/data/universities";
 
 export const metadata: Metadata = { title: "List · Alecita PhD Tracker" };
 
@@ -19,7 +19,9 @@ export default function ListPage() {
         list every university in QS Latin America &amp; The Caribbean 2027 or in THE&apos;s data
         (&ldquo;unranked&rdquo;: it sent THE data but wasn&apos;t ranked). A few are hand-picked
         past the cutoff, like the University of Liechtenstein, the country&apos;s only university.
-        {" "}Star a school to pin it to the top; rule one out and it moves to Hidden at the bottom.
+        {" "}The {OUTSIDE_TOP.size} that aren&apos;t in the top 500 of any of these lists start out
+        under Hidden at the bottom; restore any of them to bring it back. Star a school to pin it to
+        the top; rule one out and it moves to Hidden too.
       </p>
 
       {UNIVERSITIES.length === 0 ? (
