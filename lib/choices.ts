@@ -12,6 +12,7 @@ export const RULE_OUT_REASONS = [
   { key: "not-good-enough", label: "Just not good enough" },
   { key: "geography", label: "Geographically not good enough" },
   { key: "climate", label: "Climate not good enough" },
+  { key: "hatred", label: "Hatred" },
 ] as const;
 
 export type ReasonKey = (typeof RULE_OUT_REASONS)[number]["key"];
