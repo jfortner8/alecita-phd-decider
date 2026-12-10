@@ -6,7 +6,7 @@ import { COUNTRY_BY_ISO3 } from "@/data/countries";
 import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank, type University } from "@/data/universities";
 import { RULE_OUT_REASONS, reasonLabel } from "@/lib/choices";
 import { FavoriteButton, Notes, RuleOut } from "@/components/choices/SchoolActions";
-import { SchoolFacts, host, languageFlag } from "@/components/choices/SchoolFacts";
+import { LanguageBadge, SchoolFacts, host } from "@/components/choices/SchoolFacts";
 import { useChoices } from "@/components/choices/store";
 import { ListControls } from "./ListControls";
 import { SORTS, SORT_BY_KEY, matches, sortUniversities, useView } from "./listView";
@@ -172,11 +172,7 @@ function Row({ u, showCountry = false, metric }: { u: University; showCountry?: 
               {metric ?? <span className="font-normal text-muted">No data</span>}
             </div>
           )}
-          {languageFlag(u.facts) && (
-            <div className="mt-1 inline-block rounded bg-[var(--star)]/15 px-1.5 py-0.5 text-xs font-medium">
-              Courses mainly in {languageFlag(u.facts)}
-            </div>
-          )}
+          <LanguageBadge facts={u.facts} className="mt-1 inline-block" />
           {/* Phones: the ranking columns don't fit, so one compact line instead. */}
           <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-xs tabular-nums sm:hidden">
             {RANKING_SOURCES.map((s) => (

@@ -1,5 +1,6 @@
 import data from "./universities.json";
 import factsData from "./university-facts.json";
+import phdLanguageData from "./phd-language.json";
 
 /**
  * A rank as published: exact ("29"), a band ("601–800" or "401+"), or
@@ -81,6 +82,23 @@ export type UniversityFacts = {
   languages: string[];
   /** The country commonly runs PhDs in English even though courses aren't. */
   englishPhdCommon: boolean;
+  /** Checked school by school for her fields (data/phd-language.json); null if not checked. */
+  phdLanguage: PhdLanguage | null;
+};
+
+/**
+ * Whether she could do a PhD in English there, in environment, planning, STS
+ * and related fields. Researched per school from its own doctoral pages.
+ */
+export type PhdLanguage = {
+  /** english: clearly possible; depends: in some departments; local: effectively not; unconfirmed: no source found. */
+  verdict: "english" | "depends" | "local" | "unconfirmed";
+  thesisInEnglish: "yes" | "no" | "depends" | "unknown";
+  coursesInEnglish: "yes" | "partly" | "no" | "unknown";
+  programs: { name: string; language: string; url: string }[];
+  summary: string;
+  sources: string[];
+  confidence: "high" | "medium" | "low";
 };
 
 /** The global rankings, always shown. */
@@ -109,5 +127,8 @@ export function formatRank(r: Rank | undefined) {
  */
 export const UNIVERSITIES: University[] = (data as Omit<University, "facts">[]).map((u) => ({
   ...u,
-  facts: ((factsData as Record<string, UniversityFacts>)[u.id] ?? null),
+  facts: (() => {
+    const f = (factsData as Record<string, Omit<UniversityFacts, "phdLanguage">>)[u.id];
+    return f ? { ...f, phdLanguage: (phdLanguageData as Record<string, PhdLanguage>)[u.id] ?? null } : null;
+  })(),
 }));

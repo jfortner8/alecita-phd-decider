@@ -1,0 +1,4259 @@
+{
+ "eth-zurich": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctorate at D-USYS, Department of Environmental Systems Science",
+    "language": "English",
+    "url": "https://ethz.ch/students/en/doctorate/doctoral-studies.html"
+   },
+   {
+    "name": "Spatial Development and Urban Policy group (SPUR), Institute for Spatial and Landscape Development",
+    "language": "English",
+    "url": "https://ethz.ch/students/en/doctorate/doctoral-studies.html"
+   },
+   {
+    "name": "Doctorate at D-ARCH, Institute of Landscape and Urban Studies",
+    "language": "English",
+    "url": "https://ethz.ch/students/en/doctorate/doctoral-studies.html"
+   }
+  ],
+  "summary": "ETH lets you write the thesis in English (or German, French or Italian), and doctoral research there is normally done in English.",
+  "sources": [
+   "https://ethz.ch/students/en/doctorate/transferable-skills/languages.html",
+   "https://ethz.ch/students/en/doctorate/doctoral-thesis-examination.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-paris-saclay": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral School Sciences Sociales et Humanités (ED SSH 629): includes STS lab EST and CEARC (environment/climate)",
+    "language": "French/English",
+    "url": "https://www.universite-paris-saclay.fr/en/ecoles-doctorales/sciences-sociales-et-humanites-ssh"
+   },
+   {
+    "name": "Doctoral programme in social sciences and humanities (Graduate Schools HSP / SSP)",
+    "language": "French/English",
+    "url": "https://www.universite-paris-saclay.fr/programme-doctoral-en-sciences-sociales-et-humanites-gs-hsp-ssp"
+   }
+  ],
+  "summary": "The default is French, but the university says English is always an acceptable reason. You can write and defend in English if you add a French summary.",
+  "sources": [
+   "https://www.universite-paris-saclay.fr/sites/default/files/2023-10/guide_de_la_soutenance_1.pdf",
+   "https://www.universite-paris-saclay.fr/sites/default/files/media/2021-05/2020_10_21_reglement_interieur_doctorat.pdf",
+   "https://www.universite-paris-saclay.fr/en/ecoles-doctorales/sciences-sociales-et-humanites-ssh"
+  ],
+  "confidence": "high"
+ },
+ "technical-university-of-munich": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "TUM School of Social Sciences and Technology: doctorate (STS Department)",
+    "language": "English (department works in English; MA STS taught in English)",
+    "url": "https://www.sot.tum.de/en/sot/doctorate/during-the-doctorate/"
+   },
+   {
+    "name": "STS Department, TUM School of Social Sciences and Technology",
+    "language": "English",
+    "url": "https://www.sts.sot.tum.de/en/sts/home/about-the-sts-department/"
+   }
+  ],
+  "summary": "TUM's doctoral regulations allow the dissertation in English or German, and its STS department works in English.",
+  "sources": [
+   "https://ls.tum.de/fileadmin/w00bww/ls/download/junior-scientists/Regulations-210823.PDF",
+   "https://www.sot.tum.de/en/sot/doctorate/during-the-doctorate/"
+  ],
+  "confidence": "high"
+ },
+ "universite-paris-sciences-et-lettres": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Centre de sociologie de l'innovation (CSI), Mines Paris-PSL: STS PhD program, doctoral school SDOSE 543",
+    "language": "French (seminars in French; dissertation may be in English)",
+    "url": "https://www.csi.minesparis.psl.eu/en/?p=2360"
+   }
+  ],
+  "summary": "Theses can be in English with approval and a long French summary. But the main STS program (CSI) runs in French, so you would need French.",
+  "sources": [
+   "https://www.csi.minesparis.psl.eu/en/?p=2360",
+   "https://www.ens.psl.eu/sites/default/files/defense_procedure_ens-psl_2026_2027.pdf",
+   "https://www.psl.eu/en/education/find-your-curriculum/doctoral-college-universite-psl"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-copenhagen": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD programme, Department of Geosciences and Natural Resource Management (IGN): Geography; Landscape Architecture and Planning",
+    "language": "English",
+    "url": "https://ign.ku.dk/english/phd-program-at-ign"
+   }
+  ],
+  "summary": "The geosciences and planning department runs its PhD programmes in English. No rule found on thesis language, but the thesis needs Danish and English abstracts.",
+  "sources": [
+   "https://www.ku.dk/ign/en/education",
+   "https://ign.ku.dk/english/phd-program-at-ign",
+   "https://phd.ku.dk/english/regulations/Common_rules_and_guidelines_for_the_phd_programme_at_UCPH.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "swiss-federal-institute-of-technology-in-lausanne": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "EDCE Doctoral Program in Civil and Environmental Engineering",
+    "language": "English",
+    "url": "https://www.epfl.ch/education/phd/edce-civil-and-environmental-engineering"
+   }
+  ],
+  "summary": "EPFL rules let you write the thesis in English with your director's agreement. The environmental engineering doctoral courses are mostly in English.",
+  "sources": [
+   "https://www.epfl.ch/education/phd/wp-content/uploads/2019/10/2.4.0.1_ordinance-EDOC-final_ANGL.pdf",
+   "https://www.epfl.ch/education/phd/regulations/internal-regulations/edoc-faq-end-of-thesis/",
+   "https://www.epfl.ch/education/phd/edce-civil-and-environmental-engineering"
+  ],
+  "confidence": "high"
+ },
+ "university-of-amsterdam": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Human Geography, Planning and International Development Studies (Faculty of Social and Behavioural Sciences / Graduate School of Social Sciences)",
+    "language": "English",
+    "url": "https://www.uva.nl/en/about-the-uva/organisation/faculties/faculty-of-social-and-behavioural-sciences/organisation/disciplines/human-geography-planning-and-international-development.html"
+   },
+   {
+    "name": "UvA PhD programme (central information and regulations)",
+    "language": "English",
+    "url": "https://www.uva.nl/en/phd"
+   }
+  ],
+  "summary": "UvA regulations let you write the thesis in English, and with the chair's permission you can defend in English too; planning and geography work in English.",
+  "sources": [
+   "https://www.uva.nl/asset/doctorateregulationsuvaen2020july2024-pdf",
+   "https://www.uva.nl/en/phd/information-for-current-phd-candidates/during-your-phd/documents-forms-and-regulations-for-phd-candidates",
+   "https://www.uva.nl/en/about-the-uva/organisation/faculties/faculty-of-social-and-behavioural-sciences/organisation/disciplines/human-geography-planning-and-international-development.html",
+   "https://www.uva.nl/en/phd"
+  ],
+  "confidence": "high"
+ },
+ "karolinska-institutet": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Institute of Environmental Medicine (IMM) doctoral education: environmental epidemiology, toxicology",
+    "language": "English",
+    "url": "https://ki.se/en/imm/doctoral-education"
+   }
+  ],
+  "summary": "KI theses are in English and English is the working language, but KI is a medical university, with no planning, geography or STS research.",
+  "sources": [
+   "https://news.ki.se/doctoral-theses-a-source-of-news",
+   "https://education.ki.se/doctoral-education/why-choose-karolinska-institutet"
+  ],
+  "confidence": "high"
+ },
+ "ludwig-maximilians-universitat-munchen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral Program Environment & Society (Rachel Carson Center), which includes geography",
+    "language": "English (working language); dissertation language depends on the department",
+    "url": "https://www.sprachlit.lmu.de/carsoncenter/en/graduate-programs/doctoral-program-environment-society/"
+   },
+   {
+    "name": "Faculty of Geosciences: Doctoral Study (Department of Geography)",
+    "language": "German (listed study language); English forms accepted",
+    "url": "https://www.geo.lmu.de/en/doctorate-and-habilitation/doctoral-study.html"
+   }
+  ],
+  "summary": "LMU's geosciences regulations, which cover geography, let you write the thesis in English or German, and the Rachel Carson Center's environment programme works in English.",
+  "sources": [
+   "https://cms-cdn.lmu.de/media/20-geowissenschaften/fakultaetswebsite-geowissenschaften/downloads/promotionsordnung_fakultaet20_alt_ab_18-08-2006.pdf",
+   "https://www.sprachlit.lmu.de/carsoncenter/en/graduate-programs/doctoral-program-environment-society/faq/",
+   "https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/geographie-promotion-4965.html",
+   "https://www.geo.lmu.de/en/doctorate-and-habilitation/doctoral-study.html",
+   "https://cms-cdn.lmu.de/media/20-geowissenschaften/fakultaetswebsite-geowissenschaften/downloads/zulassungsantrag-promotionsverfahren_18-06-2024.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "heidelberg-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Institute of Geography (Faculty of Chemistry and Earth Sciences)",
+    "language": "German or English for dissertation and defence",
+    "url": "https://www.geog.uni-heidelberg.de/personen_en.html"
+   }
+  ],
+  "summary": "Heidelberg's science doctoral rules, which cover geography, let you write the thesis and hold the defence in English, if your supervisor can supervise in English.",
+  "sources": [
+   "https://backend.chemgeo.uni-heidelberg.de/de/dokumente/promotionsordnung-0/download",
+   "https://www.uni-heidelberg.de/de/doktorandinnen/promovieren-in-heidelberg/sprachanforderungen-fuer-internationale-doktorandinnen"
+  ],
+  "confidence": "high"
+ },
+ "ku-leuven": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Engineering Science (Arenberg Doctoral School; includes Architecture/urbanism, Civil Engineering)",
+    "language": "English",
+    "url": "https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_50046649.htm"
+   },
+   {
+    "name": "Doctor of Bioscience Engineering (PhD), environmental and land sciences",
+    "language": "English",
+    "url": "https://onderwijsaanbod.kuleuven.be/opleidingen/e/CQ_50045546.htm"
+   }
+  ],
+  "summary": "KU Leuven's science, engineering and bioscience doctoral programmes are officially taught in English, but the regulations I read never name the thesis language.",
+  "sources": [
+   "https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_50046649.htm",
+   "https://onderwijsaanbod.kuleuven.be/opleidingen/e/CQ_50045546.htm",
+   "https://admin.kuleuven.be/reglementen/en/education/phd-students/framework-regulation-22-23",
+   "https://admin.kuleuven.be/reglementen/en/education/phd-students/phdregulation-set"
+  ],
+  "confidence": "medium"
+ },
+ "delft-university-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Graduate School of Architecture and the Built Environment (urbanism, spatial planning)",
+    "language": "English",
+    "url": "https://filelist.tudelft.nl/BK/Onderzoek/Graduate_School_A_BE/Implementation_Decree_TUD.pdf"
+   },
+   {
+    "name": "TU Delft Graduate School (all faculties, including Technology, Policy and Management)",
+    "language": "English",
+    "url": "https://www.graduateschool.tudelft.nl/"
+   }
+  ],
+  "summary": "TU Delft prefers English for doctoral theses and defences, and requires English proficiency. Planning, energy policy and environmental engineering all fit.",
+  "sources": [
+   "https://filelist.tudelft.nl/Library/Themaportalen/Copyright%20pages/Doctoral_Regulations_and_Implementation_Decree_2023.pdf"
+  ],
+  "confidence": "high"
+ },
+ "humboldt-universitat-zu-berlin": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "IRI THESys Graduate Programme (Transformations of Human-Environment Systems)",
+    "language": "English",
+    "url": "https://www.iri-thesys.org/?p=2547"
+   },
+   {
+    "name": "Geography Department, Faculty of Mathematics and Natural Sciences (Dr. rer. nat.)",
+    "language": "German or English",
+    "url": "https://www.geographie.hu-berlin.de/en/department/doctoral-examination-and-postdoctoral-lecture-qualification-process-at-the-geography-department/doctoral-examination-process"
+   }
+  ],
+  "summary": "Geography's faculty accepts theses in German or English, and the IRI THESys human-environment graduate programme is taught in English.",
+  "sources": [
+   "https://fakultaeten.hu-berlin.de/de/mnf/wisskar/promotionen/mnf-promo-2014-final-amb-en.pdf/@@download/file/MNF_PromO_2014_final_AMB_EN.pdf",
+   "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/4496/",
+   "https://www.iri-thesys.org/?p=2547",
+   "https://www.geographie.hu-berlin.de/en/department/doctoral-examination-and-postdoctoral-lecture-qualification-process-at-the-geography-department/doctoral-examination-process",
+   "https://fakultaeten.hu-berlin.de/en/mnf/wisskar/promotionen/regulations"
+  ],
+  "confidence": "medium"
+ },
+ "utrecht-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Copernicus Institute of Sustainable Development (energy transitions, environmental governance, innovation studies)",
+    "language": "English",
+    "url": "https://www.uu.nl/en/research/copernicus-institute-of-sustainable-development"
+   },
+   {
+    "name": "Department of Human Geography and Spatial Planning",
+    "language": "English",
+    "url": "https://www.uu.nl/en/organisation/faculty-of-geosciences/about-the-faculty/departments/human-geography-and-spatial-planning"
+   },
+   {
+    "name": "Graduate School of Geosciences",
+    "language": "English",
+    "url": "https://www.uu.nl/en/education/graduate-school-of-geosciences"
+   }
+  ],
+  "summary": "Utrecht's doctoral regulations explicitly allow English theses; sustainability and planning PhDs are paid positions run in English.",
+  "sources": [
+   "https://www.uu.nl/sites/default/files/UBD-Promotieregelement-UU-2025-vastgesteld-20-maart-NL.pdf",
+   "https://www.uu.nl/node/36191"
+  ],
+  "confidence": "high"
+ },
+ "sorbonne-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "ED 129 Sciences de l'environnement d'Ile-de-France (SEIF)",
+    "language": "French by rule; English thesis possible with doctoral school director's approval",
+    "url": "https://ed129.sorbonne-universite.fr/en/introduction-ed-129"
+   },
+   {
+    "name": "ED 434 Geographie de Paris (Faculty of Letters)",
+    "language": "French",
+    "url": "https://www.sorbonne-universite.fr/ecoles-doctorales"
+   }
+  ],
+  "summary": "Theses are normally in French; the environmental doctoral school can allow English with a long French summary, but its focus is climate and earth science.",
+  "sources": [
+   "https://ed129.sorbonne-universite.fr/en/introduction-ed-129",
+   "https://kit-524.sorbonne-universite.fr/sites/default/files/media/2025-11/RI_ED129_VOTE_17102025.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-geneva": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctorat es sciences de la societe, mention environnement et developpement durable (GEDT doctoral school)",
+    "language": "Thesis French or English; defence in principle French",
+    "url": "https://www.unige.ch/sciences-societe/etudiants/doctorat/directives/"
+   },
+   {
+    "name": "Doctorat es sciences de la societe, mention amenagement et urbanisme",
+    "language": "Thesis French or English",
+    "url": "https://www.unige.ch/sciences-societe/etudiants/doctorat/directives/"
+   },
+   {
+    "name": "Institute for Environmental Sciences (ISE), interfaculty",
+    "language": "French/English",
+    "url": "https://www.unige.ch/environnement/"
+   }
+  ],
+  "summary": "Social-science doctoral rules allow an English thesis with a French summary, but the defence is in principle in French. Geneva's site blocked direct checks.",
+  "sources": [
+   "https://www.unige.ch/sciences-societe/etudiants/doctorat/directives/",
+   "https://unige.ch/gedt/index.php/download_file/view/752/345",
+   "https://www.unige.ch/sciences-societe/index.php/download_file/view/4080/625"
+  ],
+  "confidence": "low"
+ },
+ "universite-paris-cite": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "ED 624 Sciences des Societes (geography: Geographie-cites, LADYSS, PRODIG, LIED)",
+    "language": "French",
+    "url": "https://u-paris.fr/ghes/doctorats-du-departement-geographie/"
+   },
+   {
+    "name": "ED 129 Sciences de l'environnement d'Ile-de-France (co-accredited)",
+    "language": "French by rule; English possible with director's approval",
+    "url": "https://ed129.sorbonne-universite.fr/en/introduction-ed-129"
+   }
+  ],
+  "summary": "French is the legal thesis language; English is allowed only as an exception, with jury approval and a long French summary.",
+  "sources": [
+   "https://ed261.u-paris.fr/wp-content/uploads/sites/6/2026/02/ED261_Manuscrit_Theses.pdf",
+   "https://u-paris.fr/ghes/doctorats-du-departement-geographie/",
+   "https://u-paris.fr/ghes/en/geography/",
+   "https://u-paris.fr/doctorat/soutenir-sa-these/"
+  ],
+  "confidence": "medium"
+ },
+ "leiden-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Institute of Environmental Sciences (CML), PhD programme of the Graduate School of Science",
+    "language": "English",
+    "url": "https://www.universiteitleiden.nl/en/science/graduate-school-of-science/phd-programmes/environmental-sciences"
+   },
+   {
+    "name": "CML Industrial Ecology and Conservation Biology research groups",
+    "language": "English",
+    "url": "https://www.universiteitleiden.nl/en/science/environmental-sciences"
+   }
+  ],
+  "summary": "Environmental sciences PhDs at Leiden's CML are written in English, the everyday language of its research groups.",
+  "sources": [
+   "https://www.universiteitleiden.nl/en/science/graduate-school-of-science/phd-programmes/environmental-sciences"
+  ],
+  "confidence": "high"
+ },
+ "freie-universitat-berlin": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate in Geography, Department of Earth Sciences (Institute of Geographical Sciences)",
+    "language": "German or English; English dissertation allowed once the supervisor confirms your English",
+    "url": "https://www.geo.fu-berlin.de/en/studium/Promotion/Proof-of-English.html"
+   },
+   {
+    "name": "Institute of Geographical Sciences: degree and doctoral information",
+    "language": "German/English",
+    "url": "https://geo.fu-berlin.de/en/geog/studium/index.html"
+   }
+  ],
+  "summary": "Geosciences lets you write the geography dissertation in English if your supervisor confirms your English; much of the department teaches in English.",
+  "sources": [
+   "https://www.geo.fu-berlin.de/en/studium/Promotion/Proof-of-English.html",
+   "https://www.geo.fu-berlin.de/studium/Ordnungen-und-Satzungen/Promotion.html"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-zurich": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Zurich Graduate School in Geography & Earth System Science (Department of Geography)",
+    "language": "English (official language of the graduate school)",
+    "url": "https://www.geo.uzh.ch/en/graduate-school"
+   }
+  ],
+  "summary": "The Zurich Graduate School in Geography officially works in English; its required courses are in English and most dissertations are written in English.",
+  "sources": [
+   "https://www.mnf.uzh.ch/dam/jcr:06b6c56a-b6fc-43f7-830a-c301831d61a4/DO_GEO_E_2023-03-16.pdf",
+   "https://www.geo.uzh.ch/en/research/phd-theses.html",
+   "https://www.uzh.ch/en/studies/programs/phd.html"
+  ],
+  "confidence": "high"
+ },
+ "wageningen-university-and-research": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "WIMEK: Wageningen Institute for Environment and Climate Research (graduate school)",
+    "language": "English",
+    "url": "https://www.wur.nl/en/about-wur/our-research/wimek/about-wimek"
+   },
+   {
+    "name": "WASS: Wageningen School of Social Sciences (graduate school)",
+    "language": "English",
+    "url": "https://wur.nl/en/education-programmes/phd-programme/contact-support/graduate-schools.htm"
+   }
+  ],
+  "summary": "Wageningen PhDs run in English: every candidate must meet an English requirement, and Dutch is needed only if you choose to write in Dutch.",
+  "sources": [
+   "https://www.wur.nl/en/Education-Programmes/PhD-Programme/English-language-requirements.htm",
+   "https://wur.nl/en/education-programmes/phd-programme/contact-support/graduate-schools.htm",
+   "https://www.wur.nl/en/about-wur/our-research/wimek/about-wimek"
+  ],
+  "confidence": "high"
+ },
+ "university-of-bonn": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "BIGS-DR: Bonn Interdisciplinary Graduate School for Development Research (ZEF), which includes Geography",
+    "language": "English",
+    "url": "https://www.uni-bonn.de/de/forschung-lehre/early-career/eine-promotion-planen/spps/bigs-development-research"
+   },
+   {
+    "name": "Department of Geography: doctorates (individual supervision under the Math/Natural Sciences or Arts faculty rules)",
+    "language": "German/English",
+    "url": "https://geographie.uni-bonn.de/en/studying/geography-degree-programs/doctorates"
+   }
+  ],
+  "summary": "ZEF's BIGS-DR doctoral program is taught in English and includes Geography; outside it, individual geography doctorates follow the faculty rules.",
+  "sources": [
+   "https://www.uni-bonn.de/de/forschung-lehre/early-career/eine-promotion-planen/spps/bigs-development-research",
+   "https://geographie.uni-bonn.de/en/studying/geography-degree-programs/doctorates",
+   "https://www.uni-bonn.de/de/forschung-lehre/promovierende-und-postdocs/eine-promotion-planen/zulassung-zur-promotion"
+  ],
+  "confidence": "medium"
+ },
+ "institut-polytechnique-de-paris": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD track Energy for Climate",
+    "language": "English",
+    "url": "https://www.ip-paris.fr/education/phd-tracks/energy-for-climate"
+   },
+   {
+    "name": "IP Paris Doctoral School: Engineering, Mechanics and Energy",
+    "language": "French/English",
+    "url": "https://www.ip-paris.fr/en/education/phd-programs/contact/phd-engineering-mechanics-and-energy"
+   },
+   {
+    "name": "IP Paris Doctoral School: Social Sciences and Management domain",
+    "language": "French/English",
+    "url": "https://www.ip-paris.fr/en/education/phd-programs/ip-paris-doctoral-school"
+   }
+  ],
+  "summary": "Theses may be written and defended in English, though French is the default and a substantial French summary is required; energy programs have English options.",
+  "sources": [
+   "https://e4h.ip-paris.fr/sites/default/files/actualites/documents/EDIPParis_ReglementInterieur_English_19122024.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-groningen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Graduate School of Spatial Sciences (Faculty of Spatial Sciences): planning, geography",
+    "language": "English",
+    "url": "https://www.rug.nl/research/gradschool-spatial-sciences/phd"
+   }
+  ],
+  "summary": "PhD regulations allow an English thesis (with a Dutch summary), and the Faculty of Spatial Sciences teaches everything in English.",
+  "sources": [
+   "https://www.rug.nl/about-ug/organization/rules-and-regulations/onderzoek/phd-regulations-ug-2026.pdf",
+   "https://www.rug.nl/research/gradschool-spatial-sciences/phd/admissions",
+   "https://www.rug.nl/research/gradschool-spatial-sciences/phd"
+  ],
+  "confidence": "high"
+ },
+ "aarhus-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Graduate School of Technical Sciences - PhD programme in Environmental Science",
+    "language": "English",
+    "url": "https://phd.tech.au.dk/for-applicants/application-guide/"
+   },
+   {
+    "name": "Graduate School of Technical Sciences - PhD programme in Civil and Architectural Engineering",
+    "language": "English",
+    "url": "https://phd.tech.au.dk/for-applicants/application-guide/"
+   },
+   {
+    "name": "Graduate School of Technical Sciences (Aarhus University)",
+    "language": "English",
+    "url": "https://phd.tech.au.dk/"
+   }
+  ],
+  "summary": "Technical Sciences PhDs (including environmental science) are run in English, and the thesis is normally written in English, plus a short Danish summary.",
+  "sources": [
+   "https://bce.medarbejdere.au.dk/phd/thesis",
+   "https://phd.tech.au.dk/for-applicants/application-guide/"
+  ],
+  "confidence": "high"
+ },
+ "university-of-oslo": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Technology, Innovation and Culture (TIK) - STS, energy and sustainability transitions",
+    "language": "English",
+    "url": "https://sv.uio.no/english/research/phd/why-choose/why-choose-technology-innovation-and-culture.html"
+   },
+   {
+    "name": "PhD in Sociology and Human Geography (urban studies and planning, climate adaptation)",
+    "language": "English/Norwegian",
+    "url": "https://sv.uio.no/english/research/phd/why-choose/why-choose-human-geography.html"
+   },
+   {
+    "name": "PhD programme, Faculty of Social Sciences",
+    "language": "English/Norwegian",
+    "url": "https://sv.uio.no/english/research/phd/resources-tools/programme-description.html"
+   }
+  ],
+  "summary": "Social science PhD theses may be written in English. The TIK centre's STS and energy-transitions PhD is a strong fit, and human geography works in English too.",
+  "sources": [
+   "https://sv.uio.no/english/research/phd/resources-tools/programme-description.html",
+   "https://www.uio.no/english/about/regulations/research/doctoral-degree/phdforskreng.html",
+   "https://sv.uio.no/english/research/phd/why-choose/why-choose-technology-innovation-and-culture.html",
+   "https://sv.uio.no/english/research/phd/why-choose/why-choose-human-geography.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-barcelona": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Geography, Spatial Planning and Environmental Management",
+    "language": "Catalan/Spanish (thesis may be English)",
+    "url": "https://web.ub.edu/ca/web/estudis/w/doctorat-hdk0t"
+   },
+   {
+    "name": "Department of Geography research groups",
+    "language": "Catalan/Spanish/English",
+    "url": "https://www.ub.edu/portal/web/dp-geography/research"
+   }
+  ],
+  "summary": "UB rules let anyone write the thesis in English, with a Catalan summary, but programme activities and supervision in geography are mostly in Catalan or Spanish.",
+  "sources": [
+   "https://seu.ub.edu/documentPublic/download/516560"
+  ],
+  "confidence": "medium"
+ },
+ "erasmus-university-rotterdam": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Urban Development and Governance (IHS, within the Erasmus Graduate School of Social Sciences and the Humanities)",
+    "language": "English",
+    "url": "https://ihs.nl/en/education/phd-urban-development-and-governance/study-programme"
+   },
+   {
+    "name": "Erasmus Graduate School of Social Sciences and the Humanities (EGSH)",
+    "language": "English",
+    "url": "https://www.eur.nl/en/phd-programme-urban-development-and-governance-ihs"
+   }
+  ],
+  "summary": "EUR theses may be written in English. IHS's international urban governance PhD covers climate resilience and urban planning, though it charges fees.",
+  "sources": [
+   "https://www.eur.nl/en/media/2026-10-doctoral-regulationd-uk-sep-2026-def-ndh",
+   "https://www.eur.nl/en/research/phd-erasmus-university-rotterdam/doctoral-regulations",
+   "https://ihs.nl/en/education/phd-urban-development-and-governance/study-programme",
+   "https://www.eur.nl/en/phd-programme-urban-development-and-governance-ihs"
+  ],
+  "confidence": "high"
+ },
+ "rwth-aachen-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Faculty of Mathematics and Natural Sciences doctorate (thesis in German or English)",
+    "language": "German/English",
+    "url": "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaadlerzps"
+   },
+   {
+    "name": "Faculty of Arts and Humanities doctorate (social sciences, technology and society; thesis in German or English)",
+    "language": "German/English",
+    "url": "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaadloflgc"
+   },
+   {
+    "name": "Faculty of Architecture doctorate (urban and regional planning; thesis in German unless an exception is granted)",
+    "language": "German",
+    "url": "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaacrzecyu"
+   }
+  ],
+  "summary": "English theses are allowed in the natural sciences and humanities faculties, but the planning doctorate (in Architecture) defaults to German. Most RWTH doctorates are individual, supervisor-led ones.",
+  "sources": [
+   "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaadlerzps",
+   "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaadloflgc",
+   "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaacrzecyu",
+   "http://www.rwth-aachen.de/cms/root/Studium/Nach-dem-Studium/Promotion/~cfov/Internationale-Promotionsinteressierte?lidx=1"
+  ],
+  "confidence": "high"
+ },
+ "university-of-basel": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate in Sustainability Research (Faculty of Humanities and Social Sciences, with Graduate School of Social Sciences G3S)",
+    "language": "German/English",
+    "url": "https://nachhaltigkeit.philhist.unibas.ch/en/doctorate"
+   },
+   {
+    "name": "Doctorate in Geography (Faculty of Humanities and Social Sciences)",
+    "language": "German/English",
+    "url": "https://philhist.unibas.ch/fileadmin/user_upload/philhist/Dokumente/Doktorat/Wegleitung_Doktorat_englisch.pdf"
+   }
+  ],
+  "summary": "Theses in Sustainability Research and Geography may be in English. Teaching is in German and English, and the faculty expects C1 in the subject's teaching languages.",
+  "sources": [
+   "https://philhist.unibas.ch/fileadmin/user_upload/philhist/Dokumente/Doktorat/Wegleitung_Doktorat_englisch.pdf",
+   "https://nachhaltigkeit.philhist.unibas.ch/en/doctorate"
+  ],
+  "confidence": "medium"
+ },
+ "vrije-universiteit-amsterdam": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Institute for Environmental Studies (IVM) PhD programme",
+    "language": "English",
+    "url": "https://vu.nl/en/about-vu/research-institutes/institute-for-environmental-studies-ivm/more-about/phd-programme-ivm"
+   },
+   {
+    "name": "Athena Institute (science, technology and society; transitions research)",
+    "language": "English",
+    "url": "https://vu.nl/en/about-vu/research-institutes/athena-institute/teams/phd-candidates-athena-institute"
+   },
+   {
+    "name": "Faculty of Science PhD programme",
+    "language": "English",
+    "url": "https://vu.nl/en/about-vu/faculties/faculty-of-science/more-about/phd-programme-science"
+   }
+  ],
+  "summary": "VU's environmental institute (IVM) runs an English-only international PhD programme, and the Athena Institute advertises English PhDs on sustainability transitions and science policy.",
+  "sources": [
+   "https://vu.nl/en/about-vu/research-institutes/institute-for-environmental-studies-ivm/more-about/phd-programme-ivm",
+   "https://vu.nl/en/research/more-about/dissertation-submission-defence",
+   "https://vu.nl/en/research/more-about/thesis"
+  ],
+  "confidence": "medium"
+ },
+ "charite-universitatsmedizin-berlin": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD Global Health (Charité and Robert Koch Institute), which includes climate and environment as health determinants",
+    "language": "English",
+    "url": "https://globalhealth-phd.charite.de/en/phd_global_health_1"
+   },
+   {
+    "name": "Berlin School of Public Health",
+    "language": "English",
+    "url": "https://bsph.charite.de/en/"
+   }
+  ],
+  "summary": "Charité is a medical school, so none of your core fields are taught there. Its English-language Global Health PhD covers climate and environmental effects on health.",
+  "sources": [
+   "https://globalhealth-phd.charite.de/en/phd_global_health_1"
+  ],
+  "confidence": "low"
+ },
+ "uppsala-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Natural Resources and Sustainable Development (Dept. of Earth Sciences; tracks in global energy systems and sustainable development)",
+    "language": "English (thesis must include a Swedish popular-science summary)",
+    "url": "https://www.uu.se/en/staff/faculty/science-and-technology/education-and-teaching/doctoral-studies/subjects-and-study-plans/subjects/natural-resources-and-sustainable-development"
+   },
+   {
+    "name": "Department of Earth Sciences PhD studies",
+    "language": "English",
+    "url": "https://www.uu.se/en/department/earth-sciences/study/phd-studies"
+   },
+   {
+    "name": "Department of Human Geography PhD studies",
+    "language": "English/Swedish",
+    "url": "https://www.uu.se/en/department/human-geography/study/phd-studies/national-phd-courses"
+   }
+  ],
+  "summary": "Uppsala allows doctoral theses in English, and its PhD in natural resources and sustainable development (including energy systems) works in English.",
+  "sources": [
+   "https://www.uu.se/en/staff/organisation-and-governance/regulations/instructions-for-the-production-of-doctoral-and-licentiate-theses",
+   "https://www.uu.se/en/staff/faculty/science-and-technology/education-and-teaching/doctoral-studies/subjects-and-study-plans/subjects/natural-resources-and-sustainable-development",
+   "https://www.uu.se/en/study/phd-studies"
+  ],
+  "confidence": "high"
+ },
+ "university-of-vienna": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Vienna Doctoral School of Social Sciences (includes Science and Technology Studies)",
+    "language": "English working language; courses in English or German",
+    "url": "https://careers.univie.ac.at/en/praedoc/praedoc-ssh/vds-of-social-sciences"
+   },
+   {
+    "name": "Vienna International School in Earth and Space Sciences (geography, urban sustainability, climate)",
+    "language": "English (applications in English)",
+    "url": "https://careers.univie.ac.at/en/praedoc/praedoc-ssh/vis-in-earth-and-space-sciences"
+   },
+   {
+    "name": "Department of Geography and Regional Research, doctorate",
+    "language": "German/English",
+    "url": "https://geographie.univie.ac.at/en/teaching/doctorate/"
+   }
+  ],
+  "summary": "Vienna's social sciences doctoral school, which includes STS, uses English as its working language, and theses in English are allowed. Geography's doctoral school takes applications in English.",
+  "sources": [
+   "https://careers.univie.ac.at/en/praedoc/praedoc-ssh/vds-of-social-sciences",
+   "https://careers.univie.ac.at/en/praedoc/praedoc-ssh/vis-in-earth-and-space-sciences",
+   "https://vds-sosci.univie.ac.at/doctoral-programme"
+  ],
+  "confidence": "medium"
+ },
+ "ghent-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Ghent University Doctoral School (doctoral training programme)",
+    "language": "English (course languages not confirmed)",
+    "url": "https://www.ugent.be/doctoralschool/en"
+   },
+   {
+    "name": "Department of Geography (Faculty of Sciences)",
+    "language": "English for PhD positions",
+    "url": "https://www.ugent.be/we/geography/en"
+   },
+   {
+    "name": "Faculty of Bioscience Engineering (environmental technology)",
+    "language": "English",
+    "url": "https://www.ugent.be/bw/en"
+   }
+  ],
+  "summary": "Ghent's doctoral regulations say a dissertation may be written in Dutch or English, and the defence may also be in English.",
+  "sources": [
+   "https://www.ugent.be/student/en/class-exam-exchange-intern/class-exam/education-examination-code/oer-doctoreren-en-20262027.pdf",
+   "https://www.ugent.be/doctoralschool/en/regulations",
+   "https://www.ugent.be/doctoralschool/en"
+  ],
+  "confidence": "high"
+ },
+ "lund-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "LUCSUS PhD in Sustainability Science (includes energy justice and urban transformation)",
+    "language": "English",
+    "url": "https://www.lucsus.lu.se/research/phd-programme"
+   },
+   {
+    "name": "PhD in Human Geography (Dept. of Human Geography)",
+    "language": "English proficiency required; courses in English/Swedish",
+    "url": "https://www.keg.lu.se/en/research/phd-education/phd-in-human-geography"
+   }
+  ],
+  "summary": "Lund's LUCSUS sustainability-science PhD, which includes energy justice, works in English and generally does not require Swedish.",
+  "sources": [
+   "https://www.lucsus.lu.se/research/phd-programme",
+   "https://www.lucsus.lu.se/research/phd-programme/phd-admission-and-funding",
+   "https://www.keg.lu.se/en/research/phd-education/phd-in-human-geography"
+  ],
+  "confidence": "medium"
+ },
+ "stockholm-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Post-Graduate Programme in Geography with a Specialization in Human Geography (incl. urban and regional research/planning)",
+    "language": "English or Swedish",
+    "url": "https://www.su.se/english/divisions/department-of-human-geography/education/courses-and-programmes/post-graduate-programme-in-geography-with-a-specialization-in-human-geography"
+   },
+   {
+    "name": "PhD programme in Sustainability Science, Stockholm Resilience Centre",
+    "language": "English (de facto working language)",
+    "url": "https://www.stockholmresilience.org/education/phd-programme.html"
+   }
+  ],
+  "summary": "Human geography PhDs can be done in English or Swedish; the Stockholm Resilience Centre's sustainability PhD runs in English.",
+  "sources": [
+   "https://www.su.se/english/divisions/department-of-human-geography/education/courses-and-programmes/post-graduate-programme-in-geography-with-a-specialization-in-human-geography",
+   "https://www.su.se/english/divisions/department-of-human-geography/research/become-a-researcher",
+   "https://www.stockholmresilience.org/education/phd-programme.html"
+  ],
+  "confidence": "medium"
+ },
+ "technical-university-of-denmark": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "DTU Management PhD school (technology, sustainability and society)",
+    "language": "English",
+    "url": "https://www.dtu.dk/english/education/phd"
+   },
+   {
+    "name": "DTU Sustain PhD school (environmental and resource engineering)",
+    "language": "English",
+    "url": "https://www.dtu.dk/english/education/phd"
+   },
+   {
+    "name": "DTU Wind and Energy Systems PhD school",
+    "language": "English",
+    "url": "https://www.dtu.dk/english/education/phd"
+   }
+  ],
+  "summary": "DTU's PhD rules require the thesis and defence in English; other languages need special approval. Abstracts must be in English and Danish.",
+  "sources": [
+   "https://www.inside.dtu.dk/phd/-/media/dtudk/uddannelse/phd-udannelse/dokumenter/dtus-rules-for-the-phd-programme-may-2023.pdf",
+   "https://dtu.dk/english/education/phd/rules",
+   "https://www.inside.dtu.dk/phd/The-PhD-journey/Completion-of-PhD/Thesis-guidelines-and-submission"
+  ],
+  "confidence": "high"
+ },
+ "universite-libre-de-bruxelles": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "IGEAT - Institute for Geography, Environment and Land Planning (Faculty of Sciences)",
+    "language": "French and English",
+    "url": "https://www.ulb.be/fr/se-former/doctorat"
+   },
+   {
+    "name": "Doctorate in Sciences (geography / environmental management)",
+    "language": "French or English",
+    "url": "https://www.ulb.be/fr/s-informer-sur-le-doctorat/reglement-du-doctorat"
+   }
+  ],
+  "summary": "ULB's doctoral regulation lets you write and defend the thesis in French or English; daily life and some training are French.",
+  "sources": [
+   "https://ltc.ulb.be/doctorat/reglement-du-doctorat",
+   "https://www.ulb.be/fr/s-informer-sur-le-doctorat/reglement-du-doctorat",
+   "https://www.ulb.be/fr/se-former/doctorat"
+  ],
+  "confidence": "high"
+ },
+ "university-of-freiburg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Graduate School Environment, Society and Global Change (ESGC), Faculty of Environment and Natural Resources",
+    "language": "English (mostly), some German events",
+    "url": "https://www.gs.esgc.uni-freiburg.de/graduateschool"
+   },
+   {
+    "name": "Doctorate at the Faculty of Environment and Natural Resources (incl. geography, environmental governance)",
+    "language": "German or English",
+    "url": "https://www.unr.uni-freiburg.de/en/doctoral-studies/general-information"
+   },
+   {
+    "name": "Chair of Forest and Environmental Policy",
+    "language": "English",
+    "url": "https://www.uni-freiburg.de/enr-fep"
+   }
+  ],
+  "summary": "The Environment and Natural Resources faculty accepts dissertations in German or English; its graduate school works mostly in English.",
+  "sources": [
+   "https://www.gs.esgc.uni-freiburg.de/graduateschool",
+   "https://www.uni-freiburg.de/enr-fep"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-helsinki": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Interdisciplinary Environmental Sciences (DENVI)",
+    "language": "English",
+    "url": "https://www.helsinki.fi/en/research/doctoral-education/doctoral-schools-and-programmes/doctoral-school-in-environmental-food-and-biological-sciences/doctoral-programme-in-interdisciplinary-environmental-sciences"
+   },
+   {
+    "name": "Doctoral Programme in Ecology, Evolution and Environmental Sustainability in Society",
+    "language": "English",
+    "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-ecology-evolution-and-environmental-sustainability-society"
+   },
+   {
+    "name": "Faculty of Social Sciences doctoral programmes (incl. STS-related research)",
+    "language": "Finnish, Swedish or English",
+    "url": "https://www.helsinki.fi/en/faculty-of-social-sciences/guidelines-for-the-examination-of-doctoral-dissertations"
+   }
+  ],
+  "summary": "English proficiency alone qualifies you for doctoral admission, and English dissertations and defences are routine; only a short Finnish/Swedish lay abstract is needed.",
+  "sources": [
+   "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/how-apply-doctoral-programmes",
+   "https://www.helsinki.fi/en/faculty-of-social-sciences/guidelines-for-the-examination-of-doctoral-dissertations",
+   "https://studies.helsinki.fi/instructions/article/publishing-dissertation-and-communications"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-strasbourg": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral School of Earth and Environmental Sciences (ED 413)",
+    "language": "French; English thesis with director's authorization",
+    "url": "https://en.unistra.fr/research/doctoral-schools/doctoral-school-of-earth-and-environmental-sciences-ed-413"
+   },
+   {
+    "name": "Doctoral School Humanities and Social Sciences - European Perspectives (ED 519, incl. geography)",
+    "language": "French",
+    "url": "https://en.unistra.fr/research"
+   }
+  ],
+  "summary": "Strasbourg allows English theses only with the doctoral school director's authorization, plus French summaries; French is the default language.",
+  "sources": [
+   "https://en.unistra.fr/en/node/1436/write-submit-and-defend-your-thesis"
+  ],
+  "confidence": "low"
+ },
+ "university-of-tubingen": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctorate in Geography (Dr. rer. nat. / Dr. phil.), Faculty of Science",
+    "language": "German or English (supervisor-dependent)",
+    "url": "https://uni-tuebingen.de/en/faculties/faculty-of-science/doctoral-studies/"
+   },
+   {
+    "name": "Geography research groups, Department of Geosciences",
+    "language": "German / English",
+    "url": "https://uni-tuebingen.de/jp/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/geowissenschaften/arbeitsgruppen/geographie/forschungsbereich"
+   }
+  ],
+  "summary": "Science-faculty doctorates, including geography, accept English theses and English defenses on request, but finding an English-speaking supervisor matters; human geography teaching is mostly German.",
+  "sources": [
+   "https://uni-tuebingen.de/en/faculties/faculty-of-science/doctoral-studies/",
+   "https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/promotion/"
+  ],
+  "confidence": "medium"
+ },
+ "kth-royal-institute-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Planning and Decision Analysis (Urban and Regional Studies; Strategies for Sustainable Development), School of Architecture and the Built Environment",
+    "language": "English",
+    "url": "https://kth.se/en/abe/utbildning/foutb/amnen-och-doktorspro/studieplaner-for-amn/planering-och-beslutsanalys-1.743106"
+   },
+   {
+    "name": "Dept. of Sustainable Development, Environmental Science and Engineering (SEED) doctoral studies",
+    "language": "English",
+    "url": "https://www.kth.se/en/seed/publikationer/doktorsavhandlingar-1.874895"
+   }
+  ],
+  "summary": "KTH doctoral theses are normally written in English, and its planning and sustainability departments produce English theses on energy, wind siting and communities.",
+  "sources": [
+   "https://www.kth.se/en/2.90811/education/doctoral-studies/the-thesis-1.1420236",
+   "https://kth.se/en/abe/utbildning/foutb/amnen-och-doktorspro/studieplaner-for-amn/planering-och-beslutsanalys-1.743106",
+   "https://www.kth.se/en/seed/publikationer/doktorsavhandlingar-1.874895"
+  ],
+  "confidence": "high"
+ },
+ "university-of-bologna": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Civil, Chemical, Environmental and Materials Engineering (PhD@DICAM)",
+    "language": "English, Italian",
+    "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2024-2025/civil-chemical-environmental-and-materials-engineering"
+   },
+   {
+    "name": "PhD in Future Earth, Climate Change and Societal Challenges",
+    "language": "English",
+    "url": "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2024-2025/future-earth-climate-change-and-societal-challenges"
+   }
+  ],
+  "summary": "Bologna PhD theses may be written in Italian or English; the Future Earth climate-and-society PhD runs in English, environmental engineering in English and Italian.",
+  "sources": [
+   "https://www.unibo.it/it/studiare/dottorati-master-specializzazioni-e-altra-formazione/dottorati/stai-frequentando-un-dottorato-di-ricerca/esame-finale-tesi-pergamena-dottorati",
+   "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2024-2025/civil-chemical-environmental-and-materials-engineering",
+   "https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2024-2025/future-earth-climate-change-and-societal-challenges",
+   "https://phd.unibo.it/dicam/en/phd-programme/structure"
+  ],
+  "confidence": "high"
+ },
+ "university-of-bern": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Geography, Institute of Geography (incl. Geographies of Sustainability)",
+    "language": "English / German",
+    "url": "https://www.geography.unibe.ch/index_eng.html"
+   },
+   {
+    "name": "PhD in Climate Sciences, Graduate School of Climate Sciences (Oeschger Centre)",
+    "language": "English",
+    "url": "https://www.climatestudies.unibe.ch/study_programs/phd/index_eng.html"
+   },
+   {
+    "name": "Centre for Development and Environment (CDE) doctoral research",
+    "language": "English",
+    "url": "https://www.cde.unibe.ch/research/habilitation_theses__dissertations/index_eng.html"
+   }
+  ],
+  "summary": "Bern's science faculty lets you write the PhD thesis in English, and the climate sciences graduate school and geography institute work largely in English.",
+  "sources": [
+   "https://philnat.unibe.ch/studies/faq_graduation/index_eng.html",
+   "https://www.climatestudies.unibe.ch/study_programs/phd/index_eng.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-hamburg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate in Geography (Dr. rer. nat.), MIN Faculty",
+    "language": "German or English",
+    "url": "https://www.geo.uni-hamburg.de/en/geographie/studium/promotion.html"
+   },
+   {
+    "name": "SICSS - School of Integrated Climate and Earth System Sciences doctoral program (CLICCS)",
+    "language": "English",
+    "url": "https://www.sicss.uni-hamburg.de/phd-program.html"
+   }
+  ],
+  "summary": "Hamburg's science faculty, which includes geography, accepts dissertations and defenses in English; the SICSS climate graduate school operates in English.",
+  "sources": [
+   "https://www.promovieren.uni-hamburg.de/en/min/promotion/voraussetzungen.html",
+   "https://www.promovieren.uni-hamburg.de/min/promotion/pdf-promotion/doctoral-degree-regulations.pdf",
+   "https://www.geo.uni-hamburg.de/en/geographie/studium/promotion.html",
+   "https://www.sicss.uni-hamburg.de/phd-program.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-lausanne": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate, Faculty of Geosciences and Environment (geography, environmental sciences, sustainability)",
+    "language": "French or English",
+    "url": "https://www.unil.ch/fgse/fr/home/ressources/espaces/espace-doctorant-e.html"
+   },
+   {
+    "name": "FGSE doctoral studies (English information)",
+    "language": "French / English",
+    "url": "https://unil.ch/gse/home/menuinst/faculte/english/doctoral-studies.html"
+   }
+  ],
+  "summary": "In geosciences and environment, the thesis may be in English (with French and English abstracts) and the defense in French or English.",
+  "sources": [
+   "https://www.unil.ch/fgse/files/live/sites/fgse/files/01-faculte/reglements/2425/reglement-doctorat-2025.pdf",
+   "https://www.unil.ch/fgse/fr/home/ressources/espaces/espace-doctorant-e.html",
+   "https://unil.ch/gse/home/menuinst/faculte/english/doctoral-studies.html"
+  ],
+  "confidence": "high"
+ },
+ "autonomous-university-of-barcelona": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Environmental Science and Technology (ICTA-UAB)",
+    "language": "English, Catalan or Spanish (English B2 required for admission)",
+    "url": "https://www.uab.cat/en/phds/environmental-science-technology"
+   }
+  ],
+  "summary": "UAB theses may be written in English, Catalan or Spanish; the ICTA environmental science PhD requires English and fits her field well.",
+  "sources": [
+   "https://www.uab.cat/en/phds/environmental-science-technology",
+   "https://uab.cat/web/study/phds/online-thesis-deposit/what-should-i-keep-in-mind-before-applying-for-the-online-deposit-1345799089739.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-montreal": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Geography (Département de géographie)",
+    "language": "French; some departments offer a bilingual environment",
+    "url": "https://admission.umontreal.ca/en/programs/phd-in-geography/"
+   }
+  ],
+  "summary": "Theses must be in French unless the dean allows another language, normally requested at admission; some departments welcome English speakers.",
+  "sources": [
+   "https://secretariatgeneral.umontreal.ca/documents-officiels/reglements-et-politiques/reglement-pedagogique-de-la-faculte-des-etudes-superieures-et-postdoctorales/",
+   "https://admission.umontreal.ca/en/programs/phd-in-geography/",
+   "https://admission.umontreal.ca/programmes/doctorat-en-geographie/"
+  ],
+  "confidence": "high"
+ },
+ "maastricht-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Sustainability Science (Maastricht Sustainability Institute)",
+    "language": "English (IELTS 7 required)",
+    "url": "https://www.maastrichtuniversity.nl/research/msi/research/phd-programme"
+   },
+   {
+    "name": "Maastricht University Science, Technology and Society Studies (MUSTS), FASoS",
+    "language": "English",
+    "url": "https://www.maastrichtuniversity.nl/research/fasos-research-institute/research-programmes/maastricht-university-science-technology-and"
+   }
+  ],
+  "summary": "Theses may be in English or Dutch, with a Dutch summary; the sustainability PhD and STS group both work in English.",
+  "sources": [
+   "https://maastrichtuniversity.nl/file/doctoralregulations2023includingannexes0pdf",
+   "https://www.maastrichtuniversity.nl/research/msi/research/phd-programme"
+  ],
+  "confidence": "high"
+ },
+ "university-of-gottingen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Geography PhD programme (GAUSS), incl. human-environment relations and political ecology",
+    "language": "English (B2 required)",
+    "url": "https://uni-goettingen.de/en/430860.html"
+   }
+  ],
+  "summary": "Under the GAUSS rules the thesis and defence may be in English or German; the Geography PhD requires English.",
+  "sources": [
+   "https://uni-goettingen.de/en/430860.html",
+   "https://www.uni-goettingen.de/de/document/download/efd000febe24ebe4151cdcbc5e68c3e3.pdf/RerNat-O_Dec2016.pdf"
+  ],
+  "confidence": "high"
+ },
+ "radboud-university-nijmegen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Geography, Spatial Planning and Environment Department (Nijmegen School of Management)",
+    "language": "English (PhD positions advertised in English)",
+    "url": "https://www.ru.nl/en/departments/nijmegen-school-of-management/geography-spatial-planning-and-environment-department"
+   },
+   {
+    "name": "IMR Doctoral School (Institute for Management Research)",
+    "language": "Not stated",
+    "url": "https://www.ru.nl/en/imr/imr-doctoral-school/phd-guide"
+   }
+  ],
+  "summary": "Radboud's doctorate rules allow an English thesis with a Dutch summary; its geography and planning department fits her fields well.",
+  "sources": [
+   "https://www.ru.nl/sites/default/files/2023-12/RU%20Doctorate%20Regulations%202024.pdf",
+   "https://www.ru.nl/en/imr/imr-doctoral-school/phd-guide"
+  ],
+  "confidence": "medium"
+ },
+ "karlsruhe-institute-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate at KIT Department of Civil Engineering, Geo- and Environmental Sciences (Dr.-Ing./Dr. rer. nat.)",
+    "language": "Thesis German or English; defence German unless English approved on request",
+    "url": "https://www.bgu.kit.edu/download/2018_AB_072_Promotionsordnung_EN.pdf"
+   },
+   {
+    "name": "Doctorate at KIT Department of Humanities and Social Sciences (Dr. phil., e.g. technology assessment/ITAS)",
+    "language": "German, or English by agreement with supervisor (German summary)",
+    "url": "https://www.geistsoz.kit.edu/downloads/PromO%202016_AB_086.pdf"
+   }
+  ],
+  "summary": "Theses may be written in English; the defence is in German unless you ask for English, and that request needs approval.",
+  "sources": [
+   "https://www.bgu.kit.edu/download/2018_AB_072_Promotionsordnung_EN.pdf",
+   "https://www.geistsoz.kit.edu/downloads/PromO%202016_AB_086.pdf"
+  ],
+  "confidence": "high"
+ },
+ "sapienza-university-of-rome": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "PhD in Environmental and Hydraulic Engineering (Doctoral School in Civil Engineering and Architecture)",
+    "language": "Italian/English (thesis may be English)",
+    "url": "https://phd.uniroma1.it/web/ENVIRONMENTAL-AND-HYDRAULIC-ENGINEERING_nD3509_EN.aspx"
+   },
+   {
+    "name": "PhD in Engineering-based Architecture and Urban Planning",
+    "language": "Italian/English (not stated)",
+    "url": "https://www.uniroma1.it/en/offerta-formativa/dottorato/2019/engineering-based-architecture-and-urban-planning"
+   }
+  ],
+  "summary": "Sapienza's PhD rules let any thesis be written in Italian or English; how much of the coursework is in English varies by programme and wasn't confirmed.",
+  "sources": [
+   "https://www.uniroma1.it/sites/default/files/field_file_allegati/regolamento_dottorato_17_5_2024.pdf",
+   "https://phd.uniroma1.it/web/ENVIRONMENTAL-AND-HYDRAULIC-ENGINEERING_nD3509_EN.aspx"
+  ],
+  "confidence": "high"
+ },
+ "scuola-normale-superiore": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Political Science and Sociology (Florence; includes environmental sociology and political ecology courses, social movements)",
+    "language": "English",
+    "url": "https://www.sns.it/en/disciplinacorso-di-laurea/corso-phd/political-science-and-sociology"
+   },
+   {
+    "name": "PhD Programme in Transnational Governance",
+    "language": "English",
+    "url": "https://www.sns.it/en/phd-programme-transnational-governance"
+   }
+  ],
+  "summary": "SNS's social-science PhDs are taught mostly in English with English interviews; the rules don't state the thesis language, and the fit with her fields is only partial.",
+  "sources": [
+   "https://www.sns.it/en/disciplinacorso-di-laurea/corso-phd/political-science-and-sociology",
+   "https://www.sns.it/sites/default/files/2026-01/regulations_phd_courses.pdf",
+   "https://www.sns.it/sites/default/files/2026-01/bando_phd_2026-27_sps.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "aix-marseille-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral School ED 251 Environmental Sciences",
+    "language": "French/English (English working language; French B1 expected)",
+    "url": "https://doctorat.campusfrance.org/en/ED251"
+   },
+   {
+    "name": "Doctoral School ED 355 Spaces, Cultures, Societies (geography, urbanism and land planning; LPED, ESPACE, LIEU labs)",
+    "language": "French/English (French B2 required)",
+    "url": "https://doctorat.campusfrance.org/en/ED355"
+   }
+  ],
+  "summary": "Both the environmental-science and the geography/urbanism doctoral schools accept English theses, but they expect some French (B1 to B2).",
+  "sources": [
+   "https://doctorat.campusfrance.org/en/ED251",
+   "https://doctorat.campusfrance.org/en/ED355",
+   "https://ecole-doctorale-251.univ-amu.fr/system/files/media-ressource/RI_ED_251_2024_v5_1.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "goethe-university-frankfurt": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Dr. phil. / PhD in Human Geography (Institute of Human Geography, FB 11 Geosciences/Geography)",
+    "language": "German or English",
+    "url": "https://www.fb03.uni-frankfurt.de/185950754.pdf"
+   },
+   {
+    "name": "Doctorate in Physical Geography / Geosciences (natural-science doctoral regulations)",
+    "language": "German or English",
+    "url": "https://www.fb12.uni-frankfurt.de/185181775.pdf"
+   }
+  ],
+  "summary": "Frankfurt's 2026 doctoral regulations allow the dissertation and defence in German or English; there are few required courses, and supervision is arranged one to one.",
+  "sources": [
+   "https://www.fb03.uni-frankfurt.de/185950754.pdf",
+   "https://www.fb12.uni-frankfurt.de/185181775.pdf",
+   "https://www.geo.uni-frankfurt.de/142096524/FAQ_Promovieren-und-Institutskolloquium_2023_05_09-Dr_-Phil__pdf.pdf"
+  ],
+  "confidence": "high"
+ },
+ "grenoble-alpes-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral School ED 454 SHPT - Human, Political and Territorial Sciences (PACTE lab: geography, urbanism and spatial planning, political science)",
+    "language": "English working language; no French required",
+    "url": "https://doctorat.campusfrance.org/en/ED454"
+   },
+   {
+    "name": "Doctoral School ED 105 STEP - Earth, Planetary and Environmental Sciences",
+    "language": "English working language (French A2)",
+    "url": "https://doctorat.campusfrance.org/en/ED105"
+   }
+  ],
+  "summary": "Grenoble's planning/geography/political science school (PACTE lab) and its environmental science school both work in English and accept English theses.",
+  "sources": [
+   "https://doctorat.campusfrance.org/en/ED454",
+   "https://doctorat.campusfrance.org/en/ED105"
+  ],
+  "confidence": "medium"
+ },
+ "norwegian-university-of-science-and-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "PhD in Interdisciplinary Studies of Culture (STS specialization, Department of Interdisciplinary Studies of Culture)",
+    "language": "English or Norwegian",
+    "url": "https://www.ntnu.edu/studies/phkult"
+   },
+   {
+    "name": "Centre for Energy and Society (STS of energy transitions)",
+    "language": "English",
+    "url": "https://www.ntnu.edu/kult/energy-and-society"
+   }
+  ],
+  "summary": "NTNU's STS PhD (with its energy-transition research centre) accepts theses in English; recent STS PhD calls asked for excellent English, with Norwegian only an advantage.",
+  "sources": [
+   "https://www.ntnu.edu/documents/1284745546/1308079220/2026+PhD+Regulations+with+Supplementary+Provisions+from+MH.pdf/cb5e8728-abd5-6d78-0085-2dd8443c358d?t=1796388404844",
+   "https://www.ntnu.edu/studies/phkult",
+   "https://www.ntnu.edu/studies/phkult/programme-structure",
+   "https://www.ntnu.edu/kult/energy-and-society",
+   "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/280637"
+  ],
+  "confidence": "medium"
+ },
+ "tud-dresden-university-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Faculty of Environmental Sciences – doctoral studies (Dr. rer. nat./Dr.-Ing.)",
+    "language": "German or English",
+    "url": "https://tu-dresden.de/bu/umwelt/postgraduales/promotion?set_language=en"
+   },
+   {
+    "name": "Institute of Geography, Faculty of Environmental Sciences",
+    "language": "German / English",
+    "url": "https://tu-dresden.de/bu/umwelt/geo"
+   }
+  ],
+  "summary": "The Faculty of Environmental Sciences officially allows the dissertation and defence in German or English; the doctorate is mainly individual supervision.",
+  "sources": [
+   "https://tu-dresden.de/bu/umwelt/postgraduales/promotion?set_language=en",
+   "https://tu-dresden.de/bu/umwelt/postgraduales/promotion/promotionsordnung?set_language=en"
+  ],
+  "confidence": "high"
+ },
+ "university-of-cologne": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctorate in Geography, Faculty of Mathematics and Natural Sciences",
+    "language": "German or English",
+    "url": "https://mathnat.uni-koeln.de/sites/dekanat/official/Formulare/Promotionen/PromoO_2025_EN.pdf"
+   },
+   {
+    "name": "Doctorate in Environmental Sciences, Faculty of Mathematics and Natural Sciences",
+    "language": "German or English",
+    "url": "https://mathnat.uni-koeln.de/sites/dekanat/official/Formulare/Promotionen/PromoO_2025_EN.pdf"
+   }
+  ],
+  "summary": "Cologne's science faculty, which covers Geography and Environmental Sciences, lets you write the thesis and defend it in English; German or English B2 is enough.",
+  "sources": [
+   "https://mathnat.uni-koeln.de/sites/dekanat/official/Formulare/Promotionen/PromoO_2025_EN.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-gothenburg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "PhD Programme in Human Geography, Department of Economy and Society",
+    "language": "English / Swedish (recent theses mostly English)",
+    "url": "https://www.gu.se/en/economy-society/doctoral-studies/phd-programme-in-human-geography"
+   }
+  ],
+  "summary": "Human Geography PhD theses are often written in English, but no official page we read states a language rule. Ask the department.",
+  "sources": [
+   "https://www.gu.se/sites/default/files/2025-11/Rules%20for%20Doctoral%20Education.pdf",
+   "https://www.gu.se/en/economy-society/doctoral-studies/phd-programme-in-human-geography",
+   "https://www.gu.se/sites/default/files/2020-06/ASP%20Kulturgeografi%202019%20eng%200911.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-montpellier": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctoral School GAIA (Biodiversity, Agriculture, Food, Environment, Earth, Water)",
+    "language": "French by default; English thesis by exception",
+    "url": "https://www.umontpellier.fr/en/recherche/etudes-doctorales-et-hdr/"
+   },
+   {
+    "name": "Doctoral School TTSD (Territories, Time, Societies and Development, ED 60; includes geography)",
+    "language": "French by default",
+    "url": "https://www.umontpellier.fr/en/recherche/etudes-doctorales-et-hdr/"
+   },
+   {
+    "name": "Montpellier School of Economics and Management (EDEG, ED 231)",
+    "language": "French by default",
+    "url": "https://www.umontpellier.fr/en/recherche/etudes-doctorales-et-hdr/"
+   }
+  ],
+  "summary": "Under French law the thesis is in French by default. An English thesis needs an exception and a French summary of at least 5 pages.",
+  "sources": [
+   "https://www.umontpellier.fr/en/recherche/etudes-doctorales-et-hdr/",
+   "https://www.umontpellier.fr/wp-content/uploads/2023/03/IDD_guide-soutenance_V8_ENGLISH.pdf"
+  ],
+  "confidence": "low"
+ },
+ "university-of-munster": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate at the Faculty of Geosciences (Dr. rer. nat. / Dr. phil.)",
+    "language": "German, English or mixed",
+    "url": "https://www.uni-muenster.de/Geowissenschaften/forschung/promotionen/index.html"
+   },
+   {
+    "name": "Institute of Landscape Ecology (incl. Applied Landscape Ecology and Ecological Planning)",
+    "language": "German / English",
+    "url": "https://www.uni-muenster.de/Landschaftsoekologie/en/dissertationen.html"
+   },
+   {
+    "name": "Institute of Geography",
+    "language": "German / English",
+    "url": "https://www.uni-muenster.de/Geographie/en/"
+   }
+  ],
+  "summary": "Münster's Geosciences doctoral rules (2023) allow a dissertation in German, English, or mixed. Procedural info is still mostly in German.",
+  "sources": [
+   "https://www.uni-muenster.de/Geowissenschaften/forschung/promotionen/index.html",
+   "https://www.uni-muenster.de/imperia/md/content/geowissenschaften/promotionen/promotionsordnung_20230703.pdf",
+   "https://www.uni-muenster.de/Landschaftsoekologie/en/dissertationen.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-padua": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD Course in Land, Environment, Resources and Health (LERH), Dept. TESAF",
+    "language": "English",
+    "url": "https://tesaf.unipd.it/en/research/doctoral-degrees-phd-lerh-program/about-phd-program-lerh"
+   }
+  ],
+  "summary": "The LERH PhD in land, environment and resource policy admits students in English, with an English exam and proposal. Its fit for energy and community topics is partial.",
+  "sources": [
+   "https://www.tesaf.unipd.it/en/sites/tesaf.unipd.it.en/files/Scheda%20bando%20LERH_39_INGLESE_.pdf",
+   "https://tesaf.unipd.it/en/research/doctoral-degrees-phd-lerh-program/about-phd-program-lerh",
+   "https://www.unipd.it/en/phd/land-environment-resources-health-lerh"
+  ],
+  "confidence": "medium"
+ },
+ "polytechnic-university-of-milan": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Urban Planning, Design and Policy (DAStU) – lists energy transition among its research topics",
+    "language": "English",
+    "url": "https://www.polimi.it/en/phd/prospective-phd-candidates/phd-programmes/detail/phd-urban-planning-design-and-policy"
+   },
+   {
+    "name": "Department of Architecture and Urban Studies (DAStU)",
+    "language": "English (PhD programme)",
+    "url": "https://www.dastu.polimi.it/"
+   }
+  ],
+  "summary": "The PhD in Urban Planning, Design and Policy is officially run in English, and energy transition is one of its listed research topics.",
+  "sources": [
+   "https://www.polimi.it/en/phd/prospective-phd-candidates/phd-programmes/detail/phd-urban-planning-design-and-policy",
+   "https://www.polimi.it/fileadmin/user_upload/dottorato/corsi/Urban_Planning/Handbook_DAStU_UPDP_Programme_40___Cycle_24-25.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-milan": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Environmental Sciences (Department of Environmental Science and Policy)",
+    "language": "English",
+    "url": "https://www.unimi.it/en/education/postgraduate-and-continuing-education-programmes/doctoral-programmes-phd/ay-2026/2027-environmental-sciences"
+   }
+  ],
+  "summary": "The Environmental Sciences PhD is listed as taught in English and covers environmental policy and climate impacts on energy; thesis language not confirmed.",
+  "sources": [
+   "https://www.unimi.it/en/education/postgraduate-and-continuing-education-programmes/doctoral-programmes-phd/ay-2026/2027-environmental-sciences"
+  ],
+  "confidence": "medium"
+ },
+ "technische-universitat-berlin": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Faculty VI Planning Building Environment – doctorates (incl. Institute of Urban and Regional Planning)",
+    "language": "German or English (thesis); English forms and regulations available",
+    "url": "https://www.tu.berlin/en/planen-bauen-umwelt/research/doctorates-and-habilitations/"
+   }
+  ],
+  "summary": "TU Berlin's doctoral regulations let you write the dissertation in German or English. Doctorates are mostly individual, so the working language depends on the supervisor.",
+  "sources": [
+   "https://WWW.HRK.DE/fileadmin/redaktion/hrk/02-Dokumente/02-07-Internationales/02-07-17-Beispieldokumente-Internationalisierung/02-07-17-02-Promotion/D_en_Berlin_TU_Doctoral_Regulations_2008.pdf",
+   "https://www.tu.berlin/en/planen-bauen-umwelt/research/doctorates-and-habilitations/"
+  ],
+  "confidence": "medium"
+ },
+ "eindhoven-university-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Technology, Innovation & Society group (Industrial Engineering & Innovation Sciences) – sustainability and energy transitions, energy communities",
+    "language": "English",
+    "url": "https://www.tue.nl/en/research/research-groups/innovation-sciences/technology-innovation-society"
+   }
+  ],
+  "summary": "English has been TU/e's working language for research since 2020. Its Technology, Innovation & Society group studies energy transitions and energy communities, and it advertises paid PhD positions.",
+  "sources": [
+   "https://www.tue.nl/en/news-and-events/news-overview/08-02-2018-language-policy-2020",
+   "https://www.tue.nl/en/research/research-groups/innovation-sciences/technology-innovation-society"
+  ],
+  "confidence": "medium"
+ },
+ "medical-university-of-vienna": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme of Applied Medical Science (UN790) – Public Health thematic programme (incl. environmental health)",
+    "language": "English (C1)",
+    "url": "https://www.meduniwien.ac.at/web/en/studies-further-education/phd-doctoral-programmes/doctoral-programme-of-applied-medical-science-un790/thematic-programmes/public-health"
+   }
+  ],
+  "summary": "PhDs are taught and written in English, but this is a medical university; only public or environmental health loosely matches her fields.",
+  "sources": [
+   "https://www.meduniwien.ac.at/web/en/studierende/mein-studium/phd-programme-un094/faq/",
+   "https://www.meduniwien.ac.at/web/en/studies-further-education/phd-doctoral-programmes/doctoral-programme-of-applied-medical-science-un790/thematic-programmes/public-health"
+  ],
+  "confidence": "high"
+ },
+ "university-of-wurzburg": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "University of Würzburg Graduate Schools (Graduate School of Science and Technology; Graduate School of the Humanities)",
+    "language": "German or English (science track); German by default (humanities track)",
+    "url": "https://www.graduateschools.uni-wuerzburg.de/"
+   }
+  ],
+  "summary": "Science-track theses may be in German or English. Humanities-track theses default to German and need approval for English. International applicants are usually expected to know German.",
+  "sources": [
+   "https://www.graduateschools.uni-wuerzburg.de/fileadmin/43030000/GSST/regulations/Promotionsordnung_UWGS_04.03.2013-konsolidierte_Fassung.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "aalto-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Aalto Doctoral Programme in Engineering (incl. Dept. of Built Environment: spatial planning, water and environmental engineering)",
+    "language": "English",
+    "url": "https://www.aalto.fi/en/study-options/aalto-doctoral-programme-in-engineering"
+   },
+   {
+    "name": "Aalto doctoral education (all programmes)",
+    "language": "English (Finnish/Swedish optional)",
+    "url": "https://www.aalto.fi/en/doctoral-education/language-of-doctoral-thesis-and-degree"
+   }
+  ],
+  "summary": "Aalto doctoral programmes are English by default; theses may be in English, Finnish or Swedish, and most doctoral courses are taught in English.",
+  "sources": [
+   "https://www.aalto.fi/en/doctoral-education/language-of-doctoral-thesis-and-degree"
+  ],
+  "confidence": "high"
+ },
+ "university-of-antwerp": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Antwerp Doctoral School (all faculties, incl. Science, Bioscience Engineering, Design Sciences)",
+    "language": "Dutch or English",
+    "url": "https://www.uantwerpen.be/en/research/phd/antwerp-doctoral-school/phd-procedure/phase-3-preparing-the-thesis/"
+   }
+  ],
+  "summary": "Antwerp theses are written and defended in Dutch or English as standard; all PhD researchers are expected to be proficient in English.",
+  "sources": [
+   "https://www.uantwerpen.be/en/research/phd/antwerp-doctoral-school/phd-procedure/phase-3-preparing-the-thesis/"
+  ],
+  "confidence": "high"
+ },
+ "university-of-ottawa": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Geography (Dept. of Geography, Environment and Geomatics)",
+    "language": "English or French",
+    "url": "https://catalogue.uottawa.ca/en/graduate/doctorate-philosophy-geography-specialization-canadian-studies/"
+   },
+   {
+    "name": "PhD in Environmental Sustainability (Institute of the Environment)",
+    "language": "English or French",
+    "url": "https://www.catalogue.uottawa.ca/en/graduate/doctorate-environmental-sustainability/"
+   }
+  ],
+  "summary": "uOttawa is bilingual: geography and environmental sustainability PhDs can be done with English courses, supervision and thesis.",
+  "sources": [
+   "https://catalogue.uottawa.ca/en/graduate/doctorate-philosophy-geography-specialization-canadian-studies/",
+   "https://www.catalogue.uottawa.ca/en/graduate/doctorate-environmental-sustainability/"
+  ],
+  "confidence": "medium"
+ },
+ "catholic-university-of-louvain": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral commissions (CDD) in Sciences, Agronomic sciences & biological engineering, Engineering, and Art of building & urban planning",
+    "language": "French or English",
+    "url": "https://uclouvain.be/fr/system/files/uclouvain_assetmanager/groups/cms-editors-sst/dispositions-particulieres/Dispositions%20CDD%20SST%20-%202024_EN_0.pdf"
+   },
+   {
+    "name": "UCLouvain doctoral FAQ",
+    "language": "French or English",
+    "url": "https://www.uclouvain.be/fr/international/doctorat-faq"
+   }
+  ],
+  "summary": "UCLouvain says nearly every doctorate can be done in English, though French remains the main language of everyday university life.",
+  "sources": [
+   "https://www.uclouvain.be/fr/international/doctorat-faq",
+   "https://uclouvain.be/fr/system/files/uclouvain_assetmanager/groups/cms-editors-sst/dispositions-particulieres/Dispositions%20CDD%20SST%20-%202024_EN_0.pdf"
+  ],
+  "confidence": "high"
+ },
+ "claude-bernard-university-lyon-1": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "ED 341 E2M2 (Evolution, Ecosystems, Microbiology, Modelling)",
+    "language": "French/English (English website; course language not stated)",
+    "url": "https://e2m2.universite-lyon.fr/ecoles-doctorales/ed-341-e2m2/english-website/navigation/progress-of-the-thesis/training-courses/"
+   }
+  ],
+  "summary": "Lyon 1 allows English theses with a French summary, but it is a science/medicine university with little planning, geography or STS work.",
+  "sources": [
+   "https://portaildoc.univ-lyon1.fr/medias/fichier/atelier-theses-2018-2019_1536563424264-pdf",
+   "https://e2m2.universite-lyon.fr/ecoles-doctorales/ed-341-e2m2/english-website/navigation/progress-of-the-thesis/training-courses/",
+   "https://e2m2.universite-lyon.fr/ecoles-doctorales/ed-341-e2m2/english-website/navigation/progress-of-the-thesis/"
+  ],
+  "confidence": "medium"
+ },
+ "friedrich-alexander-universitat-erlangen-nurnberg": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Institute of Geography (Faculty of Sciences, Dr. rer. nat.)",
+    "language": "German; English thesis with supervisor's approval",
+    "url": "https://www.geographie.nat.fau.de/en/"
+   },
+   {
+    "name": "FAU General Doctoral Regulations (RPromO)",
+    "language": "German default",
+    "url": "https://doc.zuv.fau.de//L1/Promotion_und_Habilitation/Rahmenpromotionsordnung/englisch/RPromO_20240627_en.pdf"
+   }
+  ],
+  "summary": "FAU theses are German by default; English needs written approval from your supervisor plus a detailed German summary. This is common in the sciences.",
+  "sources": [
+   "https://doc.zuv.fau.de//L1/Promotion_und_Habilitation/Rahmenpromotionsordnung/englisch/RPromO_20240627_en.pdf"
+  ],
+  "confidence": "high"
+ },
+ "heinrich-heine-university-dusseldorf": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Faculty of Mathematics and Natural Sciences (Dr. rer. nat.)",
+    "language": "German or English",
+    "url": "https://www.math-nat-fak.hhu.de/fileadmin/redaktion/Oeffentliche_Medien/Fakultaeten/Mathematisch-Naturwissenschaftliche_Fakultaet/Dekanat/Promotion/PO/Doctorate_Regulations_MNF_2018_06_15.pdf"
+   },
+   {
+    "name": "Faculty of Arts and Humanities / philGRAD (social sciences)",
+    "language": "German or English",
+    "url": "https://www.philgrad.hhu.de/fileadmin/redaktion/Fakultaeten/Philosophische_Fakultaet/Promotion/Dateien_Englisch/Doctoral_Degree_Regulations_of_16.10.2017.pdf"
+   }
+  ],
+  "summary": "Science theses and defences may be in English, but Düsseldorf has no geography, planning or environmental engineering department, so finding a supervisor is the hard part.",
+  "sources": [
+   "https://www.math-nat-fak.hhu.de/fileadmin/redaktion/Oeffentliche_Medien/Fakultaeten/Mathematisch-Naturwissenschaftliche_Fakultaet/Dekanat/Promotion/PO/Doctorate_Regulations_MNF_2018_06_15.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "johannes-gutenberg-university-mainz": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Institute of Geography, Faculty 09 (Dr. rer. nat.)",
+    "language": "German (thesis language not confirmed)",
+    "url": "https://www.fb09.uni-mainz.de/promotion/"
+   },
+   {
+    "name": "Human Geography group, Institute of Geography",
+    "language": "unknown",
+    "url": "https://www.blogs.uni-mainz.de/fb09humangeography/?p=7"
+   }
+  ],
+  "summary": "Mainz geography awards doctorates, but no official page I could open says whether the thesis may be in English. Ask the institute.",
+  "sources": [
+   "https://www.fb09.uni-mainz.de/promotion/",
+   "https://www.fb09.uni-mainz.de/wp-content/uploads/sites/26/2024/08/Merkblatt-zum-Ablauf-2021-idF-17082022.pdf",
+   "https://www.geo.uni-mainz.de/en/study/"
+  ],
+  "confidence": "low"
+ },
+ "kiel-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Faculty of Mathematics and Natural Sciences (incl. Geography), doctoral programme",
+    "language": "German or English",
+    "url": "https://www.mnf.uni-kiel.de/en/promotion-habilitation/prom?set_language=en"
+   },
+   {
+    "name": "Integrated School of Ocean Sciences (ISOS) / Docs@FYORD",
+    "language": "English",
+    "url": "https://www.uni-kiel.de/en/research/early-career-researchers"
+   }
+  ],
+  "summary": "Kiel's science faculty, which includes geography, lets you write the thesis and hold the defence in English.",
+  "sources": [
+   "http://www.studservice.uni-kiel.de/sta/promotionsordnung-mathematisch-naturwissenschaftliche-und-technische-fakultaet-englisch.pdf",
+   "https://www.mnf.uni-kiel.de/en/promotion-habilitation/prom?set_language=en",
+   "https://www.uni-kiel.de/en/research/early-career-researchers"
+  ],
+  "confidence": "high"
+ },
+ "leipzig-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Graduate School Global and Area Studies (GSGAS)",
+    "language": "English (about 90%), thesis in English or German",
+    "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/7035"
+   },
+   {
+    "name": "Institute of Geography, Faculty of Physics and Earth System Sciences",
+    "language": "unknown (German-taught master's)",
+    "url": "https://www.daad.de/en/studying-in-germany/universities/all-degree-programmes/detail/university-of-leipzig-physical-geography-environmental-change-and-natural-hazards-w29873?hec-id=w29873"
+   }
+  ],
+  "summary": "The English-language global-studies graduate school is only a partial fit. I couldn't confirm the thesis language for geography itself.",
+  "sources": [
+   "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/7035",
+   "https://www.daad.de/en/studying-in-germany/universities/all-degree-programmes/detail/university-of-leipzig-physical-geography-environmental-change-and-natural-hazards-w29873?hec-id=w29873"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-innsbruck": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctor of Philosophy Programme Geography (Faculty of Geo- and Atmospheric Sciences)",
+    "language": "German/English",
+    "url": "https://www.uibk.ac.at/en/programmes/phd-geography/"
+   }
+  ],
+  "summary": "The geography PhD is officially taught in German and English. The thesis language isn't stated, so confirm English with the examinations office.",
+  "sources": [
+   "https://www.uibk.ac.at/en/programmes/phd-geography/",
+   "https://www.uibk.ac.at/de/studien/phd-geographie/",
+   "https://uibk.ac.at/media/filer_public/ad/8c/ad8c81be-d811-4d88-862d-d639d3859a1e/phd_geographie_stand_01102024_en.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-naples-federico-ii": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Civil Systems Engineering (DICEA), incl. environmental engineering and urban planning",
+    "language": "Italian/English; thesis may be in English",
+    "url": "https://www.dicea.unina.it/en/dottorato/"
+   }
+  ],
+  "summary": "The Civil Systems Engineering PhD covers environmental engineering and urban planning, requires B2 English, and lets you write the thesis in English.",
+  "sources": [
+   "https://www.dicea.unina.it/en/dottorato/"
+  ],
+  "confidence": "high"
+ },
+ "university-of-pisa": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Energy, Systems, Territory and Construction Engineering (DESTEC; includes architecture and urban planning)",
+    "language": "Italian and English (official languages); thesis in Italian or English",
+    "url": "https://www.unipi.it/didattica/corsi/dottorati/scienze-ingegneristiche-ed-informatiche/ingegneria-dellenergiadei-sistemidel-territorio-e-delle-costruzioni/"
+   },
+   {
+    "name": "PhD in Geosciences and Environment (Dept. of Earth Sciences)",
+    "language": "Not stated on the official page",
+    "url": "https://www.unipi.it/en/education/courses/phd-programmes/physical-chemical-mathematical-and-biological-sciences/geosciences-and-environment/"
+   },
+   {
+    "name": "PhD in Political Science (Scienze politiche)",
+    "language": "Not confirmed",
+    "url": "https://www.unipi.it/didattica/corsi/dottorati/scienze-giuridiche-economiche-e-politico-sociali/scienze-politiche/"
+   }
+  ],
+  "summary": "Pisa's energy, territory and construction engineering PhD lets you write the thesis in English; courses run in Italian or English.",
+  "sources": [
+   "https://www.unipi.it/wp-content/uploads/ingegneriadellenergia.pdf",
+   "https://www.unipi.it/didattica/corsi/dottorati/scienze-ingegneristiche-ed-informatiche/ingegneria-dellenergiadei-sistemidel-territorio-e-delle-costruzioni/",
+   "https://www.unipi.it/didattica/corsi/dottorati/",
+   "https://www.unipi.it/en/education/courses/phd-programmes/physical-chemical-mathematical-and-biological-sciences/geosciences-and-environment/"
+  ],
+  "confidence": "high"
+ },
+ "university-of-turin": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Interuniversity PhD in Urban and Regional Development (DIST, joint department of Politecnico and Università di Torino)",
+    "language": "English",
+    "url": "https://www.polito.it/en/education/phd-programmes/phd-programmes/urban-and-regional-development/research-topics"
+   },
+   {
+    "name": "PhD in Innovation for the Circular Economy (Dept. of Economics and Statistics)",
+    "language": "English (only confirmed by a third-party listing)",
+    "url": "https://inno-ce.campusnet.unito.it/do/home.pl"
+   },
+   {
+    "name": "National PhD in Sustainable Development and Climate Change (led by IUSS Pavia, UniTo is a partner)",
+    "language": "English (not verified on an official page)",
+    "url": "https://www.iusspavia.it/en/node/232"
+   }
+  ],
+  "summary": "The Urban and Regional Development PhD, which UniTo runs with Politecnico di Torino, is taught in English. Politecnico is the lead institution.",
+  "sources": [
+   "https://www.polito.it/sites/default/files/2026-11/2026_ANNUAL%20REPORT_DIST.pdf",
+   "https://www.polito.it/en/education/phd-programmes/phd-programmes/urban-and-regional-development/research-topics"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-twente": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Governance and Technology for Sustainability (CSTM), Faculty of Behavioural, Management and Social Sciences: PhD routes via Twente Graduate School",
+    "language": "English (UT requires English proficiency of PhD candidates)",
+    "url": "https://www.utwente.nl/en/bms/cstm/education/phd-programmes/"
+   },
+   {
+    "name": "Science, Technology and Policy Studies (STePS), BMS faculty: STS and innovation governance",
+    "language": "English (not stated on the page found)",
+    "url": "https://www.utwente.nl/en/bms/steps/news-oud/GKI%20TGS/"
+   },
+   {
+    "name": "Twente Graduate School PhD programme",
+    "language": "English",
+    "url": "https://www.utwente.nl/en/education/tgs/prospective-candidates/phd/"
+   }
+  ],
+  "summary": "Twente's doctoral regulations allow an English thesis and defence, and CSTM works directly on energy transitions and sustainability governance.",
+  "sources": [
+   "https://itc.nl/research/phd-at-itc/documents/ut-doctoral-regulations.pdf",
+   "https://www.utwente.nl/en/bms/cstm/education/phd-programmes/",
+   "https://www.utwente.nl/en/education/tgs/phd/application-and-admission/",
+   "https://www.utwente.nl/en/education/tgs/prospective-candidates/phd/"
+  ],
+  "confidence": "high"
+ },
+ "vrije-universiteit-brussel": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Cosmopolis Centre for Urban Research (Dept. of Geography): geography, spatial planning, urban studies",
+    "language": "English used in PhD vacancies; not formally stated",
+    "url": "https://cosmopolis.research.vub.be"
+   },
+   {
+    "name": "Brussels Centre for Urban Studies (university-wide urban research network)",
+    "language": "Not stated",
+    "url": "https://urbanstudies.brussels/people"
+   },
+   {
+    "name": "VUB Doctoral Schools (Human Sciences; Natural Sciences and (Bio)Engineering)",
+    "language": "Not stated",
+    "url": "https://www.vub.be/en/vub-research/become-researcher-vub/start-your-phd-journey-with-us/doctoral-education-and-doctoral-schools"
+   }
+  ],
+  "summary": "VUB's central doctoral regulations allow the thesis to be written and defended in English. Its Cosmopolis group covers urban geography and planning.",
+  "sources": [
+   "https://www.vub.be/sites/default/files/2026-03/2026_Reglementen_Centraal_Doctoraatsreglement_EN.pdf"
+  ],
+  "confidence": "high"
+ },
+ "pompeu-fabra-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Political and Social Sciences (public policy, sociology)",
+    "language": "English (official page could not be opened)",
+    "url": "https://www.upf.edu/en/web/doctorats/ciencies-politiques-i-socials"
+   },
+   {
+    "name": "PhD in Economics, Finance and Management",
+    "language": "English (not verified)",
+    "url": "https://www.upf.edu/en/web/econ/phd"
+   }
+  ],
+  "summary": "An English thesis is allowed, but UPF has no environment or planning PhD. Your best bet is policy research in Political and Social Sciences.",
+  "sources": [
+   "https://guiesbibtic.upf.edu/tesis/eng/format"
+  ],
+  "confidence": "low"
+ },
+ "friedrich-schiller-university-jena": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate in Geography (Institute of Geography, Faculty of Chemistry and Earth Sciences)",
+    "language": "Thesis and defence in German or English; German summary required",
+    "url": "https://www.chemgeo.uni-jena.de/en/210/geography"
+   },
+   {
+    "name": "International Max Planck Research School for Modeling the Anthropocene (IMPRS ModA)",
+    "language": "English",
+    "url": "https://www.uni-jena.de/en/structured-programmes"
+   },
+   {
+    "name": "HIGRADE: Helmholtz Interdisciplinary Graduate School for Environmental Research",
+    "language": "German and English",
+    "url": "https://www.uni-jena.de/en/structured-programmes"
+   }
+  ],
+  "summary": "Jena's earth sciences faculty, which includes geography, allows an English thesis and defence; you must add a German summary.",
+  "sources": [
+   "https://hanfried.uni-jena.de/vhbmedia/8555/promotionsordnung-chemisch-geowissenschaftliche-fakultaet.pdf?download=1",
+   "https://www.uni-jena.de/en/structured-programmes",
+   "https://www.chemgeo.uni-jena.de/en/462/structured-doctoral-programmes"
+  ],
+  "confidence": "medium"
+ },
+ "medical-university-of-graz": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Medical Sciences – Sustainable Health Research doctoral school",
+    "language": "English",
+    "url": "https://www.medunigraz.at/en/doctoral-programs"
+   },
+   {
+    "name": "PhD Programme (international)",
+    "language": "English",
+    "url": "https://www.medunigraz.at/en/doctoral-programs/doctoral-programme-in-medical-sciences"
+   }
+  ],
+  "summary": "The PhD is fully in English with an English thesis, but it is a medical school; only 'Sustainable Health Research' loosely fits her fields.",
+  "sources": [
+   "https://www.medunigraz.at/frontend/user_upload/themen-studium/curricula/curriculum-phd-EN.pdf",
+   "https://www.medunigraz.at/en/doctoral-programs"
+  ],
+  "confidence": "high"
+ },
+ "aalborg-university": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Sustainable Energy Planning research group (Dept. of Sustainability and Planning), International Doctoral School of Technology and Science",
+    "language": "unknown (likely English)",
+    "url": "https://vbn.aau.dk/en/organisations/energiplanl%25C3%25A6gning"
+   },
+   {
+    "name": "Doctoral School of Social Sciences and Humanities",
+    "language": "unknown",
+    "url": "https://www.phd.aau.dk/"
+   },
+   {
+    "name": "Technical Doctoral School of IT and Design",
+    "language": "unknown",
+    "url": "https://www.phd.aau.dk/"
+   }
+  ],
+  "summary": "Aalborg is strong in energy planning and runs PhD stipends in her areas, but I could not open an official page stating the PhD language.",
+  "sources": [
+   "https://www.phd.aau.dk/",
+   "https://phd.moodle.aau.dk/course/info.php?id=1202"
+  ],
+  "confidence": "low"
+ },
+ "university-of-mannheim": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "CDSS Doctoral Program in Social Sciences – Political Science track (GESS)",
+    "language": "English",
+    "url": "https://www.uni-mannheim.de/gess/programs/cdss/cdss-programs"
+   },
+   {
+    "name": "CDSS Doctoral Program in Social Sciences – Sociology track (GESS)",
+    "language": "English",
+    "url": "https://www.uni-mannheim.de/gess/programs/cdss/cdss-programs"
+   }
+  ],
+  "summary": "The CDSS social science doctorate is taught in English, but Mannheim has no environment or planning program; energy policy would need a political science or sociology fit.",
+  "sources": [
+   "https://www.uni-mannheim.de/gess/programs/cdss/cdss-programs",
+   "https://www.uni-mannheim.de/media/Einrichtungen/GESS/Dokumente/CDSS/2025_nichtamtliche_Lesefassung_CDSS__SO_3._AEnderung_en.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "national-and-kapodistrian-university-of-athens": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Department of Geology and Geoenvironment – doctoral studies",
+    "language": "Greek (English case by case, unconfirmed)",
+    "url": "https://en.geol.uoa.gr/fileadmin/depts/geol.uoa.gr/www/uploads/docs/2024/2024-25_geologiko_odig_spoydon_EN.pdf"
+   }
+  ],
+  "summary": "Doctoral study is normally in Greek; departments allow an English thesis only on request, for example with foreign co-supervision.",
+  "sources": [
+   "https://en.eds.uoa.gr/fileadmin/depts/eds.uoa.gr/www/uploads/SPOYDES/METAPTYXIAKES/REGULATIONS_FOR_DOCTORAL_STUDIES.pdf"
+  ],
+  "confidence": "low"
+ },
+ "charles-university": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Social Geography and Regional Development (Faculty of Science)",
+    "language": "Czech; English version listed (likely fee-paying)",
+    "url": "https://natur.cuni.cz/en/admissions/study-programmes/doctoral-studies/geography/social-geography-and-regional-development"
+   },
+   {
+    "name": "Regional and Political Geography (Faculty of Science)",
+    "language": "unknown",
+    "url": "https://natur.cuni.cz/en/admissions/study-programmes/doctoral-studies/geography/regional-and-political-geography"
+   },
+   {
+    "name": "Physical Geography and Geoecology (Faculty of Science)",
+    "language": "unknown",
+    "url": "https://natur.cuni.cz/en/admissions/study-programmes/doctoral-studies/geography/general-geography"
+   }
+  ],
+  "summary": "Geography PhDs appear to have English versions alongside Czech ones, but the official pages were blocked, so please confirm with the Faculty of Science.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "eurecom": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "EURECOM Doctoral Program (Data Science, Communication Systems, Digital Security)",
+    "language": "English",
+    "url": "https://www.eurecom.fr/node/139"
+   }
+  ],
+  "summary": "EURECOM works in English, but it only does PhDs in digital communications, data science and security, not in environmental or planning fields.",
+  "sources": [
+   "https://www.eurecom.fr/node/139",
+   "https://www.eurecom.fr/sites/default/files/inline-files/STUDY_AT_EURECOM_2023_web.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "vita-salute-san-raffaele-university": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "San Raffaele's PhDs are only in molecular medicine, philosophy and cognitive sciences, so nothing in her fields; working language not confirmed.",
+  "sources": [
+   "https://www.unisr.it/en/offerta-formativa/dottorati"
+  ],
+  "confidence": "low"
+ },
+ "innsbruck-medical-university": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "A medical university with no doctoral programs in her fields; we couldn't load its PhD pages to check the language.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "ulm-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Dr.-Ing., Faculty of Engineering, Computer Science and Psychology (doctoral exam in German or English)",
+    "language": "German or English",
+    "url": "https://www.uni-ulm.de/fileadmin/website_uni_ulm/zuv/zuv.dezIII.abt2u3/3-2oeffentlich/bekanntmachungen/2017/po_dr.ing.pdf"
+   }
+  ],
+  "summary": "Ulm has no planning, geography or STS doctorate; engineering doctorates allow an English defense, but its English graduate school covers only biomedicine.",
+  "sources": [
+   "https://www.uni-ulm.de/fileadmin/website_uni_ulm/zuv/zuv.dezIII.abt2u3/3-2oeffentlich/bekanntmachungen/2017/po_dr.ing.pdf",
+   "https://www.uni-ulm.de/fileadmin/website_uni_ulm/zuv/zuv.dezIII.abt2u3/3-2oeffentlich/bekanntmachungen/2025/promordnung_dr.rer.nat._international_graduat.pdf"
+  ],
+  "confidence": "low"
+ },
+ "linkoping-university": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Environmental Science, Environmental Change (Tema M), Department of Thematic Studies",
+    "language": "English",
+    "url": "https://liu.se/en/article/phd-program-in-environmental-science"
+   },
+   {
+    "name": "Technology and Social Change (Tema T), Department of Thematic Studies (STS-type doctoral research)",
+    "language": "English (not stated directly)",
+    "url": "https://liu.se/en/organisation/liu/tema"
+   },
+   {
+    "name": "Centre for Climate Science and Policy Research (CSPR)",
+    "language": "English (not stated directly)",
+    "url": "https://liu.se/en/organisation/liu/tema"
+   }
+  ],
+  "summary": "Linköping's interdisciplinary environmental science PhD at Tema officially works in English, and Tema's technology-and-society group suits STS work. The page doesn't say what language the thesis must be in.",
+  "sources": [
+   "https://liu.se/en/article/phd-program-in-environmental-science",
+   "https://liu.se/en/organisation/liu/tema"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-lisbon": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Development Studies (IGOT)",
+    "language": "English (thesis in Portuguese or English)",
+    "url": "https://www.igot.ulisboa.pt/en/candidaturas/doutoramentos"
+   },
+   {
+    "name": "PhD in Geography (IGOT)",
+    "language": "Portuguese",
+    "url": "https://www.ulisboa.pt/en/node/21219"
+   },
+   {
+    "name": "PhD in Territory, Risk and Public Policies (IGOT)",
+    "language": "Portuguese",
+    "url": "https://www.ulisboa.pt/en/curso/doutoramento/territory-risk-and-public-policies"
+   }
+  ],
+  "summary": "Lisbon's geography and planning PhDs are taught in Portuguese. Only the Development Studies PhD is taught in English, and there the thesis can be in English.",
+  "sources": [
+   "https://www.igot.ulisboa.pt/en/candidaturas/doutoramentos",
+   "https://www.ulisboa.pt/en/node/21219",
+   "https://www.ulisboa.pt/en/curso/doutoramento/territory-risk-and-public-policies"
+  ],
+  "confidence": "medium"
+ },
+ "semmelweis-university": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "Semmelweis's doctoral school covers only medical and health sciences, nothing in her fields; it hosts international students, but the PhD language wasn't stated.",
+  "sources": [
+   "https://semmelweis.hu/phd/en/"
+  ],
+  "confidence": "low"
+ },
+ "university-of-potsdam": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Institute of Environmental Science and Geography / Geosciences - international doctoral program",
+    "language": "unknown (page calls it international but does not state the language)",
+    "url": "https://www.uni-potsdam.de/en/geo/study/doctorate"
+   },
+   {
+    "name": "Potsdam Graduate School (PoGS)",
+    "language": "unknown",
+    "url": "https://www.uni-potsdam.de/en/pogs/"
+   }
+  ],
+  "summary": "Geosciences describes an 'international' doctoral program, but no page we could open says whether the thesis can be in English.",
+  "sources": [
+   "https://www.uni-potsdam.de/en/geo/",
+   "https://www.uni-potsdam.de/en/geo/study/doctorate",
+   "https://www.uni-potsdam.de/en/pogs/"
+  ],
+  "confidence": "low"
+ },
+ "university-of-luxembourg": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "We couldn't load the doctoral education pages, so English PhD options in her fields are still unconfirmed.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "university-of-florence": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "We couldn't reach the PhD pages, so we don't know if a doctorate in her fields can be done in English.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "chalmers-university-of-technology": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Department of Technology Management and Economics (doctoral studies; includes society studies)",
+    "language": "unknown (department site is in English)",
+    "url": "https://www.chalmers.se/en/departments/tme/"
+   }
+  ],
+  "summary": "Technology Management and Economics offers doctoral studies with an English website, but no page we opened states the working or thesis language.",
+  "sources": [
+   "https://www.chalmers.se/en/departments/tme/"
+  ],
+  "confidence": "low"
+ },
+ "sant-anna-school-of-advanced-studies": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "The PhD programme pages blocked automated access, so the language of a PhD in her fields is unconfirmed.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "ruhr-university-bochum": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [],
+  "summary": "We couldn't reach the doctoral pages, so English PhD options in her fields are unconfirmed.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "humanitas-university": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Personalized Care and Innovation in Medicine and Engineering (PRIME, joint with Politecnico di Milano)",
+    "language": "English",
+    "url": "https://www.hunimed.eu/?p=39923"
+   },
+   {
+    "name": "PhD in Data Science in Medicine (DASME)",
+    "language": "English",
+    "url": "https://www.hunimed.eu/phd/"
+   }
+  ],
+  "summary": "Humanitas is a medical university; its English PhDs cover medicine, biomedical engineering and health data only, nothing in environment, planning or STS.",
+  "sources": [
+   "https://www.hunimed.eu/phd/"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-valencia": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "no",
+  "programs": [
+   {
+    "name": "Interuniversity Doctorate in Local Development and International Cooperation (IIDL)",
+    "language": "Spanish/Valencian",
+    "url": "https://www.uv.es/uvweb/departamento-geografia/es/personal/profesorado-personal-investigador/unidad-docente-del-departamento-1285858445556.html"
+   },
+   {
+    "name": "Department of Geography",
+    "language": "Spanish/Valencian",
+    "url": "https://www.uv.es/uvweb/departamento-geografia/es/departamento-/organizacion/consejo-departamento/composicion-1285858445638.html"
+   },
+   {
+    "name": "Doctoral Programme in Remote Sensing (Teledetecció)",
+    "language": "Spanish/Valencian",
+    "url": "https://www.uv.es/escoladoct/VERIFICA/3160-5600357-Teledeteccio/Verificacio/Memoria_Verif_3160-5600357_Teledeteccio_MOD_2022.pdf"
+   }
+  ],
+  "summary": "Doctoral programs here run in Spanish/Valencian; an English thesis needs Doctoral School approval and a long summary in Spanish or Valencian.",
+  "sources": [
+   "https://www.uv.es/uvweb/doctoral-physiology/en/doctoral-thesis/doctoral-thesis/thesis-a-different-language-uv-official-languages-1286298120701.html",
+   "https://www.uv.es/uvweb/departamento-geografia/es/personal/profesorado-personal-investigador/unidad-docente-del-departamento-1285858445556.html"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-bergen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD programme, Faculty of Social Sciences (Department of Geography)",
+    "language": "English/Norwegian",
+    "url": "https://www.uib.no/en/svf/128647/programme-description-phd-programme"
+   },
+   {
+    "name": "Centre for Climate and Energy Transformation (CET)",
+    "language": "English",
+    "url": "https://www.uib.no/en/cet"
+   },
+   {
+    "name": "PhD programme, Faculty of Science and Technology",
+    "language": "English/Norwegian",
+    "url": "https://www.uib.no/en/faculty-of-science-and-technology/for-phd-candidates-at-the-faculty-of-science-and-technology/the-doctoral-thesis"
+   }
+  ],
+  "summary": "English PhD theses are standard in social sciences, including geography; some courses are in Norwegian, but Norwegian is not required.",
+  "sources": [
+   "https://www.uib.no/en/svf/128647/programme-description-phd-programme",
+   "https://www.uib.no/en/faculty-of-science-and-technology/for-phd-candidates-at-the-faculty-of-science-and-technology/the-doctoral-thesis"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-konstanz": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Graduate School of the Social and Behavioural Sciences (GSBS)",
+    "language": "English",
+    "url": "https://polver.uni-konstanz.de/studium/promotion/gsbs"
+   },
+   {
+    "name": "Doctoral studies in Politics and Public Administration",
+    "language": "English",
+    "url": "https://polver.uni-konstanz.de/en/studies/doctoral-studies/prom/structure"
+   }
+  ],
+  "summary": "The social sciences graduate school (including politics and policy) teaches in English with English theses; Konstanz has no geography or environmental engineering.",
+  "sources": [
+   "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/4424/"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-southern-denmark": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD School, Faculty of Engineering (SDU Life Cycle Engineering / Green Technology)",
+    "language": "English",
+    "url": "https://www.sdu.dk/en/forskning/lifecycleengineering/phdprojects/anders_winther_mortensen"
+   },
+   {
+    "name": "SDU Energy Systems",
+    "language": "English",
+    "url": "https://www.sdu.dk/en/om_sdu/fakulteterne/teknik/forskning/energy/energysystems"
+   }
+  ],
+  "summary": "Engineering PhDs, including sustainability and energy transition work, must be written in English; social science theses may be English or Danish.",
+  "sources": [
+   "https://www.sdu.dk/en/forskning/lifecycleengineering/phdprojects/anders_winther_mortensen"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-bordeaux": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral School Sciences and Environments (ED 304)",
+    "language": "French/English",
+    "url": "https://doctorat.u-bordeaux.fr/en/before-phd/doctoral-schools/sciences-environments"
+   },
+   {
+    "name": "Doctoral School Society, Politics, Public Health (SP2)",
+    "language": "French",
+    "url": "https://doctorat.u-bordeaux.fr/en/before-phd/doctoral-schools/society-politics-public-health"
+   }
+  ],
+  "summary": "Theses must be in French unless the doctoral school director approves English, which then needs a substantial French summary.",
+  "sources": [
+   "https://doctorat.u-bordeaux.fr/en/help/faq",
+   "https://doctorat.u-bordeaux.fr/en/before-phd/doctoral-schools/sciences-environments"
+  ],
+  "confidence": "high"
+ },
+ "university-of-tartu": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Life and Earth Sciences, Geography specialisation (physical geography and landscape ecology, geoinformatics, human geography)",
+    "language": "Estonian, English",
+    "url": "https://ut.ee/en/curriculum/life-and-earth-sciences"
+   },
+   {
+    "name": "Doctoral Programme in Engineering and Technology, Environmental Technology and Sustainable Energetics specialisations",
+    "language": "Estonian, English",
+    "url": "https://ut.ee/en/curriculum/engineering-and-technology"
+   },
+   {
+    "name": "Doctoral Programme in Social Sciences, Sociology specialisation (closest fit for STS)",
+    "language": "not confirmed",
+    "url": "https://ut.ee/en/curriculum/social-sciences"
+   }
+  ],
+  "summary": "Geography and environmental-technology PhDs run in Estonian and English. The science faculty requires the articles in an article-based thesis to be in English.",
+  "sources": [
+   "https://ut.ee/en/doctoral-programmes",
+   "https://ut.ee/en/curriculum/life-and-earth-sciences",
+   "https://ut.ee/en/curriculum/engineering-and-technology",
+   "https://ut.ee/en/sisu/phd-language-requirements",
+   "https://reaalteadused.ut.ee/et/sisu/additional-conditions-awarding-doctoral-degrees-faculty-science-and-technology",
+   "https://estonia.dreamapply.com/courses/course/197-phd-geology"
+  ],
+  "confidence": "high"
+ },
+ "technical-university-of-darmstadt": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Department 13 Civil and Environmental Engineering (doctorate: Dr.-Ing./Dr. rer. nat./Dr. rer. pol.)",
+    "language": "German or English (exams in either, by agreement with the examiners)",
+    "url": "https://www.bauing.tu-darmstadt.de/forschung_bau_umwelt/promotion_habilitation/uebersichtsseite/promotion___ablauf_2.en.jsp"
+   },
+   {
+    "name": "Department 02 Social and Historical Sciences (sociology/political science; closest fit for STS)",
+    "language": "German or English thesis allowed by the university-wide regulations",
+    "url": "https://www.gugw.tu-darmstadt.de/media/gugw/dokumente_gugw/dekanat/promotion/2025-05-05-FB02-Besondere-Bestimmungen-zur-Promotionsordnung-EN.pdf"
+   }
+  ],
+  "summary": "University rules let any department's dissertation and defence be in German or English. There is no required coursework, so supervision language depends on your supervisor.",
+  "sources": [
+   "https://www.intern.tu-darmstadt.de/media/dezernat_ii/ordnungen/Promotionsordnung-en.pdf",
+   "https://www.bauing.tu-darmstadt.de/media/bauing/resposives_design/forschung_12/promotion___habilitation/downloaddateien_1/Bes_Bestimmungen_Prom_FB13_2025.pdf",
+   "https://www.tu-darmstadt.de/forschen/wissenschaftlicher_nachwuchs_tu/promotionsinteressierte_tu/index.en.jsp"
+  ],
+  "confidence": "high"
+ },
+ "university-of-oulu": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Technology, Chemistry and Geosciences (Environmental Engineering, Architecture, Civil Engineering, Industrial Engineering and Management)",
+    "language": "English widely used; thesis may be in Finnish or English",
+    "url": "https://www.oulu.fi/en/research/graduate-school/thesis-and-study-requirements/doctoral-degree-programmes-and-major-subjects"
+   },
+   {
+    "name": "Doctoral Programme in Science, Geography major (global and regional change, sustainability, Arctic development)",
+    "language": "English widely used; thesis may be in Finnish or English",
+    "url": "https://www.oulu.fi/en/research/graduate-school/thesis-and-study-requirements/doctoral-degree-programmes-and-major-subjects"
+   }
+  ],
+  "summary": "The thesis may be written in English. Many graduate-school courses run in English, and the defence can be held in the thesis language.",
+  "sources": [
+   "https://www.oulu.fi/en/node/18654/",
+   "https://www.oulu.fi/en/research/graduate-school/thesis-and-study-requirements/doctoral-degree-programmes-and-major-subjects",
+   "https://www.oulu.fi/en/research/graduate-school/thesis-and-study-requirements/study-requirements/optional-general-and-transferrable-skills-courses",
+   "https://www.oulu.fi/uniogs/node/201125"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-porto": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral Program in Spatial Planning (joint FEUP / University of Coimbra)",
+    "language": "Conflicting: Coimbra's official page says Portuguese; FEUP and portals list English",
+    "url": "https://apps.uc.pt/courses/EN/course/3161"
+   },
+   {
+    "name": "Doctoral Program in Environmental Engineering (PDEA, FEUP)",
+    "language": "not confirmed officially (a portal lists English)",
+    "url": "https://fe.up.pt/studyresearch/?p=2422"
+   }
+  ],
+  "summary": "Relevant planning and environmental engineering PhDs exist, but official pages disagree on teaching language. Thesis-language rules could not be checked; confirm with the programme.",
+  "sources": [
+   "https://apps.uc.pt/courses/EN/course/3161",
+   "https://www.phdportal.com/studies/35385/spatial-planning.html"
+  ],
+  "confidence": "low"
+ },
+ "university-of-duisburg-essen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Faculty of Engineering doctorate (incl. civil/urban water and energy engineering)",
+    "language": "Thesis and defence in German or English, candidate's choice",
+    "url": "https://www.uni-due.de/iw/de/forschung/promotion.php"
+   },
+   {
+    "name": "ARUS - Advanced Research in Urban Systems PhD programme (Joint Centre Urban Systems)",
+    "language": "German and English",
+    "url": "https://www.uni-due.de/urbane-systeme/index_en.shtml"
+   }
+  ],
+  "summary": "Engineering PhDs may be written and defended in English. The urban-systems PhD programme works in German and English; other faculties were not checked.",
+  "sources": [
+   "https://www.uni-due.de/imperia/md/content/zentralverwaltung/bereinigte_sammlung/7_43_aug15.pdf",
+   "https://forschungsbericht.uni-due.de/en/content-2015/urban-systems/academic-programmes/",
+   "https://www.uni-due.de/gesellschaftswissenschaften/promotion_informationen_einreichung_dissertation.php"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-milano-bicocca": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Urban Studies (URBEUR), Department of Sociology and Social Research",
+    "language": "English",
+    "url": "https://en.unimib.it/study/doctoral-research-phd-programmes/phd-programmes/urbeur-%E2%80%93-urban-studies"
+   },
+   {
+    "name": "PhD in Chemical, Geological and Environmental Sciences (Terrestrial and Marine Environmental Sciences curriculum)",
+    "language": "not confirmed",
+    "url": "https://www.disat.unimib.it/sites/st12/files/Allegati/research_lines_call_for_interest_PhD_SCGA_AMB_38_ciclo%20-%20updated.pdf"
+   }
+  ],
+  "summary": "The Urban Studies PhD is taught in English, and university rules let any doctoral thesis be written in English.",
+  "sources": [
+   "https://en.unimib.it/study/doctoral-research-phd-programmes/phd-programmes/urbeur-%E2%80%93-urban-studies",
+   "https://en.unimib.it/sites/sten/files/Allegati/Eng_Regolamento_giugno2018.pdf",
+   "https://www.unimib.it/didattica/offerta-formativa/dottorato-ricerca/corsi-dottorato/urbeur-studi-urbani"
+  ],
+  "confidence": "high"
+ },
+ "ecole-normale-superieure-de-lyon": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "ED 483 ScSo (Sciences sociales) – geography/urban planning, via EVS lab (UMR 5600 Environnement Ville Société)",
+    "language": "French (English possible by exception)",
+    "url": "https://www.ens-lyon.fr/en/indexation/subjects/geography"
+   },
+   {
+    "name": "ED 206 Chimie, Procédés, Environnement",
+    "language": "French/English",
+    "url": "https://www.ens-lyon.fr/formation/offre-de-formation/doctorat"
+   },
+   {
+    "name": "ED 341 E2M2 (Evolution, Ecosystems, Microbiology, Modelling)",
+    "language": "French/English",
+    "url": "https://www.ens-lyon.fr/formation/offre-de-formation/doctorat"
+   }
+  ],
+  "summary": "Geography/environment PhDs run through French doctoral schools; an English thesis needs doctoral-school approval plus a French summary, and French helps.",
+  "sources": [
+   "https://www.ens-lyon.fr/formation/offre-de-formation/doctorat",
+   "https://www.ens-lyon.fr/en/indexation/subjects/geography",
+   "https://www.ens-lyon.fr/en/sites/default/files/2025-01/B4ENG-fiche%20labo-EVS-janv%2023.pdf"
+  ],
+  "confidence": "low"
+ },
+ "laval-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "no",
+  "programs": [
+   {
+    "name": "Doctorat en aménagement du territoire et développement régional (ATDR)",
+    "language": "French",
+    "url": "https://www.ulaval.ca/etudes/programmes/doctorat-en-amenagement-du-territoire-et-developpement-regional"
+   },
+   {
+    "name": "FESP authorization to write a thesis in another language",
+    "language": "French default; English by program-director approval",
+    "url": "https://www.fesp.ulaval.ca/system/files/public/memoires-theses/autorisation_rediger_dans_autre_langue_eng.pdf"
+   }
+  ],
+  "summary": "Courses and exams are in French; an English thesis is possible only if your program director approves it before you start writing.",
+  "sources": [
+   "https://www.fesp.ulaval.ca/system/files/public/memoires-theses/autorisation_rediger_dans_autre_langue_eng.pdf",
+   "https://www.ulaval.ca/etudes/programmes/doctorat-en-amenagement-du-territoire-et-developpement-regional"
+  ],
+  "confidence": "high"
+ },
+ "philipps-university-of-marburg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Dr. rer. nat. in Geography (Fachbereich 19 Geographie)",
+    "language": "German or English",
+    "url": "https://www.uni-marburg.de/de/fb19/forschung/promotion"
+   }
+  ],
+  "summary": "Geography doctorates may be written in English with a short German summary; it is supervisor-based with no fixed coursework.",
+  "sources": [
+   "https://www.uni-marburg.de/de/fb19/forschung/promotion",
+   "https://www.uni-marburg.de/de/fb19/forschung/promotion/ausfuehrungsbestimmungen_fb19_final.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "tu-wien": {
+  "verdict": "english",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral programme in Engineering Sciences for Spatial Planning (Dr.techn., 786 630)",
+    "language": "German/English (English with supervisor consent)",
+    "url": "https://ar.tuwien.ac.at/en/Studies/doctoral-studies/1.1-the-tu-wien-and-the-faculty"
+   },
+   {
+    "name": "Doctoral programme in Social and Economic Sciences for Spatial Planning (Dr.rer.soc.oec., 784 630)",
+    "language": "German/English",
+    "url": "https://ar.tuwien.ac.at/en/Studies/doctoral-studies/1.1-the-tu-wien-and-the-faculty"
+   },
+   {
+    "name": "Doctoral studies, Faculty of Civil and Environmental Engineering",
+    "language": "German/English",
+    "url": "https://tuwien.at/en/cee/studies/doctoral-studies"
+   }
+  ],
+  "summary": "German is the default, but the thesis may be in English if your supervisor agrees; most recent regional-planning dissertations are in English.",
+  "sources": [
+   "https://ar.tuwien.ac.at/content/download/105908/file/Merkblatt",
+   "https://ar.tuwien.ac.at/en/Studies/doctoral-studies/1.1-the-tu-wien-and-the-faculty",
+   "https://www.tuwien.at/en/ar/region/teaching/final-theses"
+  ],
+  "confidence": "medium"
+ },
+ "universita-cattolica-del-sacro-cuore": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Agro-Food System (Agrisystem), Piacenza – environmental chemistry, sustainable production, environmental law",
+    "language": "English",
+    "url": "https://dottorati.unicatt.it/en/corsi/agrisystem/la-scuola.html"
+   }
+  ],
+  "summary": "The English-taught Agrisystem PhD in Piacenza covers environment and sustainability in agri-food; there are no urban-planning or energy doctorates.",
+  "sources": [
+   "https://dottorati.unicatt.it/en/corsi/agrisystem/la-scuola.html",
+   "https://dottorati.unicatt.it/en/corsi/agrisystem/indirizzi-di-ricerca.html"
+  ],
+  "confidence": "medium"
+ },
+ "universita-della-svizzera-italiana": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD at the Academy of Architecture (Mendrisio) – Institute of Urban and Landscape Studies (urban climates, energy landscapes)",
+    "language": "English (Italian also used)",
+    "url": "https://arc.usi.ch/en/node/9706"
+   },
+   {
+    "name": "USI Doctoral studies (all faculties)",
+    "language": "English, Italian, French or German",
+    "url": "https://www.usi.ch/en/doctoral-studies"
+   }
+  ],
+  "summary": "USI PhD theses may be written in English; Mendrisio's urban and landscape institute recruits English-speaking PhDs on urban climate and energy landscapes.",
+  "sources": [
+   "https://content.usi.ch/sites/default/files/storage/attachments/dottorato-com/dottorato-com-guidelines-phd-thesis.pdf",
+   "https://content.usi.ch/sites/default/files/storage/attachments/icup/icup-phd-2026.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-bayreuth": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral Programme Ecology and Environmental Research (BayNAT Graduate School)",
+    "language": "English/German",
+    "url": "https://www.bayceer.uni-bayreuth.de/peer/de/mitarbeiter/proj/mit.php"
+   },
+   {
+    "name": "Department of Geography (environmental and human geography)",
+    "language": "German/English",
+    "url": "https://www.geographie.uni-bayreuth.de/en/studies/studierende/index.html"
+   },
+   {
+    "name": "Bayreuth Graduate School of Mathematical and Natural Sciences (BayNAT)",
+    "language": "German/English",
+    "url": "https://www.baynat.uni-bayreuth.de/pool/dokumente/2021-Promotionsordnung-BayNAT_engl.pdf"
+   }
+  ],
+  "summary": "Under the science graduate school (BayNAT) rules you may write the thesis in German or English; environmental research groups work in English.",
+  "sources": [
+   "https://www.baynat.uni-bayreuth.de/pool/dokumente/2021-Promotionsordnung-BayNAT_engl.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-lorraine": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctoral School SIReNa (Natural Resources Science and Engineering)",
+    "language": "French/English",
+    "url": "https://hceres.fr/sites/default/files/media/publications/rapports_evaluations/pdf/C2023-EV-0542493S-DEF-TC230023498-RD.pdf"
+   },
+   {
+    "name": "Doctoral School SLTC (Societies, Languages, Time, Knowledge; includes geography)",
+    "language": "French",
+    "url": "https://www.univ-lorraine.fr/raa/wp-content/uploads/sites/6/2024/03/annexe-11-reglement-interieur-de-l-ed-sltc-societes-langages-temps-connaissances-modif.pdf"
+   }
+  ],
+  "summary": "The thesis can be in English, but you need a 5-10 page French summary and a short French talk at the defense.",
+  "sources": [
+   "https://bms.univ-lorraine.fr/sites/default/files/users/actualites/Proc%C3%A9dure%20d%C3%A9taill%C3%A9e_Soutenance%20MAJ14062021.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-stuttgart": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "ZIRIUS - Center for Interdisciplinary Risk and Innovation Studies (Energy and Society, Sustainability and Transformation)",
+    "language": "German/English",
+    "url": "https://www.zirius.uni-stuttgart.de/en/ueber-uns/index.html"
+   },
+   {
+    "name": "Faculty of Civil and Environmental Engineering (Faculty 2) doctorate",
+    "language": "German/English",
+    "url": "https://www.f02.uni-stuttgart.de/dokumente/forschung_downloads/Information_DoctoralProcedure_Faculty2_PromO2016.pdf"
+   }
+  ],
+  "summary": "University-wide rules let you write the dissertation in English with a German abstract; the oral exam can be in English if examiners agree.",
+  "sources": [
+   "https://www.f05.uni-stuttgart.de/dokumente/PromO_2019_en.pdf",
+   "https://www.zirius.uni-stuttgart.de/en/ueber-uns/index.html"
+  ],
+  "confidence": "high"
+ },
+ "university-of-the-basque-country": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Environmental Engineering (UPV/EHU and University of Cantabria)",
+    "language": "Spanish/English",
+    "url": "https://www.ehu.eus/en/web/doktoregoa/doctorate-environmental-engineering"
+   }
+  ],
+  "summary": "Theses may be in English with a 5-page Spanish or Basque summary; the environmental engineering PhD is taught in Spanish and English.",
+  "sources": [
+   "https://www.ehu.eus/es/web/doktoregoa/-/normativa-doctorado-capitulo-iii",
+   "https://www.ehu.eus/en/web/doktoregoa/doctorate-environmental-engineering/registration",
+   "https://www.ehu.eus/en/web/doktoregoa/doctorate-environmental-engineering/programme"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-toulouse": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral School SDU2E (Geosciences, Space Sciences and Environment)",
+    "language": "French/English",
+    "url": "https://en.univ-toulouse.fr/sites/default/files/Doctoral-school_SDU2E-Geosciences-Astrophysics-SpaceSciences-Environment_UFTMP.pdf"
+   },
+   {
+    "name": "Doctoral School TESC (Time, Territory, Societies and Cultures; geography and planning)",
+    "language": "French",
+    "url": "https://en.univ-toulouse.fr/sites/default/files/Doctoral-school_TESC-Time-Territory-Societies-Cultures_UFTMP.pdf"
+   },
+   {
+    "name": "Doctoral School MEGeP (Mechanics, Energetics, Civil and Process Engineering)",
+    "language": "French/English",
+    "url": "https://en.univ-toulouse.fr/sites/default/files/Doctoral-school_MEGeP-Mechanics-Energetics-CivilandProcessEngineering_UFTMP.pdf"
+   }
+  ],
+  "summary": "Toulouse says theses can be written entirely in English and accepts English or French; geography and planning likely lean French.",
+  "sources": [
+   "https://www.univ-toulouse.fr/node/559",
+   "https://en.univ-toulouse.fr/research-dynamics-phd/doctoral-schools",
+   "https://en.univ-toulouse.fr/sites/default/files/Doctoral-school_SDU2E-Geosciences-Astrophysics-SpaceSciences-Environment_UFTMP.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-trento": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Civil, Environmental and Mechanical Engineering (tracks incl. Architecture, Landscaping and Planning)",
+    "language": "English",
+    "url": "https://www.unitn.it/en/phd/civil-environmental-and-mechanical-engineering"
+   },
+   {
+    "name": "PhD in Sustainability: Economics, Environment, Management and Society (SUSTEEMS)",
+    "language": "English",
+    "url": "https://www.economia.unitn.it/en/dottorato/susteems/regulations-and-opportunities"
+   }
+  ],
+  "summary": "Trento's environmental engineering/planning and sustainability PhDs officially run in English, with English interviews and proposals.",
+  "sources": [
+   "https://www.unitn.it/en/phd/civil-environmental-and-mechanical-engineering",
+   "https://www.unitn.it/sites/default/files/2026-04/SUSTEEMS_Bando_42_EN.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-turku": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Biology, Geography and Geology (BGG) – environmental science, human/economic geography, geoinformatics",
+    "language": "English (good English required; Finnish also used)",
+    "url": "https://utu.fi/en/research/utugs/doctoral-programme-in-biology-geography-and-geology"
+   },
+   {
+    "name": "University of Turku Graduate School (UTUGS)",
+    "language": "English or Finnish",
+    "url": "https://utu.fi/en/research/utugs/for-doctoral-researcher"
+   }
+  ],
+  "summary": "Geography and environmental science doctorates admit on English proficiency alone and theses in English are routine, though no rule states the thesis language outright.",
+  "sources": [
+   "https://utu.fi/sites/default/files/media/BGG%20Call%20for%20applications%20Sept%202024.pdf",
+   "https://www.utu.fi/en/research/utugs/doctoral-programme-in-biology-geography-and-geology/for-the-doctoral-researcher",
+   "https://www.utu.fi/en/research/utugs/how-to-apply/language",
+   "https://www.utu.fi/en/university/programmes-and-policies/language-policy"
+  ],
+  "confidence": "medium"
+ },
+ "lappeenranta-lahti-university-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Energy Systems (Energy Market and Solar Economy; Sustainability Science; Energy Engineering)",
+    "language": "English",
+    "url": "https://lut.fi/en/research/doctoral-school/doctoral-programme-energy-systems"
+   }
+  ],
+  "summary": "Under LUT's dissertation regulations, dissertations are written in English by default. Its Energy Systems doctorate covers energy transition, energy communities and sustainability science.",
+  "sources": [
+   "https://elut.lut.fi/sites/default/files/category-page/2024-05/LUT_Dissertation_regulations_2024.pdf",
+   "https://lut.fi/en/research/doctoral-school/doctoral-programme-energy-systems"
+  ],
+  "confidence": "high"
+ },
+ "tampere-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Built Environment (DPBEN) – Architecture and Urban Planning and Design",
+    "language": "English and Finnish",
+    "url": "https://www.tuni.fi/en/study-with-us/doctoral-programme-built-environment"
+   },
+   {
+    "name": "Tampere University doctoral programmes (overview)",
+    "language": "English and Finnish",
+    "url": "https://www.tuni.fi/en/tau/doctoral-programmes"
+   }
+  ],
+  "summary": "Tampere's Built Environment doctorate, which includes urban planning, is taught in English and Finnish, and doctoral programmes may be completed in English.",
+  "sources": [
+   "https://opiskelijanopas.tuni.fi/en/tampere-university/curriculum/degree-programmes/otm-18939d1f-dc26-4854-bf0d-ca4fd2ca75bc",
+   "https://opiskelijanopas.tuni.fi/en/tampere-university/doctoral-studies/doctoral-programmes/doctoral-programme-built-environment-dpben",
+   "https://content-webapi.tuni.fi/proxy/public/2026-08/tampere_university_regulations_on_degrees_august_2026_intranet.pdf",
+   "https://www.tuni.fi/en/study-with-us/doctoral-programme-built-environment"
+  ],
+  "confidence": "high"
+ },
+ "tilburg-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Tilburg School of Social and Behavioral Sciences – Department of Organization Studies (energy hub governance PhD, SYNERGY project)",
+    "language": "English (C2) plus Dutch (B2) required for that post",
+    "url": "https://www.academictransfer.com/nl/jobs/356383/phd-candidate-for-the-project-the-governance-of-energy-hub-platforms"
+   }
+  ],
+  "summary": "Tilburg has no environmental or planning department. Energy-transition PhDs exist in social sciences, but one asked for Dutch, and the official regulations were unreachable.",
+  "sources": [
+   "https://www.academictransfer.com/nl/jobs/356383/phd-candidate-for-the-project-the-governance-of-energy-hub-platforms"
+  ],
+  "confidence": "low"
+ },
+ "university-of-liege": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctorate in Political and Social Sciences (FASS doctoral college; home of SPIRAL research centre)",
+    "language": "French or English",
+    "url": "https://www.fass.uliege.be/cms/c_3738665/en/fass-doctorate"
+   },
+   {
+    "name": "Gembloux Agro-Bio Tech doctoral college (environmental sciences)",
+    "language": "French or English",
+    "url": "https://www.gembloux.uliege.be/upload/docs/application/pdf/2025-11/reglement_doctoral_2025-2026_pour_internet_2025-11-27_11-05-25_758.pdf"
+   }
+  ],
+  "summary": "ULiège's doctoral regulations let the thesis be written in French or English, but required training and supervision languages aren't stated.",
+  "sources": [
+   "https://www.enseignement.uliege.be/upload/docs/application/pdf/2025-10/r-doctorat_2025-2026_en.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-rome-tor-vergata": {
+  "verdict": "english",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Industrial Engineering (Energy and Environment theme)",
+    "language": "English thesis; some courses in English",
+    "url": "https://www-2023.phdindustrialengineering.uniroma2.it/"
+   },
+   {
+    "name": "PhD in Civil Engineering (Environmental engineering research line)",
+    "language": "Not stated",
+    "url": "https://phd.uniroma2.it/web/CIVIL-ENGINEERING_nD1007_EN.aspx"
+   },
+   {
+    "name": "PhD in Materials for Sustainable Development",
+    "language": "Not stated",
+    "url": "https://phd.uniroma2.it/web/MATERIALS-FOR-SUSTAINABLE-DEVELOPMENT_nD1013_EN.aspx"
+   }
+  ],
+  "summary": "The Industrial Engineering PhD, with an Energy and Environment theme, requires an English thesis. Other environmental programmes don't state a language.",
+  "sources": [
+   "https://www-2023.phdindustrialengineering.uniroma2.it/",
+   "https://phd.uniroma2.it/web/CIVIL-ENGINEERING_nD1007_EN.aspx"
+  ],
+  "confidence": "medium"
+ },
+ "hasselt-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "CMK - Centre for Environmental Sciences (incl. Environmental Economics, Environmental Law groups)",
+    "language": "English (international research centre)",
+    "url": "https://www.uhasselt.be/en/instituten-en/cmk-centre-for-environmental-sciences"
+   },
+   {
+    "name": "Doctoral School of Sciences & Technology (EnergyVille PhD activities)",
+    "language": "English / Dutch",
+    "url": "https://www.uhasselt.be/en/research/phd"
+   }
+  ],
+  "summary": "UHasselt's doctoral regulations let any PhD thesis be written and defended in Dutch or English. Environmental and energy research groups exist.",
+  "sources": [
+   "https://www.uhasselt.be/media/wexd5ju5/212-10-028_uhasselt-tul-doctoral-regulations_eng.pdf",
+   "https://www.uhasselt.be/en/research/phd/current-phd-students/step-by-step-plan-per-year/preparing-your-phd-thesis",
+   "https://www.uhasselt.be/en/instituten-en/cmk-centre-for-environmental-sciences"
+  ],
+  "confidence": "high"
+ },
+ "leibniz-university-hannover": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Dr. rer. nat. at the Faculty of Natural Sciences (includes Geography)",
+    "language": "German or English thesis",
+    "url": "https://www.naturwissenschaften.uni-hannover.de/fileadmin/naturwissenschaften/NAT_Forschung/Promotion/PDF/PromO_dt_Dr-rer-nat.pdf"
+   },
+   {
+    "name": "Institute of Environmental Planning (Faculty of Architecture and Landscape Sciences)",
+    "language": "German or English thesis (per faculty rules; not verified on an official page)",
+    "url": "https://www.umwelt.uni-hannover.de"
+   }
+  ],
+  "summary": "The joint science doctoral rules (which cover Geography) say the thesis may be written in German or English; a short German summary is required.",
+  "sources": [
+   "https://www.naturwissenschaften.uni-hannover.de/fileadmin/naturwissenschaften/NAT_Forschung/Promotion/PDF/PromO_dt_Dr-rer-nat.pdf"
+  ],
+  "confidence": "high"
+ },
+ "umea-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD programme in Human Geography (Department of Geography)",
+    "language": "English (at least 15 credits of English-language courses required)",
+    "url": "https://www.umu.se/en/department-of-geography/education/doctoral-studies/general-syllabus-for-the-phd-programme-in-human-geography/"
+   },
+   {
+    "name": "Doctoral programme in Ecology, Environmental Science and Physical Geography",
+    "language": "English / Swedish",
+    "url": "https://www.umu.se/en/faculty-of-science-and-technology/education/doctoral-studies/ecology-environmental-science-and-physical-geography/"
+   }
+  ],
+  "summary": "Human geography PhDs require English-language coursework, and recent geography theses are in English. No official page states the thesis-language rule outright.",
+  "sources": [
+   "https://www.umu.se/en/department-of-geography/education/doctoral-studies/general-syllabus-for-the-phd-programme-in-human-geography/",
+   "https://www.umu.se/en/department-of-geography/education/doctoral-studies/doctoral-theses-in-geography/",
+   "https://www.umu.se/en/faculty-of-science-and-technology/education/doctoral-studies/ecology-environmental-science-and-physical-geography/",
+   "https://www.umu.se/globalassets/fristaende-webbar/regelverk/engelska/third-cycle-education/rules-for-doctoral-education-at-umea-university_fs-1.1-1911-23.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-bremen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Dr. phil. in Faculties 8-11 (Faculty 8 includes Geography and Social Sciences)",
+    "language": "German or English thesis",
+    "url": "https://www.uni-bremen.de/fileadmin/user_upload/sites/referate/referat06/8.4.10._Promotionsordnung_Dr._phil__2024_2_.pdf"
+   },
+   {
+    "name": "BIGSSS - Bremen International Graduate School of Social Sciences",
+    "language": "English (thesis English or German)",
+    "url": "https://bigsss-bremen.de/academic-program/adjunct-phd-program"
+   }
+  ],
+  "summary": "The 2024 doctoral rules for Geography and Social Sciences allow an English thesis, with a German summary. The BIGSSS graduate school is taught fully in English.",
+  "sources": [
+   "https://www.uni-bremen.de/fileadmin/user_upload/sites/referate/referat06/8.4.10._Promotionsordnung_Dr._phil__2024_2_.pdf",
+   "https://bigsss-bremen.de/academic-program/adjunct-phd-program"
+  ],
+  "confidence": "high"
+ },
+ "university-of-lille": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "no",
+  "programs": [
+   {
+    "name": "Doctoral School SESAM (ED 73): economics, social sciences, planning, geography",
+    "language": "French",
+    "url": "https://egsesam.univ-lille.fr/"
+   },
+   {
+    "name": "SESAM Graduate Programmes: TEES (ecological and social transitions) and Urban Transitions",
+    "language": "French (no language stated)",
+    "url": "https://egsesam.univ-lille.fr/la-formation-doctorale/le-programme-gradue"
+   }
+  ],
+  "summary": "Geography and planning PhDs run through the SESAM doctoral school, which works in French. No SESAM rule on English theses found; a nearby Lille school allows them only by exception.",
+  "sources": [
+   "https://egsesam.univ-lille.fr/",
+   "https://egsesam.univ-lille.fr/la-formation-doctorale/le-programme-gradue",
+   "https://egsesam.univ-lille.fr/soutenance-et-hdr/soutenance-de-these",
+   "https://egshs.univ-lille.fr/fileadmin/user_upload/edshs/Documents_Sabrina/Reglement_interieur_ED_SHS_06-24.pdf"
+  ],
+  "confidence": "low"
+ },
+ "university-of-pavia": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Earth and Environmental Sciences",
+    "language": "English (all activities including thesis)",
+    "url": "https://phd.unipv.it/phd-program-in-earth-and-environmental-sciences/"
+   },
+   {
+    "name": "National PhD in Sustainable Development and Climate Change (IUSS Pavia; University of Pavia is a partner)",
+    "language": "English",
+    "url": "http://www.iusspavia.it/phd-sdc"
+   },
+   {
+    "name": "PhD in Political Studies (NASP)",
+    "language": "English (not verified)",
+    "url": "https://www.nasp.eu/training/phd-programmes/pols.html"
+   }
+  ],
+  "summary": "Pavia's Earth and Environmental Sciences PhD is fully in English, thesis included. Pavia also partners in the English-taught national PhD in Sustainable Development and Climate Change.",
+  "sources": [
+   "https://phd.unipv.it/phd-program-in-earth-and-environmental-sciences/",
+   "https://phd.unipv.it/phd-eng/",
+   "https://www.iusspavia.it/sites/default/files/2024-06/PhD%20SDC%20XL.pdf"
+  ],
+  "confidence": "high"
+ },
+ "swedish-university-of-agricultural-sciences": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Department of Urban and Rural Development (doctoral subjects: environmental communication, rural development, landscape architecture/planning)",
+    "language": "English",
+    "url": "https://www.slu.se/en/departments/urban-rural-development/education"
+   },
+   {
+    "name": "Research School People, Society and Sustainability (environmental governance, landscape planning)",
+    "language": "English",
+    "url": "https://www.slu.se/en/departments/economics/education/phd-studies/research-school-people-society-and-sustainability-pss/about-the-research-school"
+   },
+   {
+    "name": "SLU doctoral studies (general)",
+    "language": "English",
+    "url": "https://www.slu.se/en/education/programmes-courses/doctoral-studies/doctoral-studies-at-SLU"
+   }
+  ],
+  "summary": "SLU theses must be written in English (Swedish only where relevant), and environmental communication/rural development PhDs run in English.",
+  "sources": [
+   "https://internt.slu.se/en/support-services/education/doctoral-education1/defence-of-doctoral-thesis-or-licentiate-seminar/"
+  ],
+  "confidence": "high"
+ },
+ "university-of-hohenheim": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Individual doctorate, Faculty of Natural Sciences (Dr. rer. nat.)",
+    "language": "German or English",
+    "url": "https://www.uni-hohenheim.de/en/doctorate-general-information"
+   },
+   {
+    "name": "Individual doctorate, Faculty of Agricultural Sciences (e.g. bioenergy, water, land use)",
+    "language": "German or English",
+    "url": "https://www.uni-hohenheim.de/en/doctorate-general-information"
+   },
+   {
+    "name": "Faculty of Business, Economics and Social Sciences (Dr. rer. soc.)",
+    "language": "German or English",
+    "url": "https://www.uni-hohenheim.de/en/doctorate-process"
+   }
+  ],
+  "summary": "Hohenheim's 2023 doctoral regulations let you write the dissertation in German or English; it is strong on environment/bioeconomy but has no planning department.",
+  "sources": [
+   "https://www.uni-hohenheim.de/fileadmin/uni_hohenheim/Forschung/Promotion/Promotionsordnungen_und_Formulare/Doctoral_Regulations_2023.pdf",
+   "https://www.uni-hohenheim.de/en/doctorate-general-information"
+  ],
+  "confidence": "high"
+ },
+ "university-of-siena": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "PhD in Environmental, Geological and Polar Sciences and Technologies (environmental/sustainability track)",
+    "language": "Italian/English; thesis Italian or English",
+    "url": "https://www.dsfta.unisi.it/en/node/2117"
+   }
+  ],
+  "summary": "Siena's environmental sciences PhD allows the thesis in Italian or English and interviews in English; course language isn't stated.",
+  "sources": [
+   "https://www.dsfta.unisi.it/en/node/2117"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-genoa": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Sciences and Technologies for the Environment and Territory (STAT)",
+    "language": "English and Italian; thesis in English",
+    "url": "https://stat.dottorato.unige.it"
+   },
+   {
+    "name": "National PhD in Sustainable Development and Climate Change (UniGe participates)",
+    "language": "English",
+    "url": "https://unigesostenibile.unige.it/en/corsi_sostenibilita_studenti"
+   }
+  ],
+  "summary": "Genoa's environment and territory PhD (STAT) uses English and Italian officially, and the final thesis must be written in English.",
+  "sources": [
+   "https://stat.dottorato.unige.it/sites/stat.dottorato.unige.it/files/2025-10/Handbook%20for%20PhD%20Students%20-STAT%20%28XLI%20Cycle%29.pdf"
+  ],
+  "confidence": "high"
+ },
+ "aristotle-university-of-thessaloniki": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "School of Spatial Planning and Development (Faculty of Engineering)",
+    "language": "Greek (other language only if department regulation allows)",
+    "url": "https://www.plandevel.auth.gr"
+   }
+  ],
+  "summary": "In Greece the PhD thesis defaults to Greek; English is allowed only if the department's regulation permits it and the assembly approves.",
+  "sources": [
+   "https://eurydice.eacea.ec.europa.eu/national-education-systems/greece/third-cycle-phd-programmes"
+  ],
+  "confidence": "low"
+ },
+ "jagiellonian-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral School in the Social Sciences - Socio-economic Geography and Spatial Planning",
+    "language": "Polish and English",
+    "url": "https://social-sciences.phd.uj.edu.pl/en_GB/geografia"
+   },
+   {
+    "name": "Doctoral School of Exact and Natural Sciences - Earth and Environmental Sciences",
+    "language": "Polish; English possible for foreigners",
+    "url": "https://science.phd.uj.edu.pl/en_GB/join/earth"
+   }
+  ],
+  "summary": "Spatial planning doctoral courses run in Polish and English, environmental sciences mainly Polish with English possible for foreigners; ask about the thesis language.",
+  "sources": [
+   "https://science.phd.uj.edu.pl/en_GB/join/earth",
+   "https://social-sciences.phd.uj.edu.pl/documents/142751761/154362059/2023+EN+geografia+program.pdf/fd9946bc-dd51-4c21-b7eb-93cc6a2a80bc",
+   "https://social-sciences.phd.uj.edu.pl/en_GB/geografia"
+  ],
+  "confidence": "medium"
+ },
+ "free-university-of-bozen-bolzano": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Sustainable Energy and Technologies (Faculty of Engineering)",
+    "language": "English",
+    "url": "https://www.unibz.it/en/faculties/engineering/phd-sustainable-energy-technologies"
+   },
+   {
+    "name": "PhD SET course offering",
+    "language": "English",
+    "url": "https://www.unibz.it/en/faculties/sciencetechnology/phd-sustainable-energy-technologies/course-offering/"
+   }
+  ],
+  "summary": "The Sustainable Energy and Technologies PhD runs officially in English (renewables, building energy, decarbonization); the thesis is written in English.",
+  "sources": [
+   "https://www.unibz.it/en/faculties/engineering/phd-sustainable-energy-technologies",
+   "https://www.unibz.it/assets/Documents/PhD/PhD-1-call/Specific-part_1st-call_42nd-cycle_PhD-SET_eng.pdf"
+  ],
+  "confidence": "high"
+ },
+ "graz-university-of-technology": {
+  "verdict": "english",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral School of Civil Engineering Sciences (water resources, urban water management, transport planning)",
+    "language": "German and English",
+    "url": "https://www.tugraz.at/en/studying-and-teaching/degree-and-certificate-programmes/doctoral-programmes/doctoral-school-of-civil-engineering-sciences"
+   },
+   {
+    "name": "Doctoral Programme in Natural Sciences (English-taught since 2024)",
+    "language": "English",
+    "url": "https://tugraz.at/fileadmin/public/Studierende_und_Bedienstete/Information/Doctoral_Schools/Curriculum_Doctoral_Programme_Natural_Sciences_as_of_1.10.2024.pdf"
+   }
+  ],
+  "summary": "Engineering doctoral schools teach in German and English, and many TU Graz doctoral schools require or allow English theses; it has no planning or STS focus.",
+  "sources": [
+   "https://www.tugraz.at/en/studying-and-teaching/degree-and-certificate-programmes/doctoral-programmes/doctoral-school-of-civil-engineering-sciences",
+   "https://tugraz.at/fileadmin/public/Studierende_und_Bedienstete/Information/Doctoral_Schools/Curriculum_Doctoral_Programme_Natural_Sciences_as_of_1.10.2024.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "johannes-kepler-university-of-linz": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate in Technical Sciences (Dr. techn.)",
+    "language": "German or English",
+    "url": "https://jku.at/en/degree-programs/types-of-degree-programs/doctorate-phd/doctorate-degree-in-technical-sciences"
+   },
+   {
+    "name": "Doctorate in Social Sciences, Economics & Business (e.g. Energy Institute, socioeconomics)",
+    "language": "German",
+    "url": "https://jku.at/en/degree-programs/types-of-degree-programs/doctorate-phd/doctorate-degree-in-social-sciences-economics-business"
+   },
+   {
+    "name": "Energieinstitut at JKU Linz (applied energy-transition research)",
+    "language": "German/English",
+    "url": "https://energieinstitut-linz.at/en"
+   }
+  ],
+  "summary": "The technical doctorate can be done in English, but the social sciences doctorate that would suit energy and community research is listed as German.",
+  "sources": [
+   "https://jku.at/en/degree-programs/types-of-degree-programs/doctorate-phd/doctorate-degree-in-technical-sciences",
+   "https://jku.at/en/degree-programs/types-of-degree-programs/doctorate-phd/doctorate-degree-in-social-sciences-economics-business",
+   "https://jku.at/en/degree-programs/students/theses-and-dissertations/dissertations"
+  ],
+  "confidence": "medium"
+ },
+ "justus-liebig-university-giessen": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate, Faculty 09 Agricultural Sciences, Nutritional Sciences and Environmental Management",
+    "language": "German or English",
+    "url": "https://www.uni-giessen.de/de/mug/7/html/40-09-1.html"
+   },
+   {
+    "name": "Institute of Geography, Faculty 07 (dissertations)",
+    "language": "German/English",
+    "url": "https://www.uni-giessen.de/en/faculties/f07/departments/geography/research-1/finalpapers/dissertation"
+   }
+  ],
+  "summary": "Environmental-management doctorates may be written in German or English; Geography also has English dissertations, though the defense defaults to German unless approved.",
+  "sources": [
+   "https://www.uni-giessen.de/de/mug/7/html/40-09-1.html",
+   "https://www.uni-giessen.de/en/faculties/f07/departments/geography/research-1/finalpapers/dissertation",
+   "https://www.uni-giessen.de/de/mug/7/html/40-04.html"
+  ],
+  "confidence": "medium"
+ },
+ "l-institut-agro": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD at Institut Agro Montpellier (with Montpellier doctoral schools, e.g. GAIA; themes: natural resources and territories, water, environmental policy)",
+    "language": "French and English",
+    "url": "https://en.institut-agro-montpellier.fr/training/phd-thesis"
+   },
+   {
+    "name": "PhD programme Montpellier SupAgro",
+    "language": "French and English",
+    "url": "https://en.institut-agro-montpellier.fr/research/phd-programme-montpellier-supagro"
+   }
+  ],
+  "summary": "Doctoral training at Institut Agro Montpellier is in French and English, on territories, water and environmental policy; English theses depend on the doctoral school.",
+  "sources": [
+   "https://en.institut-agro-montpellier.fr/training/phd-thesis"
+  ],
+  "confidence": "low"
+ },
+ "marche-polytechnic-university": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Civil, Environmental and Building Engineering and Architecture (curriculum: Digital, Sustainable and Resilient Built Environments)",
+    "language": "English (courses)",
+    "url": "https://www.univpm.it/Entra/PhD_Courses_1/Ph_D_Course_of_Civil_Environmental_and_Building_Engineering_And_Architecture"
+   },
+   {
+    "name": "PhD School in Engineering Sciences, 2026/27 course offer",
+    "language": "English",
+    "url": "https://www.ingegneria.univpm.it/node/13990"
+   }
+  ],
+  "summary": "All PhD School in Engineering courses are taught in English, including civil and environmental engineering; we could not confirm the thesis-language rule.",
+  "sources": [
+   "https://www.ingegneria.univpm.it/node/13990"
+  ],
+  "confidence": "medium"
+ },
+ "martin-luther-university-halle-wittenberg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Institute of Geosciences and Geography (Faculty of Natural Sciences III), Dr. rer. nat.",
+    "language": "German or English (thesis and defence)",
+    "url": "https://www.ingra.uni-halle.de/doctoral_regulations/"
+   },
+   {
+    "name": "International Graduate Academy (InGrA), the umbrella for structured doctoral programmes",
+    "language": "English information and support",
+    "url": "https://www.ingra.uni-halle.de/important_information/?lang=en"
+   }
+  ],
+  "summary": "Science faculty rules let you write and defend the thesis in German or English. Day-to-day supervision in English depends on the professor.",
+  "sources": [
+   "https://www.ingra.uni-halle.de/doctoral_regulations/",
+   "https://blogs.urz.uni-halle.de/irtgpolymers/files/2018/11/Promotionsordnung_NatFak_EN.pdf"
+  ],
+  "confidence": "high"
+ },
+ "masaryk-university": {
+  "verdict": "english",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Social Geography and Regional Development (PhD, Faculty of Science)",
+    "language": "English",
+    "url": "https://www.sci.muni.cz/en/studies/doctoral-degree-study-programme/24077-social-geography-and-regional-development"
+   },
+   {
+    "name": "Environmental Studies (PhD, Faculty of Social Studies)",
+    "language": "Czech",
+    "url": "https://www.fss.muni.cz/en/pro-uchazece/doktorske-studium/23214-environmental-studies"
+   }
+  ],
+  "summary": "The PhD in Social Geography and Regional Development is taught in English (EUR 3,000 a year). The Environmental Studies PhD is in Czech only.",
+  "sources": [
+   "https://www.sci.muni.cz/en/studies/doctoral-degree-study-programme/24077-social-geography-and-regional-development"
+  ],
+  "confidence": "high"
+ },
+ "polytechnic-university-of-turin": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Urban and Regional Development (DIST, Politecnico and University of Turin)",
+    "language": "English",
+    "url": "https://www.polito.it/en/education/phd-programmes-and-postgraduate-school/phd-programmes/urban-and-regional-development/research-topics"
+   }
+  ],
+  "summary": "The Urban and Regional Development PhD is offered in English and covers sustainability and environment. Politecnico rules allow the thesis in English or Italian.",
+  "sources": [
+   "https://www.polito.it/en/education/phd-programmes-and-postgraduate-school/phd-programmes/urban-and-regional-development/research-topics",
+   "https://www.polito.it/sites/default/files/2023-01/Modalit%C3%A0%20operative%20esame%20finale%20ENG.pdf"
+  ],
+  "confidence": "high"
+ },
+ "polytechnic-university-of-valencia": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorado en Arquitectura, Edificación, Urbanística y Paisaje",
+    "language": "Spanish; information published in Spanish, Valencian and English; B2 English recommended",
+    "url": "https://www.upv.es/entidades/edoctorado/informacion-de-acceso-al-programa-doctorado-en-arquitectura-edificacion-urbanistica-y-paisaje/"
+   },
+   {
+    "name": "Doctorado en Ingeniería del Agua y Medioambiental",
+    "language": "Spanish (not confirmed)",
+    "url": "https://www.upv.es/entidades/edoctorado/"
+   },
+   {
+    "name": "Doctorado en Infraestructuras de Transporte y Territorio",
+    "language": "Spanish (not confirmed)",
+    "url": "https://www.upv.es/entidades/edoctorado/"
+   }
+  ],
+  "summary": "Relevant planning and environmental PhDs exist and the doctoral school's training is offered in English too; whether the thesis may be in English wasn't confirmed.",
+  "sources": [],
+  "confidence": "low"
+ },
+ "saarland-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Chair of Physical Geography and Environmental Research (Department of European Social Research)",
+    "language": "German/English; humanities rules allow other languages with committee approval",
+    "url": "https://www.uni-saarland.de/en/chair/kubiniok.html"
+   },
+   {
+    "name": "Faculty of Natural Sciences and Technology (e.g. Systems Engineering)",
+    "language": "German or English (thesis and defence)",
+    "url": "https://www.uni-saarland.de/fakultaet/nt/forschung/promotion.html"
+   }
+  ],
+  "summary": "English theses are allowed in the science faculty, but geography falls under humanities rules that need committee approval. There's no planning or STS doctoral programme.",
+  "sources": [
+   "https://www.uni-saarland.de/fakultaet/nt/forschung/promotion.html",
+   "https://www.uni-saarland.de/fileadmin/upload/fakultaet/nt/Promotion/Promotionsordnung_Fakultaet-NT_Neufassung_EN.pdf",
+   "https://www.uni-saarland.de/en/chair/kubiniok.html",
+   "https://www.uni-saarland.de/fileadmin/upload/verwaltung/uebersetzungen/english/promotion/promotionsordnung-phil-fakultaeten_en.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "universite-toulouse-capitole": {
+  "verdict": "local",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "TSE Doctoral Program in Economics (Environment and Natural Resources; Energy & Climate Center)",
+    "language": "English, according to search results (not confirmed on an official page)",
+    "url": "https://www.tse-fr.eu/doctoral-program?lang=en"
+   },
+   {
+    "name": "Doctoral School of Law and Political Science",
+    "language": "French",
+    "url": "https://www.ut-capitole.fr/home/incoming-students/study-at-ut-capitole/youre-not-an-exchange-student/doing-a-phd-at-ut-capitole"
+   }
+  ],
+  "summary": "Capitole covers law, economics and management, not geography or planning. Only the economics PhD, which includes energy and climate, appears to run in English.",
+  "sources": [
+   "https://www.ut-capitole.fr/home/incoming-students/study-at-ut-capitole/youre-not-an-exchange-student/doing-a-phd-at-ut-capitole"
+  ],
+  "confidence": "low"
+ },
+ "university-of-bari-aldo-moro": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Earth Processes and Management of Resources and Risks for a Resilient Society and Territory (Dept. of Earth and Geoenvironmental Sciences)",
+    "language": "Italian/English",
+    "url": "https://www.uniba.it/en/phd-courses/phd-in-earth-processes-and-management-of-resources-and-risks-for-a-resilient-society/course/phd"
+   },
+   {
+    "name": "PhD in Sustainable Land Management (Gestione sostenibile del territorio, with Politecnico di Bari, DISSPA)",
+    "language": "Italian (English unconfirmed)",
+    "url": "https://www.uniba.it/it/ricerca/dipartimenti/disspa/dottorato-di-ricerca/gestione-sostenibile-del-territorio/gestione-sostenibile-del-territorio_en"
+   }
+  ],
+  "summary": "The Earth processes and risks PhD is listed as Italian/English. Bari has no planning or STS doctorate, and the thesis-language rules are unconfirmed.",
+  "sources": [
+   "https://www.uniba.it/en/phd-courses/phd-in-earth-processes-and-management-of-resources-and-risks-for-a-resilient-society/course/phd"
+  ],
+  "confidence": "low"
+ },
+ "university-of-brescia": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Civil and Environmental Engineering, International Cooperation and Mathematics (DICACIM), curricula incl. Urban Planning and Mobility; Technologies and Processes for the Environment; International Development Co-operation",
+    "language": "English (Italian not required for admission)",
+    "url": "https://dicacim.unibs.it/"
+   }
+  ],
+  "summary": "The DICACIM PhD has urban planning, environmental and development-cooperation tracks. Admission runs in English and Italian isn't required. An English thesis needs an Italian abstract.",
+  "sources": [
+   "https://dicacim.unibs.it/",
+   "https://www.unibs.it/sites/default/files/2026-06/ANNEX%20A_CALL%2010%20ENG%2042%20def.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-catania": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Earth and Environmental Science",
+    "language": "Italian, English",
+    "url": "https://www.unict.it/sites/default/files/ds_altri_documenti/scheda_scienze_terra_e_ambiente_xl_ciclo_en_0.pdf"
+   },
+   {
+    "name": "PhD in Evaluation and Mitigation of Urban and Territorial Risks (DICAR), curriculum Planning and Design for Territory and Environment",
+    "language": "not stated (Italian likely)",
+    "url": "https://www.dicar.unict.it/en/node/4118"
+   }
+  ],
+  "summary": "Earth and Environmental Science is listed as Italian/English. The urban-risk planning PhD doesn't state a language, and thesis-language rules are unconfirmed.",
+  "sources": [
+   "https://www.unict.it/sites/default/files/ds_altri_documenti/scheda_scienze_terra_e_ambiente_xl_ciclo_en_0.pdf",
+   "https://www.dicar.unict.it/en/node/4118"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-coimbra": {
+  "verdict": "english",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Sustainable Energy Systems (Energy for Sustainability Initiative, with U. Porto and U. Lisboa)",
+    "language": "English/Portuguese",
+    "url": "https://apps.uc.pt/courses/EN/course/6101"
+   },
+   {
+    "name": "Energy for Sustainability Initiative (EfS) doctoral programme",
+    "language": "English",
+    "url": "https://www.uc.pt/en/efs/about/phd"
+   }
+  ],
+  "summary": "The Sustainable Energy Systems PhD is taught in English. The rules allow an English thesis with scientific council approval and a Portuguese summary.",
+  "sources": [
+   "https://apps.uc.pt/courses/EN/course/6101",
+   "https://www.uc.pt/site/assets/files/1865898/regulamento_n__945-2025_reg_academico_uc.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-fribourg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctorate in Geography (Faculty of Science and Medicine; human geography of nature, society and politics)",
+    "language": "English, French or German",
+    "url": "https://studies.unifr.ch/en/doctorat/sci/geography"
+   },
+   {
+    "name": "CUSO Doctoral Programme in Geography (Western Switzerland)",
+    "language": "French/English",
+    "url": "https://geographie.cuso.ch"
+   }
+  ],
+  "summary": "The science faculty lets doctoral theses be written in English. Geography, including nature-society and environmental justice work, takes English-speaking doctoral students.",
+  "sources": [
+   "https://studies.unifr.ch/en/doctorat/sci/geography",
+   "https://www.unifr.ch/scimed/en/assets/public/scimed/faculty/Regulation_PhD_241216_EN.pdf"
+  ],
+  "confidence": "high"
+ },
+ "university-of-graz": {
+  "verdict": "english",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Natural Sciences, Faculty of Environmental, Regional and Educational Sciences: Doctoral School of Environmental Systems Sciences",
+    "language": "German, English",
+    "url": "https://www.uni-graz.at/en/studies/doctoral-programmes/doctoral-programme-in-natural-sciences-at-the-faculty-of-environmental-regional-and-educational-sciences/"
+   },
+   {
+    "name": "Doctoral School of Geography and Regional Sciences (Spatial Research)",
+    "language": "German, English",
+    "url": "https://urbi.uni-graz.at/en/study-service/doctoral-studies/"
+   },
+   {
+    "name": "Interdisciplinary Doctorate (PhD) at the URBI Faculty",
+    "language": "German, English",
+    "url": "https://uni-graz.at/en/study/doctoral-programmes/interdisciplinary-doctorate-at-the-faculty-of-environmental-regional-and-educational-sciences"
+   }
+  ],
+  "summary": "Environmental systems and geography doctorates admit with English alone and offer some courses in English. I couldn't confirm the thesis-language rule.",
+  "sources": [
+   "https://www.uni-graz.at/en/studies/doctoral-programmes/doctoral-programme-in-natural-sciences-at-the-faculty-of-environmental-regional-and-educational-sciences/",
+   "https://urbi.uni-graz.at/en/study-service/doctoral-studies/",
+   "https://static.uni-graz.at/fileadmin/studium/Englische_Curricula/Curriculum_ENG_IntDocURBI_DOC.pdf",
+   "https://static.uni-graz.at/fileadmin/_files/_administrative_sites/_doctoral-academy/Dokumente/Doktoratsstudien_Dokumente/URBI_NAWI_Curriculum_2023.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-regensburg": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Geography (doctorate in the Faculty of Philosophy, Art, History and Social Sciences, PKGG)",
+    "language": "German or English (thesis and oral exam)",
+    "url": "https://www.uni-regensburg.de/philosophie-kunst-geschichte-gesellschaft/fakultaet/informationen/service-formulare"
+   },
+   {
+    "name": "Individual doctorate, any faculty (under the university framework doctoral regulations)",
+    "language": "German or English",
+    "url": "https://www.uni-regensburg.de/international/welcome-center/informationen-zur-promotion/interesse-an-einer-promotion"
+   }
+  ],
+  "summary": "University rules let any doctoral thesis and oral exam be in German or English. Geography is the closest fit, and you agree the language with your supervisor.",
+  "sources": [
+   "https://www.uni-regensburg.de/fileadmin/user_upload/bilderkatalog/ordnungen-satzungen-richtlinien/studium/pruefungsordnungen/Promotion/Rahmenpromotion/0724_AE2RahmenPromO_voll.pdf",
+   "https://www.uni-regensburg.de/international/welcome-center/informationen-zur-promotion/interesse-an-einer-promotion",
+   "https://www.uni-regensburg.de/philosophie-kunst-geschichte-gesellschaft/fakultaet/informationen/service-formulare"
+  ],
+  "confidence": "high"
+ },
+ "university-of-rennes": {
+  "verdict": "unconfirmed",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Doctoral School EGAAL (Ecology, Geosciences, Agronomy, Food), co-accredited with Université de Rennes",
+    "language": "French (English use not stated)",
+    "url": "https://ed-egaal.doctorat-bretagne.fr/fr"
+   }
+  ],
+  "summary": "I couldn't find a Rennes rule on English theses. French law usually allows them as an exception if you add a long French summary.",
+  "sources": [
+   "https://ed-egaal.doctorat-bretagne.fr/fr"
+  ],
+  "confidence": "low"
+ },
+ "university-of-warsaw": {
+  "verdict": "english",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral School of Social Sciences – Social and Economic Geography and Spatial Management",
+    "language": "English or Polish",
+    "url": "https://sdns.uw.edu.pl/?p=7151"
+   }
+  ],
+  "summary": "The social sciences doctoral school teaches in English or Polish and covers geography and spatial management. Thesis language likely depends on the supervisor.",
+  "sources": [
+   "https://sdns.uw.edu.pl/?p=7151",
+   "https://monitor.uw.edu.pl/Lists/Uchway/Attachments/6790/EN.M.2023.409.U.363.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "vilnius-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Ecology and Environmental Sciences (doctoral field)",
+    "language": "Lithuanian or English",
+    "url": "https://www.vu.lt/en/admissions/doctoral-studies"
+   },
+   {
+    "name": "Physical Geography (doctoral field)",
+    "language": "Lithuanian or English",
+    "url": "https://www.vu.lt/en/admissions/doctoral-studies"
+   },
+   {
+    "name": "Sociology (doctoral field; includes theoretical and applied/human geography courses)",
+    "language": "Lithuanian or English",
+    "url": "https://www.vu.lt/en/admissions/doctoral-studies"
+   }
+  ],
+  "summary": "Vilnius says every doctoral topic can be done in Lithuanian or English, including ecology/environmental sciences, physical geography and sociology.",
+  "sources": [
+   "https://www.vu.lt/en/admissions/doctoral-studies"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-trieste": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Civil-Environmental Engineering and Architecture (with University of Udine)",
+    "language": "English and Italian",
+    "url": "https://phd.units.it/civil-engineering-achitecture"
+   },
+   {
+    "name": "PhD in Circular Economy",
+    "language": "English",
+    "url": "https://phd.units.it/circular-economy"
+   },
+   {
+    "name": "PhD in Earth Science, Fluid-Dynamics and Mathematics",
+    "language": "English",
+    "url": "https://phd.units.it/earth-science"
+   }
+  ],
+  "summary": "Trieste runs several PhDs in English, including Circular Economy and Civil-Environmental Engineering and Architecture, which covers sustainable cities and territories.",
+  "sources": [
+   "https://portale.units.it/en/research/phd/programmes",
+   "https://phd.units.it/civil-engineering-achitecture",
+   "https://phd.units.it/circular-economy"
+  ],
+  "confidence": "high"
+ },
+ "polytechnic-university-of-catalonia": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Doctoral Programme in Sustainability (IS.UPC)",
+    "language": "English widely used; thesis in Catalan, Spanish or English",
+    "url": "https://doctorat.upc.edu/en/programmes/sustainability"
+   },
+   {
+    "name": "Doctoral Programme in Sustainability (Institute for Sustainability Science and Technology page)",
+    "language": "English/Catalan/Spanish",
+    "url": "https://is.upc.edu/en/teaching/phd-sustainability"
+   }
+  ],
+  "summary": "UPC rules let any thesis be written and defended in English. Its Sustainability PhD covers energy, urban resilience and community participation.",
+  "sources": [
+   "https://doctorat.upc.edu/en/school/legislation-and-regulations/upc-doctoral-academic-regulation.pdf",
+   "https://doctorat.upc.edu/en/programmes/sustainability",
+   "https://is.upc.edu/en/teaching/phd-sustainability"
+  ],
+  "confidence": "high"
+ },
+ "ca-foscari-university-of-venice": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "PhD in Science and Management of Climate Change (with CMCC)",
+    "language": "English",
+    "url": "https://www.unive.it/web/en/166/programme"
+   },
+   {
+    "name": "PhD in Environmental Sciences (DAIS)",
+    "language": "English",
+    "url": "https://unive.it/web/en/189/home"
+   }
+  ],
+  "summary": "Two English-taught PhDs fit her well, climate change science/policy and environmental sciences, and university rules allow the thesis in English.",
+  "sources": [
+   "https://www.unive.it/web/en/166/programme",
+   "https://www.cmcc.it/education-programs/graduate-programs/phd-programme-in-science-and-management-of-climate-change",
+   "https://unive.it/web/en/189/home",
+   "https://www.unive.it/web/fileadmin/user_upload/ateneo/norme-regolamenti/didattica-ricerca-terzamissione/ricerca-terzamissione/RegolamentoDottorati.pdf"
+  ],
+  "confidence": "high"
+ },
+ "campus-bio-medico-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "PhD in Sustainable Development: Environment, Food and Health (curriculum: Engineering for sustainable development and environmental protection)",
+    "language": "Not stated (English knowledge required; thesis Italian or English)",
+    "url": "https://www.unicampus.it/en/masters-phd/cycle-41-PhD-in-sustainable-development--environment--food-and-health/"
+   }
+  ],
+  "summary": "The thesis may be in English and one sustainability engineering PhD exists, but course language is unstated and planning/STS fields are absent.",
+  "sources": [
+   "https://www.unicampus.it/en/masters-phd/cycle-41-PhD-in-sustainable-development--environment--food-and-health/",
+   "https://www.unicampus.it/2.0/wp-content/uploads/2025/10/RD-485-Bando-Dottorati_XLI_2025_2026_Inglese.pdf"
+  ],
+  "confidence": "medium"
+ },
+ "imt-atlantique": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral school SPIN (ED 648, Sciences for Engineering and Digital)",
+    "language": "English or French",
+    "url": "https://doctorat.campusfrance.org/en/ED648"
+   },
+   {
+    "name": "Energy and Environmental Systems department (DSEE) / energy transition research",
+    "language": "English and French",
+    "url": "https://www.imt-atlantique.fr/en/research-innovation/phd"
+   }
+  ],
+  "summary": "Its engineering doctoral school accepts English theses and offers English courses with no French required; energy-transition topics exist, social science fewer.",
+  "sources": [
+   "https://doctorat.campusfrance.org/en/ED648",
+   "https://www.imt-atlantique.fr/en/research-innovation/phd"
+  ],
+  "confidence": "medium"
+ },
+ "tu-dortmund-university": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "Department (Faculty) of Spatial Planning doctorate (Dr.-Ing. / Dr. rer. pol.)",
+    "language": "German or English",
+    "url": "https://raumplanung.tu-dortmund.de/en/department/committees/phd-committee/phd-procedure/"
+   }
+  ],
+  "summary": "The Spatial Planning department lets you do the whole PhD in German or English; you must find a supervisor first.",
+  "sources": [
+   "https://raumplanung.tu-dortmund.de/storages/raumplanung/r/Downloads/Promotionsausschuss/210629_FAQ_PromA_EN.pdf",
+   "https://raumplanung.tu-dortmund.de/en/department/committees/phd-committee/phd-procedure/"
+  ],
+  "confidence": "high"
+ },
+ "university-of-eastern-finland": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral Programme of the Faculty of Social Sciences and Business Studies (Environmental Policy, Human Geography)",
+    "language": "English or Finnish",
+    "url": "https://www.uef.fi/en/degree-programme/doctoral-programme-of-the-faculty-of-social-sciences-and-business-studies"
+   },
+   {
+    "name": "Doctoral Programme in Science, Forestry and Technology (LUMETO), Environmental Science",
+    "language": "English or Finnish",
+    "url": "https://www.uef.fi/en/degree-programme/doctoral-programme-in-science-forestry-and-technology"
+   }
+  ],
+  "summary": "Environmental Policy, Human Geography and Environmental Science doctoral programmes run in English or Finnish, and English dissertations are standard.",
+  "sources": [
+   "https://www.uef.fi/en/degree-programme/doctoral-programme-of-the-faculty-of-social-sciences-and-business-studies",
+   "https://www.uef.fi/en/degree-programme/doctoral-programme-in-science-forestry-and-technology"
+  ],
+  "confidence": "high"
+ },
+ "university-of-vaasa": {
+  "verdict": "english",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral studies in Technical Sciences (Energy Engineering)",
+    "language": "English or Finnish",
+    "url": "https://www.uwasa.fi/en/education/doctoral-education/technical-sciences"
+   },
+   {
+    "name": "Doctoral studies in Administrative Sciences (incl. regional studies)",
+    "language": "English or Finnish",
+    "url": "https://www.uwasa.fi/en/education/doctoral-education/admissions-doctoral-studies"
+   }
+  ],
+  "summary": "Doctoral courses are in English or Finnish, English is required of all applicants, and energy-transition and regional-studies dissertations appear in English.",
+  "sources": [
+   "https://uwasa.fi/en/education/doctoral-education/doctoral-studies",
+   "https://www.uwasa.fi/en/education/doctoral-education/admissions-doctoral-studies",
+   "https://www.uwasa.fi/en/education/doctoral-education/technical-sciences",
+   "https://www.eurekalert.org/news-releases/1152625"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-verona": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "PhD in Economics and Finance",
+    "language": "English",
+    "url": "https://www.univr.it/en/phds"
+   },
+   {
+    "name": "PhD in Molecular, Industrial and Environmental Biotechnologies",
+    "language": "Italian, English",
+    "url": "https://www.univr.it/en/phds"
+   },
+   {
+    "name": "PhD in Human Sciences",
+    "language": "English, Italian",
+    "url": "https://www.univr.it/en/phds"
+   }
+  ],
+  "summary": "Many Verona PhDs run in English and theses may be in English, but none focuses on planning, geography or environmental engineering.",
+  "sources": [
+   "https://www.univr.it/en/phds"
+  ],
+  "confidence": "medium"
+ },
+ "wroclaw-medical-university": {
+  "verdict": "depends",
+  "thesisInEnglish": "unknown",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Doctoral School (Health Sciences discipline)",
+    "language": "Polish, English",
+    "url": "https://en.umw.edu.pl/doctoral-school/"
+   }
+  ],
+  "summary": "The doctoral school offers English supervision and coursework, but only in medical, pharmaceutical and health sciences, not her fields.",
+  "sources": [
+   "https://en.umw.edu.pl/doctoral-school/"
+  ],
+  "confidence": "low"
+ },
+ "universite-cote-d-azur": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "ED 86 Société, Humanités, Arts et Lettres (Geography; Urbanism and Spatial Planning)",
+    "language": "French, English",
+    "url": "https://doctorat.campusfrance.org/en/ED86"
+   },
+   {
+    "name": "ESPACE lab (UMR 7300) geography, environment and planning",
+    "language": "French",
+    "url": "https://univ-cotedazur.fr/laboratoires/laboratoire-etude-des-structures-des-processus-dadaptation-et-des-changements-de-lespace-espace-1"
+   }
+  ],
+  "summary": "The geography and planning doctoral school allows an English thesis and offers some English courses, but asks for B2 French.",
+  "sources": [
+   "https://doctorat.campusfrance.org/en/ED86"
+  ],
+  "confidence": "medium"
+ },
+ "nantes-universite": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "partly",
+  "programs": [
+   {
+    "name": "ED 604 Sociétés, Temps, Territoires (Geography and Planning)",
+    "language": "French, English",
+    "url": "https://doctorat.campusfrance.org/en/ED604"
+   },
+   {
+    "name": "LETG lab (UMR 6554), geography",
+    "language": "French",
+    "url": "https://doctorat.campusfrance.org/en/ED604"
+   }
+  ],
+  "summary": "The geography and planning doctoral school allows an English thesis and has some English courses, but asks for B2 French.",
+  "sources": [
+   "https://doctorat.campusfrance.org/en/ED604"
+  ],
+  "confidence": "medium"
+ },
+ "hannover-medical-school": {
+  "verdict": "depends",
+  "thesisInEnglish": "yes",
+  "coursesInEnglish": "yes",
+  "programs": [
+   {
+    "name": "Hannover Biomedical Research School (HBRS) PhD programmes",
+    "language": "English",
+    "url": "https://www.mhh.de/en/hbrs/hbrs"
+   },
+   {
+    "name": "PhD Epidemiology (HBRS)",
+    "language": "English",
+    "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/5249"
+   }
+  ],
+  "summary": "Its PhD programmes are taught in English, but they are biomedical (epidemiology at most), not environment, planning or energy.",
+  "sources": [
+   "https://www.mhh.de/en/hbrs/hbrs",
+   "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/5249"
+  ],
+  "confidence": "medium"
+ },
+ "university-of-ljubljana": {
+  "verdict": "depends",
+  "thesisInEnglish": "depends",
+  "coursesInEnglish": "unknown",
+  "programs": [
+   {
+    "name": "Interdisciplinary Doctoral Programme in Environmental Protection",
+    "language": "Slovenian (English thesis with Senate approval)",
+    "url": "https://www.uni-lj.si/en/programmes/environmental-protection"
+   },
+   {
+    "name": "Faculty of Social Sciences doctoral programmes",
+    "language": "Slovenian, English thesis possible",
+    "url": "https://www.fdv.uni-lj.si/en/study/study-at-the-FDV/doctoral-programmes/instructions-regulations-and-forms/q-a"
+   }
+  ],
+  "summary": "Theses are normally in Slovene; as a foreigner she can ask the Senate to write in English, plus Slovene summaries.",
+  "sources": [
+   "https://www.fdv.uni-lj.si/en/study/study-at-the-FDV/doctoral-programmes/instructions-regulations-and-forms/q-a",
+   "https://www.uni-lj.si/en/programmes/environmental-protection"
+  ],
+  "confidence": "medium"
+ }
+}

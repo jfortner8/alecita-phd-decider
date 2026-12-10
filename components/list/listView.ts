@@ -167,7 +167,7 @@ export type View = {
   basis: "" | Basis;
   control: "" | "public" | "private";
   setting: "" | "urban" | "suburban" | "town" | "rural";
-  /** Only schools that teach in English or Spanish. */
+  /** Only schools where her PhD could be in English or Spanish. */
   englishOrSpanish: boolean;
 };
 
@@ -186,12 +186,20 @@ export const BASIS_OPTIONS = Object.entries(BASIS_INFO).map(([key, v]) => ({ key
 
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
+/** Taught in English or Spanish, or her PhD could be in English there (in some departments at least). */
+function phdInEnglishOrSpanish(u: University) {
+  const f = u.facts;
+  if (!f) return true;
+  if (f.languages.every((l) => l === "English" || l === "Spanish")) return true;
+  return f.phdLanguage?.verdict === "english" || f.phdLanguage?.verdict === "depends";
+}
+
 export function matches(u: University, v: View) {
   if (v.country && u.countryIso3 !== v.country) return false;
   if (v.basis && COUNTRY_BY_ISO3[u.countryIso3]?.basis !== v.basis) return false;
   if (v.control && u.facts?.control !== v.control) return false;
   if (v.setting && u.facts?.setting?.kind !== v.setting) return false;
-  if (v.englishOrSpanish && !u.facts?.languages.every((l) => l === "English" || l === "Spanish")) return false;
+  if (v.englishOrSpanish && !phdInEnglishOrSpanish(u)) return false;
   if (v.search.trim()) {
     const q = fold(v.search.trim());
     const hay = fold(`${u.name} ${u.city} ${COUNTRY_BY_ISO3[u.countryIso3]?.name ?? ""}`);

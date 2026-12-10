@@ -35,6 +35,101 @@ export function languageFlag(f: UniversityFacts | null) {
   return f.languages.join(" & ");
 }
 
+type Tone = "ok" | "mixed" | "warn";
+const TONE: Record<Tone, string> = {
+  ok: "bg-[var(--basis-visa)]/15",
+  mixed: "bg-[var(--star)]/15",
+  warn: "bg-red-500/15",
+};
+
+/**
+ * The short language note for a school taught mainly in something other than
+ * English or Spanish: what its own doctoral pages say about doing her PhD in English.
+ */
+export function languageNote(f: UniversityFacts | null): { text: string; tone: Tone } | null {
+  const lang = languageFlag(f);
+  if (!f || !lang) return null;
+  switch (f.phdLanguage?.verdict) {
+    case "english":
+      return { text: `PhD in English · courses mainly in ${lang}`, tone: "ok" };
+    case "depends":
+      return { text: `PhD in English in some departments · courses mainly in ${lang}`, tone: "mixed" };
+    case "local":
+      return { text: `PhD mainly in ${lang}`, tone: "warn" };
+    default:
+      return { text: `Courses mainly in ${lang} · PhD language unconfirmed`, tone: "mixed" };
+  }
+}
+
+/** The language note as a small chip, for the map's hover and the list rows. */
+export function LanguageBadge({ facts, className = "" }: { facts: UniversityFacts | null; className?: string }) {
+  const note = languageNote(facts);
+  if (!note) return null;
+  return (
+    <div className={`rounded px-1.5 py-0.5 text-xs font-medium ${TONE[note.tone]} ${className}`}>{note.text}</div>
+  );
+}
+
+const YES = { yes: "Yes", no: "No", depends: "Depends on the department", partly: "Partly", unknown: "Not stated" } as const;
+
+/** The full language finding: verdict, summary, programs and sources. */
+function LanguageBox({ facts }: { facts: UniversityFacts }) {
+  const note = languageNote(facts);
+  const p = facts.phdLanguage;
+  if (!note) return null;
+  return (
+    <div className={`space-y-2 rounded-lg px-3 py-2.5 ${TONE[note.tone]}`}>
+      <div className="font-medium">{note.text}</div>
+      {p && p.verdict !== "unconfirmed" ? (
+        <>
+          <p>{p.summary}</p>
+          <dl className="space-y-0.5 text-xs">
+            <div className="flex gap-2">
+              <dt className="w-32 shrink-0 text-muted">Thesis in English</dt>
+              <dd>{YES[p.thesisInEnglish]}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-32 shrink-0 text-muted">Courses in English</dt>
+              <dd>{YES[p.coursesInEnglish]}</dd>
+            </div>
+          </dl>
+          {p.programs.length > 0 && (
+            <ul className="space-y-0.5 text-xs">
+              {p.programs.map((g) => (
+                <li key={g.url + g.name}>
+                  <a href={g.url} target="_blank" rel="noreferrer" className="text-[var(--basis-eu)] underline-offset-2 hover:underline">
+                    {g.name}
+                  </a>
+                  <span className="text-muted"> · {g.language}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {p.sources.length > 0 && (
+            <p className="text-[11px] text-muted">
+              Sources:{" "}
+              {p.sources.map((u, i) => (
+                <span key={u}>
+                  {i > 0 && ", "}
+                  <a href={u} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+                    {host(u)}
+                  </a>
+                </span>
+              ))}
+              {p.confidence !== "high" && ` · ${p.confidence} confidence`}
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="text-xs text-muted">
+          {p?.summary ?? "Not checked yet."}
+          {facts.englishPhdCommon && " English-taught PhDs are common in this country."}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function host(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -116,19 +211,11 @@ function YearBar({ warm, cold }: { warm: number; cold: number }) {
 
 /** Website, school, place, water, weather and language, for the map's school window and the list. */
 export function SchoolFacts({ website, facts }: { website: string | null; facts: UniversityFacts | null }) {
-  const lang = languageFlag(facts);
   const c = facts?.climate;
   const school = website || facts?.control || facts?.students;
   return (
     <div className="space-y-4 text-sm">
-      {lang && (
-        <div className="rounded-lg bg-[var(--star)]/15 px-3 py-2">
-          <span className="font-medium">Courses mainly in {lang}</span>
-          {facts?.englishPhdCommon && (
-            <span className="text-muted"> · English-taught PhDs are common in this country</span>
-          )}
-        </div>
-      )}
+      {facts && <LanguageBox facts={facts} />}
       {school && (
         <Section title="School">
           <dl className="space-y-1 tabular-nums">

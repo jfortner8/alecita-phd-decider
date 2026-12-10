@@ -6,7 +6,7 @@ import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universiti
 import type { MapCountry, MapData, MapInset, MapPin, MapState } from "@/lib/geo";
 import { STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
 import { useChoices } from "@/components/choices/store";
-import { briefLines, languageFlag } from "@/components/choices/SchoolFacts";
+import { LanguageBadge, briefLines } from "@/components/choices/SchoolFacts";
 import { SchoolModal } from "./SchoolModal";
 import { BASIS_COLOR } from "./basis";
 import { clusterPins, fitSpread, type Area, type PinGroup } from "./clusters";
@@ -807,11 +807,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                   {formatRank(hoveredPin.rankings[s.key])}
                 </div>
               ))}
-              {languageFlag(hoveredPin.facts) && (
-                <div className="mt-1.5 rounded bg-[var(--star)]/15 px-1.5 py-0.5 text-xs font-medium">
-                  Courses mainly in {languageFlag(hoveredPin.facts)}
-                </div>
-              )}
+              <LanguageBadge facts={hoveredPin.facts} className="mt-1.5" />
               <div className="mt-1.5 space-y-0.5 text-xs tabular-nums">
                 {briefLines(hoveredPin.facts).map((l) => (
                   <div key={l}>{l}</div>
