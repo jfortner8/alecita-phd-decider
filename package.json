@@ -10,6 +10,7 @@
     "data:admin1": "node scripts/build-admin1.mjs",
     "data:rankings": "node --no-warnings scripts/universities/fetch-rankings.mjs",
     "data:universities": "node --no-warnings scripts/universities/match.mjs && node --no-warnings scripts/universities/enrich.mjs && node --no-warnings scripts/universities/logos.mjs",
+    "data:facts": "node --no-warnings --max-old-space-size=8000 scripts/universities/facts-water.mjs && node --no-warnings scripts/universities/facts-climate.mjs && node --no-warnings scripts/universities/facts-setting.mjs && node --no-warnings scripts/universities/facts-wikidata.mjs && node --no-warnings scripts/universities/facts.mjs",
     "db:migrate": "node scripts/db-migrate.mjs"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "@types/topojson-simplify": "^3.0.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "geotiff": "^3.0.5",
     "tailwindcss": "4.3.3",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",

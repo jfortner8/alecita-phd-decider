@@ -14,7 +14,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import worldTopo from "world-atlas/countries-50m.json";
 import admin1Topo from "@/data/admin1.json";
 import { BASIS_INFO, COUNTRIES, type Basis, type Region } from "@/data/countries";
-import { UNIVERSITIES, type Rankings } from "@/data/universities";
+import { UNIVERSITIES, type Rankings, type UniversityFacts } from "@/data/universities";
 import {
   classifyPart,
   EXTRA_FEATURES,
@@ -84,6 +84,8 @@ export type MapPin = {
   logo: string;
   rankings: Rankings;
   bestRank: number;
+  website: string | null;
+  facts: UniversityFacts | null;
   countryIso3: string;
   stateId: string | null;
   /** Overview coordinates: transformed with the zoom. */
@@ -424,6 +426,8 @@ export function getMapData(): MapData {
       logo: u.logo,
       rankings: u.rankings,
       bestRank: u.bestRank,
+      website: u.website,
+      facts: u.facts,
       countryIso3: u.countryIso3,
       stateId,
       x: xy[0],
