@@ -43,7 +43,6 @@ export function host(url: string) {
   }
 }
 
-/** One-line summaries for the map's hover tooltip. */
 /** "Public · 29,677 students". */
 export function schoolLine(f: UniversityFacts | null) {
   if (!f) return null;
@@ -53,22 +52,16 @@ export function schoolLine(f: UniversityFacts | null) {
   return parts.length ? parts.join(" · ") : null;
 }
 
-export function factLines(f: UniversityFacts | null) {
+/** The map's hover summary: "Public · 29,677 students", "Urban · Atlanta metro". */
+export function briefLines(f: UniversityFacts | null) {
   if (!f) return [];
   const lines: string[] = [];
   const school = schoolLine(f);
   if (school) lines.push(school);
-  if (f.setting) lines.push(settingLabel(f.setting));
-  lines.push(
-    `Coast ${km(f.coastKm)}${f.lake ? ` · ${lakeName(f.lake)} ${km(f.lake.km)}` : ""}`,
-  );
-  const c = f.climate;
-  if (c) {
-    lines.push(
-      `${c.warmDays} warm · ${c.coldDays} cold days · lows ${c.coldMonthLow}° · highs ${c.hotMonthHigh}°C${
-        c.rainMm ? ` · ${c.rainMm.toLocaleString("en")} mm rain` : ""
-      }`,
-    );
+  const s = f.setting;
+  if (s) {
+    const head = s.kind === "town" && s.townPop ? `Town of ${formatPop(s.townPop)}` : KIND[s.kind];
+    lines.push(s.metro?.km === 0 ? `${head} · ${s.metro.name} metro` : head);
   }
   return lines;
 }
@@ -76,82 +69,129 @@ export function factLines(f: UniversityFacts | null) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <dt className="w-24 shrink-0 text-muted">{label}</dt>
+      <dt className="w-28 shrink-0 text-muted">{label}</dt>
       <dd className="min-w-0 flex-1">{children}</dd>
     </div>
   );
 }
 
-/** Website, setting, water, climate and language, for the map card and the list. */
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h3 className="mb-1.5 text-[11px] font-semibold tracking-wide text-muted uppercase">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+const WARM = "#e8793a";
+const COLD = "#5b8fd6";
+
+/** A year as one bar: warm days, days in between, cold days. */
+function YearBar({ warm, cold }: { warm: number; cold: number }) {
+  // A day can be both (hot afternoon, near-freezing night) in a few dry places.
+  const total = Math.max(365, warm + cold);
+  const mild = total - warm - cold;
+  const pct = (n: number) => `${(n / total) * 100}%`;
+  return (
+    <div className="mb-2">
+      <div className="flex h-2.5 overflow-hidden rounded-full bg-[var(--line)]" aria-hidden>
+        <div style={{ width: pct(warm), background: WARM }} />
+        <div style={{ width: pct(mild) }} />
+        <div style={{ width: pct(cold), background: COLD }} />
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 tabular-nums">
+        <span className="flex items-center gap-1.5">
+          <span className="size-2 rounded-full" style={{ background: WARM }} />
+          {warm} warm days <span className="text-muted">(high 25°C+)</span>
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="size-2 rounded-full" style={{ background: COLD }} />
+          {cold} cold days <span className="text-muted">(low under 5°C)</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Website, school, place, water, weather and language, for the map's school window and the list. */
 export function SchoolFacts({ website, facts }: { website: string | null; facts: UniversityFacts | null }) {
   const lang = languageFlag(facts);
   const c = facts?.climate;
+  const school = website || facts?.control || facts?.students;
   return (
-    <div className="space-y-2 text-xs">
+    <div className="space-y-4 text-sm">
       {lang && (
-        <div className="rounded-lg bg-[var(--star)]/15 px-2.5 py-1.5">
+        <div className="rounded-lg bg-[var(--star)]/15 px-3 py-2">
           <span className="font-medium">Courses mainly in {lang}</span>
           {facts?.englishPhdCommon && (
             <span className="text-muted"> · English-taught PhDs are common in this country</span>
           )}
         </div>
       )}
-      <dl className="space-y-1 tabular-nums">
-        {website && (
-          <Row label="Website">
-            <a
-              href={website}
-              target="_blank"
-              rel="noreferrer"
-              className="break-all text-[var(--basis-eu)] underline-offset-2 hover:underline"
-            >
-              {host(website)}
-            </a>
-          </Row>
-        )}
-        {facts?.control && <Row label="Type">{facts.control === "public" ? "Public" : "Private"}</Row>}
-        {facts?.students && (
-          <Row label="Students">
-            {facts.students.toLocaleString("en")}
-            {facts.studentsYear && <span className="text-muted"> ({facts.studentsYear})</span>}
-          </Row>
-        )}
-        {facts?.setting && <Row label="Setting">{settingLabel(facts.setting)}</Row>}
-        {facts && <Row label="Coast">{km(facts.coastKm)}</Row>}
-        {facts && (
-          <Row label="Nearest lake">
-            {facts.lake ? (
-              <>
-                {lakeName(facts.lake)}, {km(facts.lake.km)}
-                {facts.lake.name && <span className="text-muted"> · {facts.lake.areaKm2.toLocaleString("en")} km²</span>}
-              </>
-            ) : (
-              <span className="text-muted">none within 250 km</span>
+      {school && (
+        <Section title="School">
+          <dl className="space-y-1 tabular-nums">
+            {website && (
+              <Row label="Website">
+                <a
+                  href={website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="break-all text-[var(--basis-eu)] underline-offset-2 hover:underline"
+                >
+                  {host(website)}
+                </a>
+              </Row>
             )}
-          </Row>
-        )}
-        {c && (
-          <>
-            <Row label="Warm days">{c.warmDays} a year <span className="text-muted">(high 25°C+)</span></Row>
-            <Row label="Cold days">{c.coldDays} a year <span className="text-muted">(low under 5°C)</span></Row>
-            <Row label="Hottest month">avg high {c.hotMonthHigh}°C</Row>
-            <Row label="Coldest month">
-              avg low {c.coldMonthLow}°C
-              {c.coldestNight !== null && <span className="text-muted"> · coldest night ~{c.coldestNight}°C</span>}
+            {facts?.control && <Row label="Type">{facts.control === "public" ? "Public" : "Private"}</Row>}
+            {facts?.students && (
+              <Row label="Students">
+                {facts.students.toLocaleString("en")}
+                {facts.studentsYear && <span className="text-muted"> ({facts.studentsYear})</span>}
+              </Row>
+            )}
+          </dl>
+        </Section>
+      )}
+      {facts && (
+        <Section title="Place">
+          <dl className="space-y-1 tabular-nums">
+            {facts.setting && <Row label="Setting">{settingLabel(facts.setting)}</Row>}
+            <Row label="Coast">{km(facts.coastKm)}</Row>
+            <Row label="Nearest lake">
+              {facts.lake ? (
+                <>
+                  {lakeName(facts.lake)}, {km(facts.lake.km)}
+                  {facts.lake.name && (
+                    <span className="text-muted"> · {facts.lake.areaKm2.toLocaleString("en")} km²</span>
+                  )}
+                </>
+              ) : (
+                <span className="text-muted">none within 250 km</span>
+              )}
             </Row>
+          </dl>
+        </Section>
+      )}
+      {c && (
+        <Section title="Weather">
+          <YearBar warm={c.warmDays} cold={c.coldDays} />
+          <dl className="space-y-1 tabular-nums">
+            <Row label="Hottest month">avg high {c.hotMonthHigh}°C</Row>
+            <Row label="Coldest month">avg low {c.coldMonthLow}°C</Row>
+            {c.coldestNight !== null && <Row label="Coldest night">about {c.coldestNight}°C in a typical year</Row>}
             {c.rainMm !== null && (
               <Row label="Rain">
                 {c.rainMm.toLocaleString("en")} mm a year
                 {c.rainyDays !== null && <span className="text-muted"> · {c.rainyDays} rainy days</span>}
               </Row>
             )}
-          </>
-        )}
-      </dl>
-      {c && (
-        <p className="text-[11px] text-muted">
-          Weather: {c.station} station, {km(c.stationKm)} away
-        </p>
+          </dl>
+          <p className="mt-1.5 text-xs text-muted">
+            Temperatures from the {c.station} station, {km(c.stationKm)} away
+          </p>
+        </Section>
       )}
     </div>
   );

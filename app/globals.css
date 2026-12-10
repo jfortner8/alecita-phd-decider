@@ -75,6 +75,26 @@ body {
   pointer-events: none;
 }
 
+/* ---------- School window ---------- */
+
+.school-modal-backdrop {
+  animation: modal-fade 200ms ease both;
+}
+.school-modal-panel {
+  animation: modal-rise 260ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
 /* Touch screens have no hover, so tooltips would only stick after a tap. */
 @media (hover: none) {
   .hover-tip {
@@ -339,6 +359,8 @@ svg[data-panning] .country {
     transition: none;
   }
   .hover-pop,
+  .school-modal-backdrop,
+  .school-modal-panel,
   .inset,
   .pin-body,
   .cluster-body {

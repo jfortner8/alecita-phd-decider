@@ -4,9 +4,10 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { BASIS_INFO, type Basis } from "@/data/countries";
 import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universities";
 import type { MapCountry, MapData, MapInset, MapPin, MapState } from "@/lib/geo";
-import { FavoriteButton, Notes, RuleOut, STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
+import { STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
 import { useChoices } from "@/components/choices/store";
-import { SchoolFacts, factLines, host, languageFlag } from "@/components/choices/SchoolFacts";
+import { briefLines, languageFlag } from "@/components/choices/SchoolFacts";
+import { SchoolModal } from "./SchoolModal";
 import { BASIS_COLOR } from "./basis";
 import { clusterPins, fitSpread, type Area, type PinGroup } from "./clusters";
 
@@ -42,8 +43,6 @@ const DRAG_THRESHOLD = 5;
  */
 const UI_MIN_PX = 0.55;
 const UI_MAX = 3;
-/** Below this map width (px) the school card becomes a sheet along the bottom. */
-const NARROW_PX = 640;
 
 // Map pin: a circular head holding the logo, tapering to a point at (0, 0).
 const PIN_HEAD_R = 22;
@@ -125,8 +124,8 @@ export default function WorldMap({ data }: { data: MapData }) {
   /** The cluster fanned out, as `${viewKey}|${groupKey}` so a view change closes it. */
   const [spread, setSpread] = useState<string | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
-  /** A school's card, opened by clicking its pin (holds favorite / rule out / notes). */
-  const [card, setCard] = useState<{ pin: MapPin; x: number; y: number; w: number; h: number } | null>(null);
+  /** A school's window, opened by clicking its pin (all details, favorite / rule out / notes). */
+  const [card, setCard] = useState<{ pin: MapPin } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   /** Visible map area (view units) when a cluster was opened; its pins stay inside. */
@@ -197,7 +196,6 @@ export default function WorldMap({ data }: { data: MapData }) {
   const oy = screen ? (screen.h / kS - VIEW_H) / 2 : 0;
   /** Pin / cluster size multiplier (1 on desktop, larger on phones). */
   const u = screen ? Math.min(UI_MAX, Math.max(1, UI_MIN_PX / kS)) : 1;
-  const narrow = screen !== null && screen.w < NARROW_PX;
 
   /**
    * On a tall screen (a phone held upright) the 1600×900 view only fills a
@@ -465,10 +463,8 @@ export default function WorldMap({ data }: { data: MapData }) {
         style={{ animationDelay: `${delayMs}ms` }}
         onClick={(e) => {
           e.stopPropagation();
-          const r = wrapRef.current?.getBoundingClientRect();
-          if (!r) return;
           clearHover();
-          setCard({ pin: p, x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height });
+          setCard({ pin: p });
         }}
         onMouseEnter={(e) => {
           setHoveredPin(p);
@@ -817,12 +813,11 @@ export default function WorldMap({ data }: { data: MapData }) {
                 </div>
               )}
               <div className="mt-1.5 space-y-0.5 text-xs tabular-nums">
-                {factLines(hoveredPin.facts).map((l) => (
+                {briefLines(hoveredPin.facts).map((l) => (
                   <div key={l}>{l}</div>
                 ))}
-                {hoveredPin.website && <div className="text-muted">{host(hoveredPin.website)}</div>}
               </div>
-              <div className="mt-1 text-xs text-muted">Click for website, details, favorite, rule out &amp; notes</div>
+              <div className="mt-1 text-xs text-muted">Click for details, weather, rule out &amp; notes</div>
             </>
           ) : hoveredGroup ? (
             <>
@@ -896,57 +891,7 @@ export default function WorldMap({ data }: { data: MapData }) {
         </div>
       )}
 
-      {card && (
-        <div
-          className={`absolute z-30 overflow-y-auto rounded-xl border border-line bg-panel p-4 text-sm shadow-xl backdrop-blur ${
-            narrow ? "inset-x-2 bottom-2 max-h-[75%]" : "w-80"
-          }`}
-          style={
-            narrow
-              ? undefined
-              : {
-                  left: Math.max(8, Math.min(card.x - 160, card.w - 328)),
-                  // Opens away from the pin, and scrolls if it's taller than the room left.
-                  ...(card.y > card.h / 2
-                    ? { bottom: card.h - card.y + 16, maxHeight: card.y - 24 }
-                    : { top: card.y + 16, maxHeight: card.h - card.y - 24 }),
-                }
-          }
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">
-              <div className="font-medium">{card.pin.name}</div>
-              <div className="text-xs text-muted">{card.pin.city}</div>
-              <div className="mt-1 flex flex-wrap gap-x-3 text-xs tabular-nums">
-                {RANKING_SOURCES.map((s) => (
-                  <span key={s.key} className="whitespace-nowrap">
-                    <span className="text-muted">{s.label}</span> {formatRank(card.pin.rankings[s.key])}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <FavoriteButton id={card.pin.universityId} />
-            <button
-              type="button"
-              onClick={() => setCard(null)}
-              aria-label="Close"
-              className="rounded-md p-1.5 text-muted transition hover:bg-foreground/5 hover:text-foreground"
-            >
-              ✕
-            </button>
-          </div>
-          <div className="mt-3 border-t border-line pt-3">
-            <SchoolFacts website={card.pin.website} facts={card.pin.facts} />
-          </div>
-          <div className="mt-3">
-            <RuleOut id={card.pin.universityId} />
-          </div>
-          <div className="mt-3">
-            <Notes key={card.pin.universityId} id={card.pin.universityId} />
-          </div>
-        </div>
-      )}
+      {card && <SchoolModal pin={card.pin} onClose={() => setCard(null)} />}
 
       {/* Header */}
       <div
