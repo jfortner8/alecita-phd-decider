@@ -23,6 +23,17 @@ const insetKey = (name: string) => `inset:${name}`;
 /** Where a selected state is fit (view coordinates); insets are hidden then. */
 const STATE_AREA = { x: 40, y: 230, w: VIEW_W - 80, h: 640 };
 const EMPTY_FILL = "var(--empty)";
+/** Hover id for "all of Europe" in the overview, where Europe opens as one. */
+const EUROPE_KEY = "region:europe";
+/**
+ * The Europe view's zoom. Fitting all of Europe barely enlarges it (it's
+ * already nearly full-height in the overview), so it zooms further and pans.
+ */
+const EUROPE_ZOOM = 2;
+/** Gap between the map and the screen edges / header in the Europe view. */
+const EUROPE_MARGIN = 20;
+/** Pointer travel (px) before a press on the Europe view counts as a drag, not a click. */
+const DRAG_THRESHOLD = 5;
 
 // Map pin: a circular head holding the logo, tapering to a point at (0, 0).
 const PIN_HEAD_R = 22;
@@ -110,6 +121,30 @@ export default function WorldMap({ data }: { data: MapData }) {
   const headerRef = useRef<HTMLDivElement>(null);
   /** Visible map area (view units) when a cluster was opened; its pins stay inside. */
   const [spreadArea, setSpreadArea] = useState<Area | null>(null);
+  /** Europe opened as a whole: a zoom level between the overview and a country. */
+  const [europe, setEurope] = useState(false);
+  /** How far the Europe view has been dragged from its starting spot (view units). */
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  /** True while dragging or wheel-scrolling, so the map follows without easing. */
+  const [panning, setPanning] = useState(false);
+  /** Map and header size on screen (px), for fitting the Europe view. */
+  const [screen, setScreen] = useState<{ w: number; h: number; header: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; pan: { x: number; y: number }; moved: boolean } | null>(null);
+  /** Set right after a drag so the click that ends it doesn't select a country. */
+  const suppressClick = useRef(false);
+  const panIdle = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const header = headerRef.current;
+    if (!wrap || !header) return;
+    const ro = new ResizeObserver(() =>
+      setScreen({ w: wrap.clientWidth, h: wrap.clientHeight, header: header.offsetHeight }),
+    );
+    ro.observe(wrap);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
   const { choices } = useChoices();
   const isOut = (id: string) => !!choices[id]?.ruledOut;
   const isFav = (id: string) => !!choices[id]?.favorite;
@@ -132,6 +167,50 @@ export default function WorldMap({ data }: { data: MapData }) {
     () => Object.fromEntries(countries.map((c) => [c.iso3, c])),
     [countries],
   );
+  const europeBounds = useMemo((): Bounds => {
+    const eu = countries.filter((c) => c.region === "europe");
+    return [
+      [Math.min(...eu.map((c) => c.bounds[0][0])), Math.min(...eu.map((c) => c.bounds[0][1]))],
+      [Math.max(...eu.map((c) => c.bounds[1][0])), Math.max(...eu.map((c) => c.bounds[1][1]))],
+    ];
+  }, [countries]);
+  const europeCount = useMemo(() => countries.filter((c) => c.region === "europe").length, [countries]);
+  // The Europe view opens centred on Germany: the middle of the dense part.
+  const europeFocus = byIso.DEU?.centroid ?? [
+    (europeBounds[0][0] + europeBounds[1][0]) / 2,
+    (europeBounds[0][1] + europeBounds[1][1]) / 2,
+  ];
+
+  /**
+   * The Europe view's transform for a given pan, and that pan clamped so
+   * Europe's edges can be dragged to the screen's edges but no further.
+   */
+  function europeView(want: { x: number; y: number }) {
+    // The on-screen part of the view (the SVG letterboxes), below the header.
+    const kS = screen ? Math.min(screen.w / VIEW_W, screen.h / VIEW_H) : 1;
+    const ox = screen ? (screen.w / kS - VIEW_W) / 2 : 0;
+    const oy = screen ? (screen.h / kS - VIEW_H) / 2 : 0;
+    const a = {
+      x0: -ox + EUROPE_MARGIN,
+      x1: VIEW_W + ox - EUROPE_MARGIN,
+      y0: -oy + (screen ? screen.header / kS : 120),
+      y1: VIEW_H + oy - EUROPE_MARGIN,
+    };
+    const [[x0, y0], [x1, y1]] = europeBounds;
+    const fitAll = Math.min((a.x1 - a.x0) / (x1 - x0), (a.y1 - a.y0) / (y1 - y0));
+    const k = Math.max(fitAll, EUROPE_ZOOM);
+    const axis = (lo: number, hi: number, b0: number, b1: number, focus: number, want: number) => {
+      const size = (b1 - b0) * k;
+      if (size <= hi - lo) return { t: lo + (hi - lo - size) / 2 - b0 * k, pan: 0 };
+      const base = (lo + hi) / 2 - focus * k;
+      const t = Math.min(lo - b0 * k, Math.max(hi - b1 * k, base + want));
+      return { t, pan: t - base };
+    };
+    const ax = axis(a.x0, a.x1, x0, x1, europeFocus[0], want.x);
+    const ay = axis(a.y0, a.y1, y0, y1, europeFocus[1], want.y);
+    return { t: { k, tx: ax.t, ty: ay.t }, pan: { x: ax.pan, y: ay.pan }, kScreen: kS };
+  }
+
   const sel = selected ? byIso[selected] : null;
   const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
   const selInset = sel?.insets.find((i) => i.name === selectedInset) ?? null;
@@ -139,7 +218,10 @@ export default function WorldMap({ data }: { data: MapData }) {
     ? fit(selState.bounds, STATE_AREA, STATE_MAX_ZOOM)
     : sel
       ? fit(sel.bounds, sel.zoomArea, COUNTRY_MAX_ZOOM)
-      : IDENTITY;
+      : europe
+        ? europeView(pan).t
+        : IDENTITY;
+  const inEuropeView = europe && !selected;
   // Insets are drawn in view coordinates, so this transform is view → view.
   const insetT = selInset ? fit(selInset.bounds, STATE_AREA, INSET_MAX_ZOOM) : IDENTITY;
   const viewKey = `${selected ?? ""}/${selectedState ?? ""}/${selectedInset ?? ""}`;
@@ -204,10 +286,11 @@ export default function WorldMap({ data }: { data: MapData }) {
     else if (spreadGroup) setSpread(null);
     else if (selectedInset) setSelectedInset(null);
     else if (selectedState) setSelectedState(null);
-    else setSelected(null);
+    else if (selected) setSelected(null);
+    else setEurope(false);
   }
 
-  // Esc goes up one level: open cluster → state or inset → country → overview.
+  // Esc goes up one level: card → open cluster → state or inset → country → Europe → overview.
   const goUpRef = useRef(goUp);
   useEffect(() => {
     goUpRef.current = goUp;
@@ -225,6 +308,61 @@ export default function WorldMap({ data }: { data: MapData }) {
     setSelectedState(null);
     setSelectedInset(null);
     setSelected(iso3);
+  }
+
+  function openEurope() {
+    clearHover();
+    setPan({ x: 0, y: 0 });
+    setEurope(true);
+  }
+
+  /** Brief "follow the pointer" mode for wheel/trackpad panning. */
+  function panFor(ms: number) {
+    setPanning(true);
+    window.clearTimeout(panIdle.current);
+    panIdle.current = window.setTimeout(() => setPanning(false), ms);
+  }
+
+  function onPointerDown(e: React.PointerEvent) {
+    if (!inEuropeView || e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, pan, moved: false };
+    const move = (ev: PointerEvent) => {
+      const d = drag.current;
+      if (!d) return;
+      const dx = ev.clientX - d.x;
+      const dy = ev.clientY - d.y;
+      if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      if (!d.moved) {
+        d.moved = true;
+        clearHover();
+        setPanning(true);
+      }
+      const { kScreen } = europeView(d.pan);
+      setPan(europeView({ x: d.pan.x + dx / kScreen, y: d.pan.y + dy / kScreen }).pan);
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      if (drag.current?.moved) {
+        // The click that ends a drag fires right after this; swallow it.
+        suppressClick.current = true;
+        window.setTimeout(() => (suppressClick.current = false), 0);
+        setPanning(false);
+      }
+      drag.current = null;
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  }
+
+  function onWheel(e: React.WheelEvent) {
+    if (!inEuropeView) return;
+    const { kScreen } = europeView(pan);
+    // Trackpads scroll in both axes; a mouse wheel scrolls Europe up and down.
+    setPan(europeView({ x: pan.x - e.deltaX / kScreen, y: pan.y - e.deltaY / kScreen }).pan);
+    panFor(150);
   }
 
   function selectState(id: string) {
@@ -353,18 +491,31 @@ export default function WorldMap({ data }: { data: MapData }) {
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         preserveAspectRatio="xMidYMid meet"
         className="absolute inset-0 h-full w-full"
-        onClick={() => selected && goUp()}
+        data-pannable={inEuropeView || undefined}
+        data-panning={panning || undefined}
+        onPointerDown={onPointerDown}
+        onWheel={onWheel}
+        onClick={() => {
+          // A click on open sea goes up from a country, but not out of the
+          // Europe view, where water between countries is easy to hit.
+          if (suppressClick.current) return;
+          if (selected) goUp();
+        }}
         role="img"
         aria-label="Map of eligible countries"
       >
         <g
           className="map-zoom"
           data-hidden={selInset ? true : undefined}
+          data-panning={panning || undefined}
           style={{ transform: `translate(${t.tx}px, ${t.ty}px) scale(${t.k})` }}
         >
           {countries.map((c) => {
             const isSel = c.iso3 === selected;
-            const faded = selected !== null && !isSel;
+            const isEurope = c.region === "europe";
+            // Europe view: only Europe stays. Overview: Europe hovers and opens as one.
+            const faded = (selected !== null && !isSel) || (inEuropeView && !isEurope);
+            const asEurope = isEurope && !europe && !selected;
             const showStates = isSel && c.states.length > 0;
             return (
               <g
@@ -373,18 +524,24 @@ export default function WorldMap({ data }: { data: MapData }) {
                 data-faded={faded || undefined}
                 data-selected={isSel || undefined}
                 data-has-states={showStates || undefined}
-                data-hovered={c.iso3 === hovered && !selected ? true : undefined}
+                data-hovered={
+                  !selected && (c.iso3 === hovered || (asEurope && hovered === EUROPE_KEY))
+                    ? true
+                    : undefined
+                }
                 style={{ "--fill": countryFill(c) } as CSSProperties}
-                {...(selected ? {} : hoverHandlers(c.iso3))}
+                {...(selected ? {} : hoverHandlers(asEurope ? EUROPE_KEY : c.iso3))}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (!selected) selectCountry(c.iso3);
+                  if (suppressClick.current || selected) return;
+                  if (asEurope) openEurope();
+                  else selectCountry(c.iso3);
                 }}
               >
                 <path d={c.d} className="country-shape" />
                 {c.dOverviewOnly && <path d={c.dOverviewOnly} className="overview-only" />}
-                {!selected && sizeOf(c.bounds) < 10 && (
-                  <circle cx={c.centroid[0]} cy={c.centroid[1]} r={8} className="hit" />
+                {!selected && sizeOf(c.bounds) * t.k < 10 && (
+                  <circle cx={c.centroid[0]} cy={c.centroid[1]} r={8 / t.k} className="hit" />
                 )}
 
                 {showStates &&
@@ -591,7 +748,8 @@ export default function WorldMap({ data }: { data: MapData }) {
       </svg>
 
       {/* Tooltip */}
-      {tip && (hoveredPin || hoveredGroup || hov || (sel && !selState && hovered)) && (
+      {tip &&
+        (hoveredPin || hoveredGroup || hov || hovered === EUROPE_KEY || (sel && !selState && hovered)) && (
         <div
           className="pointer-events-none absolute z-20 max-w-xs rounded-lg border border-line bg-panel px-3 py-2 text-sm shadow-lg backdrop-blur"
           style={
@@ -638,6 +796,19 @@ export default function WorldMap({ data }: { data: MapData }) {
                   `+${hoveredGroup.items.length - CLUSTER_TIP_NAMES} more · `}
                 Click to spread out
               </div>
+            </>
+          ) : hovered === EUROPE_KEY ? (
+            <>
+              <div className="font-medium">Europe</div>
+              <div className="text-xs text-muted">
+                {europeCount} countries ·{" "}
+                {plural(
+                  countries
+                    .filter((c) => c.region === "europe")
+                    .reduce((n, c) => n + (remaining.country[c.iso3] ?? 0), 0),
+                )}
+              </div>
+              <div className="mt-1 text-xs text-muted">Click to zoom in</div>
             </>
           ) : hov?.kind === "country" ? (
             <>
@@ -734,7 +905,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                 onClick={goUp}
                 className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm shadow-sm backdrop-blur transition hover:bg-foreground/5"
               >
-                ← {selState || selInset ? sel.name : "All countries"}
+                ← {selState || selInset ? sel.name : europe ? "Europe" : "All countries"}
               </button>
               <h1 className="text-2xl font-semibold tracking-tight">
                 {selInset ? selInset.name : selState ? selState.name : sel.name}
@@ -757,6 +928,21 @@ export default function WorldMap({ data }: { data: MapData }) {
               <p className="mt-0.5 text-muted">{sel.workNote}</p>
             </div>
           </div>
+        ) : europe ? (
+          <div className="pointer-events-auto">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={goUp}
+                className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm shadow-sm backdrop-blur transition hover:bg-foreground/5"
+              >
+                ← All countries
+              </button>
+              <h1 className="text-2xl font-semibold tracking-tight">Europe</h1>
+            </div>
+            <p className="mt-2 text-sm text-muted">
+              {europeCount} countries. Drag to move around, click a country to zoom in.
+            </p>
+          </div>
         ) : (
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">Map</h1>
@@ -769,7 +955,8 @@ export default function WorldMap({ data }: { data: MapData }) {
 
       {/* Legend */}
       <div className="absolute bottom-6 left-6 z-10 max-w-sm">
-        {!sel && (
+        {/* Hidden in the Europe view, where it would sit on Spain and Portugal. */}
+        {!sel && !europe && (
           <ul className="space-y-1.5 rounded-xl border border-line bg-panel p-4 text-sm shadow-sm backdrop-blur">
             {(Object.keys(BASIS_INFO) as Basis[]).map((b) => (
               <li key={b} className="flex items-center gap-2">

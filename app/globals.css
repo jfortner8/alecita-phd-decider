@@ -68,6 +68,18 @@ body {
     transform 750ms cubic-bezier(0.22, 0.8, 0.2, 1),
     opacity 450ms ease;
 }
+/* Dragging / scrolling the Europe view: follow the pointer, no easing. */
+.map-zoom[data-panning] {
+  transition: opacity 450ms ease;
+}
+svg[data-pannable] {
+  cursor: grab;
+  touch-action: none;
+}
+svg[data-panning],
+svg[data-panning] .country {
+  cursor: grabbing;
+}
 /* An inset is expanded: the main map steps aside. */
 .map-zoom[data-hidden] {
   opacity: 0;
