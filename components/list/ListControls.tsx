@@ -140,9 +140,18 @@ export function ListControls({
           />
           Taught in English or Spanish
         </label>
-        <span className="ml-auto text-xs text-muted tabular-nums">
-          {shown} {shown === 1 ? "school" : "schools"}
-          {hidden > 0 && ` · ${hidden} hidden`}
+        <span className="ml-auto text-sm text-muted tabular-nums">
+          {isFiltered(view) ? (
+            <>
+              <span className="font-medium text-foreground">{shown}</span> {shown === 1 ? "school matches" : "schools match"} your filters
+              {hidden > 0 && ` · ${hidden} hidden`}
+            </>
+          ) : (
+            <>
+              Showing <span className="font-medium text-foreground">{shown}</span> {shown === 1 ? "school" : "schools"}
+              {hidden > 0 && ` · ${hidden} hidden`}
+            </>
+          )}
         </span>
         {(isFiltered(view) || view.sort !== DEFAULT_VIEW.sort || view.dir !== DEFAULT_VIEW.dir) && (
           <button

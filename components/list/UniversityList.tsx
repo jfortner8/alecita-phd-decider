@@ -18,7 +18,7 @@ const countryName = (iso3: string) => COUNTRY_BY_ISO3[iso3]?.name ?? iso3;
  * Any other sort shows one list in that order; filters apply everywhere.
  */
 export default function UniversityList({ universities }: { universities: University[] }) {
-  const { get } = useChoices();
+  const { get, ready } = useChoices();
   const view = useView();
   const [showHidden, setShowHidden] = useState(false);
   const sort = SORT_BY_KEY[view.sort] ?? SORTS[0];
@@ -49,9 +49,15 @@ export default function UniversityList({ universities }: { universities: Univers
     .sort(([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99))
     .map(([reason, list]) => [reason, order(list)] as const);
   const hiddenCount = hiddenGroups.reduce((n, [, l]) => n + l.length, 0);
+  // Only ruling a school out lowers this; filters don't.
+  const remaining = universities.filter((u) => !get(u.id).ruledOut).length;
 
   return (
     <>
+      <p className="mt-6 text-3xl font-semibold tracking-tight tabular-nums">
+        {ready ? remaining.toLocaleString("en") : "…"} {remaining === 1 ? "school" : "schools"} remaining
+      </p>
+
       <ListControls universities={universities} shown={active.length} hidden={hiddenCount} />
 
       {active.length === 0 && (
