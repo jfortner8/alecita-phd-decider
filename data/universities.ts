@@ -95,7 +95,7 @@ export const REGIONAL_SOURCES = [
   { key: "qsLatam", label: "QS Latin America" },
 ] as const satisfies readonly { key: keyof Rankings; label: string }[];
 
-/** Schools outside the top TOP_N of every ranking start out hidden (she can restore any of them). */
+/** Schools outside the top TOP_N of every ranking start out ruled out as "Just not good enough" (she can restore any). */
 export const TOP_N = 500;
 
 /** Whether a rank is inside the top `n`: an exact rank, or a band that ends by `n` ("451–500" yes, "401+" no). */

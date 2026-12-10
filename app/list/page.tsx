@@ -20,7 +20,7 @@ export default function ListPage() {
         (&ldquo;unranked&rdquo;: it sent THE data but wasn&apos;t ranked). A few are hand-picked
         past the cutoff, like the University of Liechtenstein, the country&apos;s only university.
         {" "}The {OUTSIDE_TOP.size} that aren&apos;t in the top 500 of any of these lists start out
-        under Hidden at the bottom; restore any of them to bring it back. Star a school to pin it to
+        ruled out as &ldquo;just not good enough&rdquo;; restore any of them to bring it back. Star a school to pin it to
         the top; rule one out and it moves to Hidden too.
       </p>
 

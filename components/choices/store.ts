@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { OUTSIDE_TOP } from "@/data/universities";
-import { AUTO_HIDE, EMPTY_CHOICE, KEPT, type Choice, type ChoiceMap, type ChoicePatch } from "@/lib/choices";
+import { AUTO_REASON, EMPTY_CHOICE, KEPT, type Choice, type ChoiceMap, type ChoicePatch } from "@/lib/choices";
 
 /**
  * Client-side copy of her choices. Loaded once from /api/choices (and
@@ -97,16 +97,16 @@ export async function updateChoice(id: string, patch: ChoicePatch) {
 
 /**
  * A school's choice as the app shows it: schools outside every top 500 are
- * hidden unless she restored them (stored as KEPT).
+ * ruled out as "Just not good enough" unless she restored them (stored as KEPT).
  */
 export function choiceFor(map: ChoiceMap, id: string): Choice {
   const c = map[id] ?? EMPTY_CHOICE;
   if (c.ruledOut === KEPT) return { ...c, ruledOut: null };
-  if (!c.ruledOut && OUTSIDE_TOP.has(id)) return { ...c, ruledOut: AUTO_HIDE.key };
+  if (!c.ruledOut && OUTSIDE_TOP.has(id)) return { ...c, ruledOut: AUTO_REASON };
   return c;
 }
 
-/** What "Restore" saves: auto-hidden schools need KEPT to stay visible. */
+/** What "Restore" saves: schools outside the top 500 need KEPT to stay in. */
 export const restoredValue = (id: string) => (OUTSIDE_TOP.has(id) ? KEPT : null);
 
 export function useChoices() {

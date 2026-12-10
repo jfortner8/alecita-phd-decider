@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { COUNTRY_BY_ISO3 } from "@/data/countries";
 import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank, type University } from "@/data/universities";
-import { AUTO_HIDE, RULE_OUT_REASONS, reasonLabel } from "@/lib/choices";
+import { RULE_OUT_REASONS, reasonLabel } from "@/lib/choices";
 import { FavoriteButton, Notes, RuleOut } from "@/components/choices/SchoolActions";
 import { SchoolFacts, host, languageFlag } from "@/components/choices/SchoolFacts";
 import { useChoices } from "@/components/choices/store";
@@ -30,7 +30,7 @@ export default function UniversityList({ universities }: { universities: Univers
   const groups = [...byCountry.entries()].sort(([a], [b]) => countryName(a).localeCompare(countryName(b)));
   for (const [, list] of groups) list.sort(byRank);
   // Known reasons in their listed order, then any retired ones.
-  const known: string[] = [...RULE_OUT_REASONS.map((r) => r.key), AUTO_HIDE.key];
+  const known: string[] = RULE_OUT_REASONS.map((r) => r.key);
   const hiddenGroups = [...hidden.entries()].sort(
     ([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99),
   );
