@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BASIS_INFO, type Basis } from "@/data/countries";
 import { RANKING_SOURCES, REGIONAL_SOURCES, formatRank } from "@/data/universities";
-import type { MapCountry, MapData, MapPin, MapState } from "@/lib/geo";
+import type { MapCountry, MapData, MapInset, MapPin, MapState } from "@/lib/geo";
+import { FavoriteButton, Notes, RuleOut, STAR_PATH, StarIcon } from "@/components/choices/SchoolActions";
+import { useChoices } from "@/components/choices/store";
 import { BASIS_COLOR } from "./basis";
-import { clusterPins, spiderOffsets, type PinGroup } from "./clusters";
+import { clusterPins, fitSpread, type Area, type PinGroup } from "./clusters";
 
 const VIEW_W = 1600;
 const VIEW_H = 900;
@@ -34,6 +36,15 @@ const SPIDER_SPACING = PIN_HEAD_R * 2.3;
 const clusterR = (n: number) => 15 + 3 * Math.log2(n);
 /** Names listed in a cluster's tooltip (best-ranked first). */
 const CLUSTER_TIP_NAMES = 5;
+/** A pin's reach around its tip, including the favorite star badge. */
+const PIN_EXTENT = {
+  left: PIN_HEAD_R,
+  right: PIN_HEAD_R * 1.4,
+  top: PIN_HEAD_Y + PIN_HEAD_R * 1.3,
+  bottom: 2,
+};
+/** Gap kept between fanned-out pins and the edges / header / inset boxes. */
+const SPREAD_MARGIN = 12;
 const PIN_PATH = (() => {
   // Tangent points where the sides leave the circle toward the tip.
   const d = PIN_HEAD_Y;
@@ -93,7 +104,29 @@ export default function WorldMap({ data }: { data: MapData }) {
   /** The cluster fanned out, as `${viewKey}|${groupKey}` so a view change closes it. */
   const [spread, setSpread] = useState<string | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
+  /** A school's card, opened by clicking its pin (holds favorite / rule out / notes). */
+  const [card, setCard] = useState<{ pin: MapPin; x: number; y: number; w: number; h: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  /** Visible map area (view units) when a cluster was opened; its pins stay inside. */
+  const [spreadArea, setSpreadArea] = useState<Area | null>(null);
+  const { choices } = useChoices();
+  const isOut = (id: string) => !!choices[id]?.ruledOut;
+  const isFav = (id: string) => !!choices[id]?.favorite;
+
+  // Schools still in the running per country / state / inset; areas at 0 turn gray.
+  const remaining = useMemo(() => {
+    const country: Record<string, number> = {};
+    const state: Record<string, number> = {};
+    const inset: Record<string, number> = {};
+    for (const p of pins) {
+      if (choices[p.universityId]?.ruledOut) continue;
+      country[p.countryIso3] = (country[p.countryIso3] ?? 0) + 1;
+      if (p.stateId) state[p.stateId] = (state[p.stateId] ?? 0) + 1;
+      if (p.insetName) inset[`${p.countryIso3}|${p.insetName}`] = (inset[`${p.countryIso3}|${p.insetName}`] ?? 0) + 1;
+    }
+    return { country, state, inset };
+  }, [pins, choices]);
 
   const byIso = useMemo(
     () => Object.fromEntries(countries.map((c) => [c.iso3, c])),
@@ -127,12 +160,13 @@ export default function WorldMap({ data }: { data: MapData }) {
     for (const c of countries) out[c.basis] = (out[c.basis] ?? 0) + 1;
     return out;
   }, [countries]);
-  const emptyCount = countries.filter((c) => c.uniCount === 0).length;
+  const emptyCount = countries.filter((c) => !remaining.country[c.iso3]).length;
 
   const viewPins = sel
     ? pins.filter(
         (p) =>
           p.countryIso3 === sel.iso3 &&
+          !isOut(p.universityId) &&
           (!selState || p.stateId === selState.id) &&
           (!selInset || p.insetName === selInset.name),
       )
@@ -166,7 +200,8 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function goUp() {
     clearHover();
-    if (spreadGroup) setSpread(null);
+    if (card) setCard(null);
+    else if (spreadGroup) setSpread(null);
     else if (selectedInset) setSelectedInset(null);
     else if (selectedState) setSelectedState(null);
     else setSelected(null);
@@ -202,6 +237,30 @@ export default function WorldMap({ data }: { data: MapData }) {
     setSelectedInset(name);
   }
 
+  /**
+   * The part of the 1600×900 view that's actually on screen and free: the SVG
+   * letterboxes ("meet"), and the header and inset boxes sit on top of it.
+   */
+  function visibleArea(): Area {
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (!r || !r.width || !r.height) return { x0: 0, y0: 0, x1: VIEW_W, y1: VIEW_H };
+    const k = Math.min(r.width / VIEW_W, r.height / VIEW_H);
+    const ox = (r.width / k - VIEW_W) / 2;
+    const oy = (r.height / k - VIEW_H) / 2;
+    const area = {
+      x0: -ox + SPREAD_MARGIN,
+      y0: -oy + SPREAD_MARGIN,
+      x1: VIEW_W + ox - SPREAD_MARGIN,
+      y1: VIEW_H + oy - SPREAD_MARGIN,
+    };
+    const header = headerRef.current?.getBoundingClientRect();
+    if (header) area.y0 = Math.max(area.y0, (header.bottom - r.top) / k - oy);
+    if (sel && !selState && !selInset && sel.insets.length) {
+      area.x1 = Math.min(area.x1, Math.min(...sel.insets.map((i) => i.box.x)) - SPREAD_MARGIN);
+    }
+    return area;
+  }
+
   function moveTip(e: React.MouseEvent) {
     const r = wrapRef.current?.getBoundingClientRect();
     if (r) setTip({ x: e.clientX - r.left, y: e.clientY - r.top, w: r.width });
@@ -230,15 +289,22 @@ export default function WorldMap({ data }: { data: MapData }) {
     return { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
   }
 
-  function renderPin(p: MapPin, x: number, y: number, delayMs: number) {
+  function renderPin(p: MapPin, x: number, y: number, delayMs: number, scale = 1, dimmed = false) {
     return (
       <g
         key={p.universityId}
         className="pin"
+        data-dimmed={dimmed || undefined}
         data-hovered={hoveredPin?.universityId === p.universityId || undefined}
-        transform={`translate(${x} ${y})`}
+        transform={`translate(${x} ${y})${scale === 1 ? "" : ` scale(${scale})`}`}
         style={{ animationDelay: `${delayMs}ms` }}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          const r = wrapRef.current?.getBoundingClientRect();
+          if (!r) return;
+          clearHover();
+          setCard({ pin: p, x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height });
+        }}
         onMouseEnter={(e) => {
           setHoveredPin(p);
           moveTip(e);
@@ -263,14 +329,23 @@ export default function WorldMap({ data }: { data: MapData }) {
             clipPath="url(#pin-logo-clip)"
             preserveAspectRatio="xMidYMid meet"
           />
+          {isFav(p.universityId) && (
+            <g transform={`translate(${PIN_HEAD_R * 0.55} ${-PIN_HEAD_Y - PIN_HEAD_R * 1.25}) scale(0.75)`}>
+              <circle cx={12} cy={12} r={11} className="pin-logo-bg" />
+              <path d={STAR_PATH} fill="var(--star)" stroke="var(--star)" strokeWidth={1.6} strokeLinejoin="round" />
+            </g>
+          )}
         </g>
       </g>
     );
   }
 
-  const countryFill = (c: MapCountry) => (c.uniCount > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL);
-  const stateFill = (c: MapCountry, s: { uniCount: number }) =>
-    s.uniCount > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL;
+  const countryFill = (c: MapCountry) =>
+    (remaining.country[c.iso3] ?? 0) > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL;
+  const leftIn = (c: MapCountry, s: MapState | MapInset) =>
+    ("id" in s ? remaining.state[s.id] : remaining.inset[`${c.iso3}|${s.name}`]) ?? 0;
+  const stateFill = (c: MapCountry, s: MapState | MapInset) =>
+    leftIn(c, s) > 0 ? BASIS_COLOR[c.basis] : EMPTY_FILL;
 
   return (
     <div ref={wrapRef} className="map-canvas relative h-full w-full overflow-hidden">
@@ -438,7 +513,8 @@ export default function WorldMap({ data }: { data: MapData }) {
             const delay = Math.round(i * pinStagger);
             if (g.items.length === 1) {
               const { x, y } = pinXY(g.items[0]);
-              return renderPin(g.items[0], x, y, delay);
+              // While a cluster is open, everything else steps back.
+              return renderPin(g.items[0], x, y, delay, 1, spreadGroup !== null);
             }
             if (g === spreadGroup) return null; // drawn on top, below
             const r = clusterR(g.items.length);
@@ -446,12 +522,14 @@ export default function WorldMap({ data }: { data: MapData }) {
               <g
                 key={g.key}
                 className="cluster"
+                data-dimmed={spreadGroup ? true : undefined}
                 data-hovered={hoveredGroup?.key === g.key || undefined}
                 transform={`translate(${g.x} ${g.y})`}
                 style={{ animationDelay: `${delay}ms`, "--fill": sel ? BASIS_COLOR[sel.basis] : undefined } as CSSProperties}
                 onClick={(e) => {
                   e.stopPropagation();
                   clearHover();
+                  setSpreadArea(visibleArea());
                   setSpread(`${viewKey}|${g.key}`);
                 }}
                 onMouseEnter={(e) => {
@@ -479,27 +557,34 @@ export default function WorldMap({ data }: { data: MapData }) {
         {pinsVisible &&
           spreadGroup &&
           (() => {
-            const offsets = spiderOffsets(spreadGroup.items.length, SPIDER_SPACING);
+            const { points, scale, grid } = fitSpread(
+              spreadGroup.items.length,
+              spreadGroup,
+              SPIDER_SPACING,
+              PIN_EXTENT,
+              spreadArea ?? { x0: 0, y0: 0, x1: VIEW_W, y1: VIEW_H },
+            );
+            // A grid sits apart from the spot, so legs to it would be a tangle.
+            const legs = !grid;
             return (
               <g key={`spread-${spreadGroup.key}`} className="spider">
-                {offsets.map((o, i) => (
-                  <line
-                    key={i}
-                    x1={spreadGroup.x}
-                    y1={spreadGroup.y}
-                    x2={spreadGroup.x + o.x}
-                    y2={spreadGroup.y + o.y}
-                    className="spider-leg"
-                  />
-                ))}
+                {legs &&
+                  points.map((pt, i) => (
+                    <line
+                      key={i}
+                      x1={spreadGroup.x}
+                      y1={spreadGroup.y}
+                      x2={pt.x}
+                      y2={pt.y}
+                      className="spider-leg"
+                    />
+                  ))}
                 <circle cx={spreadGroup.x} cy={spreadGroup.y} r={4} className="spider-centre" />
                 {/* Best-ranked last, so on top. */}
                 {spreadGroup.items
-                  .map((p, i) => ({ p, o: offsets[i] }))
+                  .map((p, i) => ({ p, pt: points[i] }))
                   .reverse()
-                  .map(({ p, o }, i) =>
-                    renderPin(p, spreadGroup.x + o.x, spreadGroup.y + o.y, i * 15),
-                  )}
+                  .map(({ p, pt }, i) => renderPin(p, pt.x, pt.y, i * 15, scale))}
               </g>
             );
           })()}
@@ -517,7 +602,10 @@ export default function WorldMap({ data }: { data: MapData }) {
         >
           {hoveredPin ? (
             <>
-              <div className="font-medium">{hoveredPin.name}</div>
+              <div className="flex items-center gap-1 font-medium">
+                {isFav(hoveredPin.universityId) && <StarIcon filled className="size-3.5 shrink-0" />}
+                {hoveredPin.name}
+              </div>
               <div className="text-xs text-muted">{hoveredPin.city}</div>
               <div className="mt-1 flex gap-3 text-xs tabular-nums">
                 {RANKING_SOURCES.map((s) => (
@@ -533,6 +621,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                   {formatRank(hoveredPin.rankings[s.key])}
                 </div>
               ))}
+              <div className="mt-1 text-xs text-muted">Click for favorite, rule out &amp; notes</div>
             </>
           ) : hoveredGroup ? (
             <>
@@ -561,7 +650,11 @@ export default function WorldMap({ data }: { data: MapData }) {
                 {hov.country.basisLabel}
               </div>
               <div className="text-xs text-muted">
-                {hov.country.uniCount ? plural(hov.country.uniCount) : "No universities yet"}
+                {!hov.country.uniCount
+                  ? "No universities yet"
+                  : remaining.country[hov.country.iso3]
+                    ? plural(remaining.country[hov.country.iso3])
+                    : `All ${hov.country.uniCount} ruled out`}
               </div>
             </>
           ) : (
@@ -576,7 +669,11 @@ export default function WorldMap({ data }: { data: MapData }) {
                 <>
                   <div className="font-medium">{s.name}</div>
                   <div className="text-xs text-muted">
-                    {s.uniCount ? plural(s.uniCount) : "No universities yet"}
+                    {!s.uniCount
+                      ? "No universities yet"
+                      : leftIn(sel!, s)
+                        ? plural(leftIn(sel!, s))
+                        : `All ${s.uniCount} ruled out`}
                   </div>
                 </>
               );
@@ -585,8 +682,51 @@ export default function WorldMap({ data }: { data: MapData }) {
         </div>
       )}
 
+      {card && (
+        <div
+          className="absolute z-30 w-80 rounded-xl border border-line bg-panel p-4 text-sm shadow-xl backdrop-blur"
+          style={{
+            left: Math.max(8, Math.min(card.x - 160, card.w - 328)),
+            ...(card.y > card.h / 2 ? { bottom: card.h - card.y + 16 } : { top: card.y + 16 }),
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="font-medium">{card.pin.name}</div>
+              <div className="text-xs text-muted">{card.pin.city}</div>
+              <div className="mt-1 flex flex-wrap gap-x-3 text-xs tabular-nums">
+                {RANKING_SOURCES.map((s) => (
+                  <span key={s.key} className="whitespace-nowrap">
+                    <span className="text-muted">{s.label}</span> {formatRank(card.pin.rankings[s.key])}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <FavoriteButton id={card.pin.universityId} />
+            <button
+              type="button"
+              onClick={() => setCard(null)}
+              aria-label="Close"
+              className="rounded-md p-1.5 text-muted transition hover:bg-foreground/5 hover:text-foreground"
+            >
+              ✕
+            </button>
+          </div>
+          <div className="mt-3">
+            <RuleOut id={card.pin.universityId} />
+          </div>
+          <div className="mt-3">
+            <Notes key={card.pin.universityId} id={card.pin.universityId} />
+          </div>
+        </div>
+      )}
+
       {/* Header */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6">
+      <div
+        ref={headerRef}
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-6"
+      >
         {sel ? (
           <div className="pointer-events-auto max-w-xl">
             <div className="flex items-center gap-3">
@@ -646,7 +786,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                 className="inline-block size-2.5 rounded-full"
                 style={{ background: EMPTY_FILL }}
               />
-              <span>No universities yet</span>
+              <span>None left (or none yet)</span>
               <span className="text-muted">{emptyCount}</span>
             </li>
           </ul>

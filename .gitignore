@@ -42,3 +42,8 @@ next-env.d.ts
 
 # university pipeline downloads/caches
 /data/raw/
+
+# local stand-in for the choices database (lib/choices-store.ts)
+/.data/
+
+.env*
