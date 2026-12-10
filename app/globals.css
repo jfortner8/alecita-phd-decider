@@ -15,6 +15,7 @@
   --basis-visa: #3fa58b;
   --basis-cit: #b764cc;
   --empty: #cfccc4;
+  --star: #e8a317;
   --shadow: rgb(30 30 40 / 0.22);
   color-scheme: light;
 }
@@ -32,6 +33,7 @@
   --basis-visa: #55c2a5;
   --basis-cit: #cf84e2;
   --empty: #3b3c43;
+  --star: #f5b83d;
   --shadow: rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }

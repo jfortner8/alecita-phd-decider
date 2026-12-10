@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { Suspense } from "react";
 import SideNav from "@/components/SideNav";
+import { ChoicesStatus } from "@/components/choices/SchoolActions";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SideNav />
           </Suspense>
           <main className="relative min-w-0 flex-1 overflow-auto">{children}</main>
+          <ChoicesStatus />
         </ThemeProvider>
       </body>
     </html>
