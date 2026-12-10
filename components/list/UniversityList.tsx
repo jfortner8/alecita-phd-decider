@@ -8,52 +8,84 @@ import { RULE_OUT_REASONS, reasonLabel } from "@/lib/choices";
 import { FavoriteButton, Notes, RuleOut } from "@/components/choices/SchoolActions";
 import { SchoolFacts, host, languageFlag } from "@/components/choices/SchoolFacts";
 import { useChoices } from "@/components/choices/store";
+import { ListControls } from "./ListControls";
+import { SORTS, SORT_BY_KEY, matches, sortUniversities, useView } from "./listView";
 
 const countryName = (iso3: string) => COUNTRY_BY_ISO3[iso3]?.name ?? iso3;
-const byRank = (a: University, b: University) => a.bestRank - b.bestRank || a.name.localeCompare(b.name);
 
-/** Favorites first, then every country, then what she's ruled out (collapsed). */
+/**
+ * Favorites first, then every country, then what she's ruled out (collapsed).
+ * Any other sort shows one list in that order; filters apply everywhere.
+ */
 export default function UniversityList({ universities }: { universities: University[] }) {
   const { get } = useChoices();
+  const view = useView();
   const [showHidden, setShowHidden] = useState(false);
+  const sort = SORT_BY_KEY[view.sort] ?? SORTS[0];
+  const grouped = sort.key === "country";
+  const order = (list: University[]) => sortUniversities(list, sort.key, view.dir);
+  const metric = grouped ? undefined : sort.show;
 
+  const visible = universities.filter((u) => matches(u, view));
   const favorites: University[] = [];
+  const active: University[] = [];
   const hidden = new Map<string, University[]>();
   const byCountry = new Map<string, University[]>();
-  for (const u of universities) {
+  for (const u of visible) {
     const c = get(u.id);
     if (c.ruledOut) hidden.set(c.ruledOut, [...(hidden.get(c.ruledOut) ?? []), u]);
-    else if (c.favorite) favorites.push(u);
-    else byCountry.set(u.countryIso3, [...(byCountry.get(u.countryIso3) ?? []), u]);
+    else {
+      active.push(u);
+      if (c.favorite) favorites.push(u);
+      else byCountry.set(u.countryIso3, [...(byCountry.get(u.countryIso3) ?? []), u]);
+    }
   }
-  favorites.sort(byRank);
-  const groups = [...byCountry.entries()].sort(([a], [b]) => countryName(a).localeCompare(countryName(b)));
-  for (const [, list] of groups) list.sort(byRank);
+  const groups = [...byCountry.entries()]
+    .sort(([a], [b]) => countryName(a).localeCompare(countryName(b)))
+    .map(([iso3, list]) => [iso3, order(list)] as const);
   // Known reasons in their listed order, then any retired ones.
   const known: string[] = RULE_OUT_REASONS.map((r) => r.key);
-  const hiddenGroups = [...hidden.entries()].sort(
-    ([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99),
-  );
-  for (const [, list] of hiddenGroups) list.sort(byRank);
+  const hiddenGroups = [...hidden.entries()]
+    .sort(([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99))
+    .map(([reason, list]) => [reason, order(list)] as const);
   const hiddenCount = hiddenGroups.reduce((n, [, l]) => n + l.length, 0);
 
   return (
     <>
-      {favorites.length > 0 && (
-        <Section title="★ Favorites">
-          {favorites.map((u) => (
-            <Row key={u.id} u={u} showCountry />
-          ))}
-        </Section>
+      <ListControls universities={universities} shown={active.length} hidden={hiddenCount} />
+
+      {active.length === 0 && (
+        <p className="mt-8 rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">
+          No schools match these filters.
+        </p>
       )}
 
-      {groups.map(([iso3, list]) => (
-        <Section key={iso3} title={countryName(iso3)}>
-          {list.map((u) => (
-            <Row key={u.id} u={u} />
+      {grouped ? (
+        <>
+          {favorites.length > 0 && (
+            <Section title="★ Favorites">
+              {order(favorites).map((u) => (
+                <Row key={u.id} u={u} showCountry />
+              ))}
+            </Section>
+          )}
+          {groups.map(([iso3, list]) => (
+            <Section key={iso3} title={countryName(iso3)}>
+              {list.map((u) => (
+                <Row key={u.id} u={u} />
+              ))}
+            </Section>
           ))}
-        </Section>
-      ))}
+        </>
+      ) : (
+        active.length > 0 && (
+          <Section title={`By ${sort.label.toLowerCase()}`}>
+            {order(active).map((u) => (
+              <Row key={u.id} u={u} showCountry metric={metric?.(u)} />
+            ))}
+          </Section>
+        )
+      )}
 
       {hiddenCount > 0 && (
         <section className="mt-12 border-t border-line pt-6">
@@ -72,7 +104,7 @@ export default function UniversityList({ universities }: { universities: Univers
             hiddenGroups.map(([reason, list]) => (
               <Section key={reason} title={reasonLabel(reason)}>
                 {list.map((u) => (
-                  <Row key={u.id} u={u} showCountry />
+                  <Row key={u.id} u={u} showCountry metric={metric?.(u)} />
                 ))}
               </Section>
             ))}
@@ -93,7 +125,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Row({ u, showCountry = false }: { u: University; showCountry?: boolean }) {
+function Row({ u, showCountry = false, metric }: { u: University; showCountry?: boolean; metric?: string | null }) {
   const { get } = useChoices();
   const [open, setOpen] = useState(false);
   const choice = get(u.id);
@@ -129,6 +161,11 @@ function Row({ u, showCountry = false }: { u: University; showCountry?: boolean 
               </>
             )}
           </div>
+          {metric !== undefined && (
+            <div className="mt-1 text-xs font-medium tabular-nums">
+              {metric ?? <span className="font-normal text-muted">No data</span>}
+            </div>
+          )}
           {languageFlag(u.facts) && (
             <div className="mt-1 inline-block rounded bg-[var(--star)]/15 px-1.5 py-0.5 text-xs font-medium">
               Courses mainly in {languageFlag(u.facts)}
