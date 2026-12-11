@@ -121,8 +121,12 @@ body {
 .map-zoom[data-panning] {
   transition: opacity 450ms ease;
 }
-/* Zoomable views take pinches and drags themselves instead of zooming the page. */
-svg[data-zoomable] {
+/*
+ * The map takes pinches and drags itself instead of zooming the page, in every
+ * view (the overview just ignores them). A page zoom can't be undone from code,
+ * so it would stay zoomed in after tapping into a state.
+ */
+.map-canvas > svg {
   touch-action: none;
 }
 svg[data-pannable] {
