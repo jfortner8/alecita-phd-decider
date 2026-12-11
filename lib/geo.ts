@@ -25,7 +25,7 @@ import {
 export const VIEW_W = 1600;
 export const VIEW_H = 900;
 
-type Box = { x: number; y: number; w: number; h: number };
+export type Box = { x: number; y: number; w: number; h: number };
 type Bounds = [[number, number], [number, number]];
 
 export type MapInset = {
@@ -97,33 +97,68 @@ export type MapPin = {
   insetName: string | null;
 };
 
-export type MapData = { countries: MapCountry[]; pins: MapPin[] };
+export type MapRegion = {
+  key: Region;
+  label: string;
+  /** The region's panel in the overview (view coordinates). */
+  box: Box;
+  /** Bounds of everything drawn in the panel, for fitting the region view. */
+  bounds: Bounds;
+};
+
+export type MapData = { countries: MapCountry[]; pins: MapPin[]; regions: MapRegion[] };
 
 /**
- * Floating "islands" in the overview. Countries that touch share a group (and
- * so a projection and scale); countries that touch nothing float on their own
- * and can be drawn larger than true scale. Each group is fit into its slot.
+ * The overview is three equal panels side by side, one per region. Each
+ * opens on its own (zoomed, draggable) before you pick a country.
+ */
+const CARD = { y: 40, h: 700, w: 512, gap: 32 };
+const cardBox = (i: number): Box => ({ x: i * (CARD.w + CARD.gap), y: CARD.y, w: CARD.w, h: CARD.h });
+/** Room inside a panel for its label (top) and a margin elsewhere. */
+const inner = (b: Box, top = 64, pad = 22): Bounds => [
+  [b.x + pad, b.y + top],
+  [b.x + b.w - pad, b.y + b.h - pad],
+];
+
+export const REGION_CARDS: { key: Region; label: string; box: Box }[] = [
+  { key: "americas", label: "North America", box: cardBox(0) },
+  { key: "europe", label: "Europe", box: cardBox(1) },
+  { key: "oceania", label: "Oceania", box: cardBox(2) },
+];
+const card = (key: Region) => REGION_CARDS.find((r) => r.key === key)!.box;
+
+/**
+ * Floating "islands" inside each panel. Countries that touch share a group
+ * (and so a projection and scale); countries that touch nothing float on
+ * their own and can be drawn larger than true scale.
  */
 const LAYOUT: { iso3: string[]; slot: Bounds; projection: () => GeoProjection }[] = [
   {
     iso3: ["USA", "CAN"],
-    slot: [[10, 90], [540, 560]],
+    slot: (() => {
+      // Room on the right for Puerto Rico, drawn enlarged off Florida.
+      const [[x0, y0], [x1]] = inner(card("americas"));
+      return [[x0, y0], [x1 - 40, y0 + 430]];
+    })(),
     projection: () => geoConicEqualArea().parallels([25, 60]).rotate([100, 0]),
   },
   {
     iso3: ["DOM"],
-    slot: [[400, 610], [570, 700]],
+    slot: (() => {
+      const b = card("americas");
+      return [[b.x + b.w - 200, b.y + b.h - 150], [b.x + b.w - 70, b.y + b.h - 40]];
+    })(),
     projection: () => geoConicConformal().parallels([17, 21]).rotate([70, 0]),
   },
   {
     iso3: COUNTRIES.filter((c) => c.region === "europe").map((c) => c.iso3),
-    slot: [[650, 100], [1270, 890]],
+    slot: inner(card("europe")),
     projection: () => geoConicConformal().parallels([40, 65]).rotate([-10, 0]),
   },
   {
     // Together, so they keep their true size and position relative to each other.
     iso3: ["AUS", "NZL"],
-    slot: [[1130, 90], [1555, 560]],
+    slot: inner(card("oceania")),
     projection: () => geoConicEqualArea().parallels([-18, -40]).rotate([-148, 0]),
   },
 ];
@@ -320,6 +355,7 @@ export function getMapData(): MapData {
   const pins: MapPin[] = [];
   const projections = new Map<string, GeoProjection>();
   const insetProjections = new Map<string, { feature: Feature; projection: GeoProjection }[]>();
+  const regionBounds = new Map<Region, Bounds>();
 
   for (const group of LAYOUT) {
     const groupCountries = COUNTRIES.filter((c) => group.iso3.includes(c.iso3));
@@ -332,9 +368,23 @@ export function getMapData(): MapData {
     };
     const projection = group.projection().fitExtent(group.slot, extent);
     const path = geoPath(projection).digits(2);
+    const region = groupCountries[0].region;
+    const [[gx0, gy0], [gx1, gy1]] = path.bounds(extent);
+    const prev = regionBounds.get(region);
+    regionBounds.set(
+      region,
+      prev
+        ? [
+            [Math.min(prev[0][0], gx0), Math.min(prev[0][1], gy0)],
+            [Math.max(prev[1][0], gx1), Math.max(prev[1][1], gy1)],
+          ]
+        : [
+            [gx0, gy0],
+            [gx1, gy1],
+          ],
+    );
 
     for (const c of groupCountries) {
-      const region = c.region;
       projections.set(c.iso3, projection);
       const p = parts.get(c.iso3)!;
       const mainFeature = multi(p.main);
@@ -382,7 +432,7 @@ export function getMapData(): MapData {
         id: c.id,
         iso3: c.iso3,
         name: c.name,
-        region,
+        region: c.region,
         basis: c.basis,
         basisLabel: BASIS_INFO[c.basis].label,
         studyNote: c.studyNote,
@@ -437,6 +487,15 @@ export function getMapData(): MapData {
     });
   }
 
-  cached = { countries, pins };
+  // Padded a little: enlarged islands (Puerto Rico) reach just past the fitted shapes.
+  const regions = REGION_CARDS.map((r) => {
+    const [[x0, y0], [x1, y1]] = regionBounds.get(r.key)!;
+    const bounds: Bounds = [
+      [x0 - 20, y0 - 20],
+      [x1 + 20, y1 + 20],
+    ];
+    return { ...r, bounds };
+  });
+  cached = { countries, pins, regions };
   return cached;
 }
