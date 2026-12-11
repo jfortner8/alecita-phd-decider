@@ -1,10 +1,11 @@
 // Builds data/admin1.json: simplified state/province boundaries for the
 // countries that show clickable subdivisions on the map.
 //
-// Source: Natural Earth 1:10m admin-1 states & provinces (public domain)
-//   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
+// Source: Natural Earth 1:10m admin-1 states & provinces, with large lakes cut out
+// (public domain), so Great Lakes states like Michigan keep their real shape
+//   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces_lakes.geojson
 //
-// Usage: node scripts/build-admin1.mjs <path-to-ne_10m_admin_1_states_provinces.geojson>
+// Usage: node scripts/build-admin1.mjs <path-to-ne_10m_admin_1_states_provinces_lakes.geojson>
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { merge, quantize } from "topojson-client";
@@ -26,7 +27,7 @@ const MIN_RING_AREA = 2e-7;
 
 const src = process.argv[2];
 if (!src) {
-  console.error("Usage: node scripts/build-admin1.mjs <ne_10m_admin_1_states_provinces.geojson>");
+  console.error("Usage: node scripts/build-admin1.mjs <ne_10m_admin_1_states_provinces_lakes.geojson>");
   process.exit(1);
 }
 

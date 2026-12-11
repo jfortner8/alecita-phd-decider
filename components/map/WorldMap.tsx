@@ -26,8 +26,8 @@ const EMPTY_FILL = "var(--empty)";
 /** Hover id for a whole region's panel in the overview, where each region opens as one. */
 const regionKey = (r: Region) => `region:${r}`;
 /**
- * How far past "fits the screen" each region view zooms; you drag to see the
- * rest. Europe is dense, so it opens closest.
+ * How far past "fits the screen" each region view starts zoomed; you zoom out
+ * or drag to see the rest. Europe is dense, so it opens closest.
  */
 const REGION_ZOOM: Record<Region, number> = { americas: 1.5, europe: 1.8, oceania: 1.3 };
 /** Gap between panels when they're stacked on a tall screen (view units). */
@@ -38,8 +38,17 @@ const OVERVIEW_MAX_ZOOM = 1.6;
 const MARGIN = 20;
 /** Smallest panel label on screen (px), so it stays readable on phones. */
 const LABEL_MIN_PX = 13;
-/** Pointer travel (px) before a press on a region view counts as a drag, not a click. */
+/** Pointer travel (px) before a press on the map counts as a drag, not a click. */
 const DRAG_THRESHOLD = 5;
+/** How far you can zoom in past each view's starting fit (scroll, pinch or the + button). */
+const USER_MAX_ZOOM = 12;
+/** One + / − button press. */
+const ZOOM_STEP = 1.6;
+/**
+ * Once she zooms, the map runs under the header, so it gets a panel behind it.
+ * The negative margin keeps the header's size (and so every view's fit) unchanged.
+ */
+const HEADER_BACKING = "-mx-3 -my-2 rounded-xl bg-panel px-3 py-2 shadow-sm backdrop-blur";
 /**
  * Pins and clusters are sized in view units, so on a phone (where the whole
  * 1600-wide view is ~375px) they'd shrink to specks. Below this many screen
@@ -82,6 +91,26 @@ const PIN_PATH = (() => {
 type Bounds = MapCountry["bounds"];
 type Transform = { k: number; tx: number; ty: number };
 const IDENTITY: Transform = { k: 1, tx: 0, ty: 0 };
+/**
+ * Her own zoom on top of a view's fitted transform, in view units:
+ * a point p on the fitted map lands at p × k + (x, y).
+ */
+type Zoom = { k: number; x: number; y: number };
+const NO_ZOOM: Zoom = { k: 1, x: 0, y: 0 };
+type Point = { x: number; y: number };
+
+/** `z` scaled by `f` around the view point `p`, which stays put. */
+function zoomAt(z: Zoom, p: Point, f: number): Zoom {
+  const k = Math.min(USER_MAX_ZOOM, Math.max(1, z.k * f));
+  return { k, x: p.x - ((p.x - z.x) * k) / z.k, y: p.y - ((p.y - z.y) * k) / z.k };
+}
+
+/** `outer` applied after `inner`. */
+const compose = (z: Zoom, t: Transform): Transform => ({
+  k: z.k * t.k,
+  tx: z.k * t.tx + z.x,
+  ty: z.k * t.ty + z.y,
+});
 
 function fit([[x0, y0], [x1, y1]]: Bounds, a: Box, maxZoom: number): Transform {
   const bw = Math.max(x1 - x0, 0.01);
@@ -136,13 +165,17 @@ export default function WorldMap({ data }: { data: MapData }) {
   const [spreadArea, setSpreadArea] = useState<Area | null>(null);
   /** A region opened as a whole: a zoom level between the overview and a country. */
   const [region, setRegion] = useState<Region | null>(null);
-  /** How far the region view has been dragged from its starting spot (view units). */
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  /** True while dragging or wheel-scrolling, so the map follows without easing. */
+  /** Her zoom and pan, for the view named by `key`; any other view starts fresh. */
+  const [userZoom, setUserZoom] = useState<{ key: string; z: Zoom } | null>(null);
+  /** True while dragging, pinching or scrolling, so the map follows without easing. */
   const [panning, setPanning] = useState(false);
   /** Map, header and legend size on screen (px), for fitting each view into the free space. */
   const [screen, setScreen] = useState<{ w: number; h: number; header: number; legend: number } | null>(null);
-  const drag = useRef<{ x: number; y: number; pan: { x: number; y: number }; moved: boolean } | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  /** Fingers / mouse currently pressed on the map (client px), by pointer id. */
+  const pointers = useRef(new Map<number, Point>());
+  /** The current drag or pinch: where the pointers started and the zoom then. */
+  const gesture = useRef<{ start: Map<number, Point>; z0: Zoom; moved: boolean } | null>(null);
   /** Set right after a drag so the click that ends it doesn't select a country. */
   const suppressClick = useRef(false);
   const panIdle = useRef<number | undefined>(undefined);
@@ -233,36 +266,6 @@ export default function WorldMap({ data }: { data: MapData }) {
     return { ...a, w: right - a.x };
   }
 
-  /**
-   * A region view's transform for a given pan, and that pan clamped so the
-   * region's edges can be dragged to the screen's edges but no further.
-   */
-  function regionView(r: Region, want: { x: number; y: number }) {
-    const f = freeArea();
-    const a = { x0: f.x, x1: f.x + f.w, y0: f.y, y1: f.y + f.h };
-    const [[x0, y0], [x1, y1]] = regionByKey[r].bounds;
-    const fitAll = Math.min((a.x1 - a.x0) / (x1 - x0), (a.y1 - a.y0) / (y1 - y0));
-    const k = fitAll * REGION_ZOOM[r];
-    // Europe opens centred on Germany (the middle of the dense part), North America on the US.
-    const FOCUS: Partial<Record<Region, string>> = { europe: "DEU", americas: "USA" };
-    const focus = byIso[FOCUS[r] ?? ""]?.centroid ?? [(x0 + x1) / 2, (y0 + y1) / 2];
-    const axis = (lo: number, hi: number, b0: number, b1: number, focus: number, want: number) => {
-      const size = (b1 - b0) * k;
-      if (size <= hi - lo) return { t: lo + (hi - lo - size) / 2 - b0 * k, pan: 0, free: false };
-      const base = (lo + hi) / 2 - focus * k;
-      const t = Math.min(lo - b0 * k, Math.max(hi - b1 * k, base + want));
-      return { t, pan: t - base, free: true };
-    };
-    const ax = axis(a.x0, a.x1, x0, x1, focus[0], want.x);
-    const ay = axis(a.y0, a.y1, y0, y1, focus[1], want.y);
-    return {
-      t: { k, tx: ax.t, ty: ay.t },
-      pan: { x: ax.pan, y: ay.pan },
-      kScreen: kS,
-      pannable: ax.free || ay.free,
-    };
-  }
-
   const sel = selected ? byIso[selected] : null;
   const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
   const selInset = sel?.insets.find((i) => i.name === selectedInset) ?? null;
@@ -280,13 +283,12 @@ export default function WorldMap({ data }: { data: MapData }) {
   /** Where each region's panel is moved to in the overview (view units). */
   const offsetOf = (r: Region) =>
     stack ? stacked(regions.findIndex((x) => x.key === r)) : sideBySide();
-  const regionV = region ? regionView(region, pan) : null;
   const t = selState
     ? fit(selState.bounds, freeArea(), STATE_MAX_ZOOM)
     : sel
       ? fit(sel.bounds, countryArea(sel), COUNTRY_MAX_ZOOM)
-      : regionV
-        ? regionV.t
+      : region
+        ? fit(regionByKey[region].bounds, freeArea(), Infinity)
         : overviewT;
   const inRegionView = region !== null && !selected;
   /**
@@ -301,12 +303,97 @@ export default function WorldMap({ data }: { data: MapData }) {
     : t;
   const shift = (o: { x: number; y: number }) =>
     o.x || o.y ? `translate(${o.x} ${o.y})` : undefined;
-  const canPan = inRegionView && !!regionV?.pannable;
   // Insets are drawn in view coordinates, so this transform is view → view.
   const insetT = selInset ? fit(selInset.bounds, freeArea(), INSET_MAX_ZOOM) : IDENTITY;
+  const viewKey = `${selected ?? ""}/${selectedState ?? ""}/${selectedInset ?? ""}`;
+
+  // ---- Her zoom: every view but the overview can be zoomed and dragged.
+  /** What the current view shows (fitted-map coordinates via `via`) and where it's fit. */
+  const zoomBase: { bounds: Bounds; via: Transform; area: Box } | null = selInset
+    ? { bounds: selInset.bounds, via: insetT, area: freeArea() }
+    : selState
+      ? { bounds: selState.bounds, via: t, area: freeArea() }
+      : sel
+        ? { bounds: sel.bounds, via: t, area: countryArea(sel) }
+        : region
+          ? { bounds: regionByKey[region].bounds, via: t, area: freeArea() }
+          : null;
+  const zoomKey = `${region ?? ""}|${viewKey}`;
+
+  /**
+   * Keeps the map on screen: zoomed in, its edges can be dragged to the
+   * screen's edges but no further; where it fits, it stays centred.
+   */
+  function clampZoom(z: Zoom): { z: Zoom; pannable: boolean } {
+    if (!zoomBase) return { z: NO_ZOOM, pannable: false };
+    const { bounds, via, area } = zoomBase;
+    const k = Math.min(USER_MAX_ZOOM, Math.max(1, z.k));
+    const axis = (lo: number, size: number, b0: number, b1: number, want: number) => {
+      const c0 = b0 * via.k;
+      const c1 = b1 * via.k;
+      const extent = (c1 - c0) * k;
+      if (extent <= size + 0.5) return { v: lo + (size - extent) / 2 - c0 * k, free: false };
+      return { v: Math.min(lo - c0 * k, Math.max(lo + size - c1 * k, want)), free: true };
+    };
+    // Bounds through `via` (its offset folded into the zoom's own offset).
+    const ax = axis(area.x, area.w, bounds[0][0], bounds[1][0], z.x + via.tx * k);
+    const ay = axis(area.y, area.h, bounds[0][1], bounds[1][1], z.y + via.ty * k);
+    return {
+      z: { k, x: ax.v - via.tx * k, y: ay.v - via.ty * k },
+      pannable: ax.free || ay.free,
+    };
+  }
+
+  /** Where a view starts: regions open zoomed in on their busiest part. */
+  function startZoom(): Zoom {
+    if (!inRegionView || !region || !zoomBase) return NO_ZOOM;
+    const { area } = zoomBase;
+    // Europe opens centred on Germany (the middle of the dense part), North America on the US.
+    const FOCUS: Partial<Record<Region, string>> = { europe: "DEU", americas: "USA" };
+    const [[x0, y0], [x1, y1]] = regionByKey[region].bounds;
+    const [fx, fy] = byIso[FOCUS[region] ?? ""]?.centroid ?? [(x0 + x1) / 2, (y0 + y1) / 2];
+    const k = REGION_ZOOM[region];
+    return {
+      k,
+      x: area.x + area.w / 2 - (fx * t.k + t.tx) * k,
+      y: area.y + area.h / 2 - (fy * t.k + t.ty) * k,
+    };
+  }
+
+  const zoomed = userZoom?.key === zoomKey;
+  const { z: zoom, pannable: canPan } = clampZoom(zoomed ? userZoom.z : startZoom());
+  const zoomable = zoomBase !== null;
+
+  /** Changes the zoom from its latest value (several wheel events can land between renders). */
+  function updateZoom(f: (z: Zoom) => Zoom) {
+    setSpread(null);
+    setUserZoom((prev) => {
+      const cur = prev?.key === zoomKey ? prev.z : clampZoom(startZoom()).z;
+      return { key: zoomKey, z: clampZoom(f(cur)).z };
+    });
+  }
+
+  /** Client px → view units. */
+  function toView(clientX: number, clientY: number): Point {
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (!r) return { x: 0, y: 0 };
+    return { x: (clientX - r.left) / kS - ox, y: (clientY - r.top) / kS - oy };
+  }
+
+  const areaCentre = (): Point =>
+    zoomBase
+      ? { x: zoomBase.area.x + zoomBase.area.w / 2, y: zoomBase.area.y + zoomBase.area.h / 2 }
+      : { x: VIEW_W / 2, y: VIEW_H / 2 };
+
+  // The map with her zoom on top. In an expanded inset it's the inset that zooms.
+  const mapZ = selInset ? mapT : compose(zoom, mapT);
+  const insetZ = selInset ? compose(zoom, insetT) : insetT;
+  /** Zoomed in on a country's main map, which then spreads under its side boxes: hide them. */
+  const hideInsets = !!sel && !selState && !selInset && zoom.k > 1.01;
+  /** Overall map zoom (view units per map unit), for sizing tap targets. */
+  const kk = selInset ? t.k : t.k * zoom.k;
   /** Panel label size (view units, before the overview zoom). */
   const labelSize = Math.max(30, LABEL_MIN_PX / (kS * overviewT.k));
-  const viewKey = `${selected ?? ""}/${selectedState ?? ""}/${selectedInset ?? ""}`;
   const pinsVisible = settled === viewKey && selected !== null;
 
   // What's under the mouse: a country in the overview, or a state when zoomed.
@@ -340,7 +427,8 @@ export default function WorldMap({ data }: { data: MapData }) {
   // Pins that would overlap at this zoom merge into clusters. Drawn in reverse
   // so the best-ranked groups end up on top.
   const groups = clusterPins(
-    viewPins,
+    // Zoomed in on a country, its side boxes (Alaska, Hawaii…) step aside, pins and all.
+    hideInsets ? viewPins.filter((p) => !p.inset) : viewPins,
     pinXY,
     (p) => p.universityId,
     (p) => p.bestRank,
@@ -396,7 +484,6 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function openRegion(r: Region) {
     clearHover();
-    setPan({ x: 0, y: 0 });
     setRegion(r);
   }
 
@@ -407,48 +494,123 @@ export default function WorldMap({ data }: { data: MapData }) {
     panIdle.current = window.setTimeout(() => setPanning(false), ms);
   }
 
+  /**
+   * Drag to pan (when zoomed in past the screen), two fingers to pinch-zoom.
+   * Each press or release restarts the gesture from the current pointers.
+   */
   function onPointerDown(e: React.PointerEvent) {
-    if (!canPan || !region || e.button !== 0) return;
-    const r = region;
-    drag.current = { x: e.clientX, y: e.clientY, pan, moved: false };
-    const move = (ev: PointerEvent) => {
-      const d = drag.current;
-      if (!d) return;
-      const dx = ev.clientX - d.x;
-      const dy = ev.clientY - d.y;
-      if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-      if (!d.moved) {
-        d.moved = true;
-        clearHover();
-        setPanning(true);
-      }
-      const { kScreen } = regionView(r, d.pan);
-      setPan(regionView(r, { x: d.pan.x + dx / kScreen, y: d.pan.y + dy / kScreen }).pan);
+    if (!zoomable || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const first = pointers.current.size === 0;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    gesture.current = {
+      start: new Map(pointers.current),
+      z0: zoom,
+      moved: gesture.current?.moved ?? false,
     };
-    const up = () => {
+    if (!first) return;
+    const move = (ev: PointerEvent) => {
+      if (!pointers.current.has(ev.pointerId)) return;
+      pointers.current.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      gestureRef.current();
+    };
+    const up = (ev: PointerEvent) => {
+      pointers.current.delete(ev.pointerId);
+      const g = gesture.current;
+      if (pointers.current.size) {
+        // A finger lifted mid-pinch: carry on from here with the rest.
+        if (g) gesture.current = { start: new Map(pointers.current), z0: zoomRef.current, moved: g.moved };
+        return;
+      }
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
-      if (drag.current?.moved) {
+      if (g?.moved) {
         // The click that ends a drag fires right after this; swallow it.
         suppressClick.current = true;
         window.setTimeout(() => (suppressClick.current = false), 0);
         setPanning(false);
       }
-      drag.current = null;
+      gesture.current = null;
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
   }
 
-  function onWheel(e: React.WheelEvent) {
-    if (!canPan || !region) return;
-    const { kScreen } = regionView(region, pan);
-    // Trackpads scroll in both axes; a mouse wheel scrolls the region up and down.
-    setPan(regionView(region, { x: pan.x - e.deltaX / kScreen, y: pan.y - e.deltaY / kScreen }).pan);
+  /** Follows the pointers of the current gesture (called on every move). */
+  function onGestureMove() {
+    const g = gesture.current;
+    if (!g) return;
+    const ids = [...g.start.keys()].filter((id) => pointers.current.has(id));
+    if (ids.length >= 2) {
+      const [a0, b0] = [g.start.get(ids[0])!, g.start.get(ids[1])!];
+      const [a1, b1] = [pointers.current.get(ids[0])!, pointers.current.get(ids[1])!];
+      const d0 = Math.hypot(b0.x - a0.x, b0.y - a0.y) || 1;
+      const d1 = Math.hypot(b1.x - a1.x, b1.y - a1.y);
+      const m0 = toView((a0.x + b0.x) / 2, (a0.y + b0.y) / 2);
+      const m1 = toView((a1.x + b1.x) / 2, (a1.y + b1.y) / 2);
+      if (!g.moved) {
+        g.moved = true;
+        clearHover();
+        setPanning(true);
+      }
+      const z = zoomAt(g.z0, m0, d1 / d0);
+      updateZoom(() => ({ ...z, x: z.x + m1.x - m0.x, y: z.y + m1.y - m0.y }));
+    } else if (ids.length === 1) {
+      const p0 = g.start.get(ids[0])!;
+      const p1 = pointers.current.get(ids[0])!;
+      const dx = p1.x - p0.x;
+      const dy = p1.y - p0.y;
+      if (!g.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      if (!canPan && !g.moved) return; // nothing to drag: leave it a click
+      if (!g.moved) {
+        g.moved = true;
+        clearHover();
+        setPanning(true);
+      }
+      updateZoom(() => ({ ...g.z0, x: g.z0.x + dx / kS, y: g.z0.y + dy / kS }));
+    }
+  }
+
+  /**
+   * A mouse wheel or trackpad pinch zooms around the pointer; a trackpad's
+   * two-finger scroll pans.
+   */
+  function onWheel(e: WheelEvent) {
+    if (!zoomable) return;
+    e.preventDefault();
+    clearHover();
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
+    const dx = e.deltaX * unit;
+    const dy = e.deltaY * unit;
+    const mouseWheel = e.deltaMode !== 0 || (dx === 0 && Math.abs(dy) >= 50 && Number.isInteger(dy));
+    if (e.ctrlKey || mouseWheel) {
+      const p = toView(e.clientX, e.clientY);
+      const f = Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015));
+      updateZoom((z) => zoomAt(z, p, f));
+    } else {
+      updateZoom((z) => ({ ...z, x: z.x - dx / kS, y: z.y - dy / kS }));
+    }
     panFor(150);
   }
+
+  // Window and wheel listeners outlive a render, so they call the latest handlers.
+  const gestureRef = useRef(onGestureMove);
+  const zoomRef = useRef(zoom);
+  const wheelRef = useRef(onWheel);
+  useEffect(() => {
+    gestureRef.current = onGestureMove;
+    zoomRef.current = zoom;
+    wheelRef.current = onWheel;
+  });
+  // Not React's onWheel: that listener is passive, so it can't stop the page zooming.
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const h = (e: WheelEvent) => wheelRef.current(e);
+    el.addEventListener("wheel", h, { passive: false });
+    return () => el.removeEventListener("wheel", h);
+  }, []);
 
   function selectState(id: string) {
     clearHover();
@@ -505,11 +667,12 @@ export default function WorldMap({ data }: { data: MapData }) {
 
   function pinXY(p: MapPin) {
     // Pins inside a territory box sit in that box, or in the box zoomed up.
-    if (selInset && p.inset) {
-      return { x: p.inset.x * insetT.k + insetT.tx, y: p.inset.y * insetT.k + insetT.ty };
-    }
-    if (!selState && p.inset) return p.inset;
-    return { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
+    // Pins in the side boxes stay put; her zoom moves the main map's pins.
+    if (!selState && p.inset && !selInset) return p.inset;
+    const base = selInset && p.inset
+      ? { x: p.inset.x * insetT.k + insetT.tx, y: p.inset.y * insetT.k + insetT.ty }
+      : { x: p.x * t.k + t.tx, y: p.y * t.k + t.ty };
+    return { x: base.x * zoom.k + zoom.x, y: base.y * zoom.k + zoom.y };
   }
 
   function renderPin(p: MapPin, x: number, y: number, delayMs: number, scale = 1, dimmed = false) {
@@ -574,10 +737,12 @@ export default function WorldMap({ data }: { data: MapData }) {
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         preserveAspectRatio="xMidYMid meet"
         className="absolute inset-0 h-full w-full"
+        ref={svgRef}
+        data-zoomable={zoomable || undefined}
         data-pannable={canPan || undefined}
         data-panning={panning || undefined}
+        data-live={zoomed || undefined}
         onPointerDown={onPointerDown}
-        onWheel={onWheel}
         onClick={() => {
           // A click on open sea goes up from a country, but not out of a
           // region view, where water between countries is easy to hit.
@@ -591,7 +756,7 @@ export default function WorldMap({ data }: { data: MapData }) {
           className="map-zoom"
           data-hidden={selInset ? true : undefined}
           data-panning={panning || undefined}
-          style={{ transform: `translate(${mapT.tx}px, ${mapT.ty}px) scale(${mapT.k})` }}
+          style={{ transform: `translate(${mapZ.tx}px, ${mapZ.ty}px) scale(${mapZ.k})` }}
         >
           {regions.map((r) => {
             const left = regionLeft(r.key);
@@ -654,8 +819,8 @@ export default function WorldMap({ data }: { data: MapData }) {
               >
                 <path d={c.d} className="country-shape" />
                 {c.dOverviewOnly && <path d={c.dOverviewOnly} className="overview-only" />}
-                {!selected && sizeOf(c.bounds) * t.k < 10 * u && (
-                  <circle cx={c.centroid[0]} cy={c.centroid[1]} r={(8 * u) / t.k} className="hit" />
+                {!selected && sizeOf(c.bounds) * kk < 10 * u && (
+                  <circle cx={c.centroid[0]} cy={c.centroid[1]} r={(8 * u) / kk} className="hit" />
                 )}
 
                 {showStates &&
@@ -678,11 +843,11 @@ export default function WorldMap({ data }: { data: MapData }) {
                         }}
                       >
                         <path d={s.d} />
-                        {!selectedState && sizeOf(s.bounds) * t.k < 10 * u && (
+                        {!selectedState && sizeOf(s.bounds) * kk < 10 * u && (
                           <circle
                             cx={s.centroid[0]}
                             cy={s.centroid[1]}
-                            r={(8 * u) / t.k}
+                            r={(8 * u) / kk}
                             className="hit"
                           />
                         )}
@@ -708,7 +873,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                       ? stateFill(hov.country, hov.state)
                       : countryFill(hov.country),
                   "--pop": popScale(
-                    sizeOf(hov.kind === "state" ? hov.state.bounds : hov.country.bounds) * t.k,
+                    sizeOf(hov.kind === "state" ? hov.state.bounds : hov.country.bounds) * kk,
                   ),
                   transformOrigin: center(
                     hov.kind === "state" ? hov.state.bounds : hov.country.bounds,
@@ -732,7 +897,7 @@ export default function WorldMap({ data }: { data: MapData }) {
           !selState &&
           sel.insets.map((inset, i) => {
             const isSel = inset === selInset;
-            if (selInset && !isSel) return null;
+            if ((selInset && !isSel) || hideInsets) return null;
             const key = insetKey(inset.name);
             return (
               <g
@@ -767,7 +932,7 @@ export default function WorldMap({ data }: { data: MapData }) {
                 <g
                   className="inset-zoom"
                   style={{
-                    transform: `translate(${insetT.tx}px, ${insetT.ty}px) scale(${insetT.k})`,
+                    transform: `translate(${insetZ.tx}px, ${insetZ.ty}px) scale(${insetZ.k})`,
                   }}
                 >
                   <path d={inset.d} />
@@ -985,7 +1150,7 @@ export default function WorldMap({ data }: { data: MapData }) {
         className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-4 sm:p-6 short:p-3"
       >
         {sel ? (
-          <div className="pointer-events-auto max-w-xl short:max-w-md">
+          <div className={`pointer-events-auto max-w-xl short:max-w-md ${zoomed ? HEADER_BACKING : ""}`}>
             <div className="flex items-center gap-3">
               <button
                 onClick={goUp}
@@ -1016,7 +1181,7 @@ export default function WorldMap({ data }: { data: MapData }) {
             </div>
           </div>
         ) : openRegionInfo ? (
-          <div className="pointer-events-auto">
+          <div className={`pointer-events-auto ${zoomed ? HEADER_BACKING : ""}`}>
             <div className="flex items-center gap-3">
               <button
                 onClick={goUp}
@@ -1028,7 +1193,7 @@ export default function WorldMap({ data }: { data: MapData }) {
             </div>
             <p className="mt-2 text-sm text-muted short:mt-1">
               {regionCountries(openRegionInfo.key).length} countries.{" "}
-              {canPan ? "Drag to move around, pick a country to zoom in." : "Pick a country to zoom in."}
+              Scroll or pinch to zoom, drag to move. Pick a country to open it.
             </p>
           </div>
         ) : (
@@ -1042,6 +1207,41 @@ export default function WorldMap({ data }: { data: MapData }) {
       </div>
 
       {/* Legend */}
+      {/* Zoom buttons, for a mouse without a wheel (and to get back to the start). */}
+      {zoomable && (
+        <div className="absolute bottom-4 left-4 z-10 flex flex-col overflow-hidden rounded-xl border border-line bg-panel text-lg leading-none shadow-sm backdrop-blur sm:bottom-6 sm:left-6 short:bottom-3 short:left-3">
+          {[
+            { label: "Zoom in", text: "+", f: ZOOM_STEP },
+            { label: "Zoom out", text: "−", f: 1 / ZOOM_STEP },
+          ].map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              aria-label={b.label}
+              title={b.label}
+              onClick={() => {
+                clearHover();
+                updateZoom((z) => zoomAt(z, areaCentre(), b.f));
+              }}
+              className="flex size-9 items-center justify-center border-b border-line transition last:border-b-0 hover:bg-foreground/5"
+            >
+              {b.text}
+            </button>
+          ))}
+          {zoomed && (
+            <button
+              type="button"
+              aria-label="Reset zoom"
+              title="Reset zoom"
+              onClick={() => setUserZoom(null)}
+              className="flex size-9 items-center justify-center text-xs transition hover:bg-foreground/5"
+            >
+              ⟲
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Legend: a strip under the panels in the overview. The overview is fit above it. */}
       <div ref={legendRef} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center px-4 pb-4 short:px-3 short:pb-2">
         {!sel && !region && (
