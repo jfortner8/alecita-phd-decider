@@ -30,6 +30,8 @@ const regionKey = (r: Region) => `region:${r}`;
  * rest. Europe is dense, so it opens closest.
  */
 const REGION_ZOOM: Record<Region, number> = { americas: 1.5, europe: 1.8, oceania: 1.3 };
+/** Gap between panels when they're stacked on a tall screen (view units). */
+const PANEL_STACK_GAP = 32;
 /** The overview's panels can grow on big screens, up to this. */
 const OVERVIEW_MAX_ZOOM = 1.6;
 /** Gap between the map and the screen edges / header. */
@@ -192,11 +194,14 @@ export default function WorldMap({ data }: { data: MapData }) {
   const regionCountries = (r: Region) => countries.filter((c) => c.region === r);
   const regionLeft = (r: Region) =>
     regionCountries(r).reduce((n, c) => n + (remaining.country[c.iso3] ?? 0), 0);
-  /** All three panels together: what the overview fits on screen. */
-  const overviewBounds: Bounds = [
-    [Math.min(...regions.map((r) => r.box.x)), Math.min(...regions.map((r) => r.box.y))],
-    [Math.max(...regions.map((r) => r.box.x + r.box.w)), Math.max(...regions.map((r) => r.box.y + r.box.h))],
-  ];
+  /** Bounds of all three panels, each moved by `off`: what the overview fits on screen. */
+  const panelsBounds = (off: (i: number) => { x: number; y: number }): Bounds => {
+    const boxes = regions.map((r, i) => ({ ...r.box, x: r.box.x + off(i).x, y: r.box.y + off(i).y }));
+    return [
+      [Math.min(...boxes.map((b) => b.x)), Math.min(...boxes.map((b) => b.y))],
+      [Math.max(...boxes.map((b) => b.x + b.w)), Math.max(...boxes.map((b) => b.y + b.h))],
+    ];
+  };
 
   /** Screen px per view unit (the SVG letterboxes), and the letterbox margins in view units. */
   const kS = screen ? Math.min(screen.w / VIEW_W, screen.h / VIEW_H) : 1;
@@ -261,7 +266,20 @@ export default function WorldMap({ data }: { data: MapData }) {
   const sel = selected ? byIso[selected] : null;
   const selState = sel?.states.find((s) => s.id === selectedState) ?? null;
   const selInset = sel?.insets.find((i) => i.name === selectedInset) ?? null;
-  const overviewT = fit(overviewBounds, freeArea(true), OVERVIEW_MAX_ZOOM);
+  // The overview's panels sit side by side, or stacked when the screen is tall
+  // (a phone held upright): whichever shows them bigger.
+  const sideBySide = () => ({ x: 0, y: 0 });
+  const stacked = (i: number) => ({
+    x: regions[0].box.x - regions[i].box.x,
+    y: i * (regions[0].box.h + PANEL_STACK_GAP),
+  });
+  const sideT = fit(panelsBounds(sideBySide), freeArea(true), OVERVIEW_MAX_ZOOM);
+  const stackT = fit(panelsBounds(stacked), freeArea(true), OVERVIEW_MAX_ZOOM);
+  const stack = stackT.k > sideT.k;
+  const overviewT = stack ? stackT : sideT;
+  /** Where each region's panel is moved to in the overview (view units). */
+  const offsetOf = (r: Region) =>
+    stack ? stacked(regions.findIndex((x) => x.key === r)) : sideBySide();
   const regionV = region ? regionView(region, pan) : null;
   const t = selState
     ? fit(selState.bounds, freeArea(), STATE_MAX_ZOOM)
@@ -271,6 +289,18 @@ export default function WorldMap({ data }: { data: MapData }) {
         ? regionV.t
         : overviewT;
   const inRegionView = region !== null && !selected;
+  /**
+   * Each region is drawn moved by its panel offset. Zoomed into a region or
+   * country, the map's transform cancels that region's offset, so zooming
+   * (and pins, which sit outside the map group) work as if it weren't moved.
+   */
+  const activeRegion = sel?.region ?? region;
+  const activeOff = activeRegion ? offsetOf(activeRegion) : { x: 0, y: 0 };
+  const mapT = activeRegion
+    ? { k: t.k, tx: t.tx - activeOff.x * t.k, ty: t.ty - activeOff.y * t.k }
+    : t;
+  const shift = (o: { x: number; y: number }) =>
+    o.x || o.y ? `translate(${o.x} ${o.y})` : undefined;
   const canPan = inRegionView && !!regionV?.pannable;
   // Insets are drawn in view coordinates, so this transform is view → view.
   const insetT = selInset ? fit(selInset.bounds, freeArea(), INSET_MAX_ZOOM) : IDENTITY;
@@ -280,14 +310,14 @@ export default function WorldMap({ data }: { data: MapData }) {
   const pinsVisible = settled === viewKey && selected !== null;
 
   // What's under the mouse: a country in the overview, or a state when zoomed.
-  const hov: Hover | null = useMemo(() => {
+  const hov: Hover | null = (() => {
     if (!hovered) return null;
     if (!sel) return region && byIso[hovered] ? { kind: "country", country: byIso[hovered] } : null;
     if (selState || selInset) return null;
     // Inset states (Alaska…) are hovered in their side box, so no pop on the main map.
     const state = sel.states.find((s) => s.id === hovered && !s.inset);
     return state ? { kind: "state", country: sel, state } : null;
-  }, [hovered, sel, selState, selInset, byIso, region]);
+  })();
 
   const counts = useMemo(() => {
     const out: Partial<Record<Basis, number>> = {};
@@ -561,12 +591,13 @@ export default function WorldMap({ data }: { data: MapData }) {
           className="map-zoom"
           data-hidden={selInset ? true : undefined}
           data-panning={panning || undefined}
-          style={{ transform: `translate(${t.tx}px, ${t.ty}px) scale(${t.k})` }}
+          style={{ transform: `translate(${mapT.tx}px, ${mapT.ty}px) scale(${mapT.k})` }}
         >
-          {/* Overview: one panel per region, each opening as a whole. */}
           {regions.map((r) => {
             const left = regionLeft(r.key);
             return (
+              <g key={r.key} transform={shift(offsetOf(r.key))}>
+              {/* Overview: one panel per region, each opening as a whole. */}
               <g
                 key={r.key}
                 className="region-card"
@@ -593,10 +624,8 @@ export default function WorldMap({ data }: { data: MapData }) {
                   {left} {left === 1 ? "school" : "schools"}
                 </text>}
               </g>
-            );
-          })}
 
-          {countries.map((c) => {
+          {regionCountries(r.key).map((c) => {
             const isSel = c.iso3 === selected;
             // Region view: only that region stays. Overview: each region hovers and opens as one.
             const faded = (selected !== null && !isSel) || (inRegionView && c.region !== region);
@@ -663,10 +692,14 @@ export default function WorldMap({ data }: { data: MapData }) {
               </g>
             );
           })}
+              </g>
+            );
+          })}
 
           {hov && (
             <g
               key={hov.kind === "state" ? hov.state.id : hov.country.iso3}
+              transform={shift(activeOff)}
               className="hover-pop"
               style={
                 {
