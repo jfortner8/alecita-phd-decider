@@ -121,9 +121,25 @@ body {
 .map-zoom[data-panning] {
   transition: opacity 450ms ease;
 }
+/*
+ * The map takes pinches and drags itself instead of zooming the page, in every
+ * view (the overview just ignores them). A page zoom can't be undone from code,
+ * so it would stay zoomed in after tapping into a state.
+ */
+.map-canvas > svg {
+  touch-action: none;
+}
 svg[data-pannable] {
   cursor: grab;
-  touch-action: none;
+}
+/* Once she's zoomed, pins re-forming from clusters appear in place, no drop-in. */
+svg[data-live] .pin-body,
+svg[data-live] .cluster-body {
+  animation: none;
+  opacity: 1;
+}
+svg[data-panning] .inset-zoom {
+  transition: none;
 }
 svg[data-panning],
 svg[data-panning] .country {
