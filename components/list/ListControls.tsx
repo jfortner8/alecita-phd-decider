@@ -138,7 +138,7 @@ export function ListControls({
             onChange={(e) => setView({ englishOrSpanish: e.target.checked })}
             className="size-4 accent-[var(--basis-eu)]"
           />
-          Taught in English or Spanish
+          PhD possible in English or Spanish
         </label>
         <span className="ml-auto text-sm text-muted tabular-nums">
           {isFiltered(view) ? (
