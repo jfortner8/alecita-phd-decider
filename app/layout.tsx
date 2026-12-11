@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex h-full flex-col md:flex-row">
+      <body className="flex h-full flex-col md:flex-row short:flex-row">
         {/* Injected into <head> before hydration so there's no theme flash. */}
         <Script
           id="theme-init"
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <Suspense
             fallback={
-              <div className="h-12 shrink-0 border-b border-line bg-nav md:h-auto md:w-56 md:border-r md:border-b-0" />
+              <div className="h-12 shrink-0 border-b border-line bg-nav md:h-auto md:w-56 md:border-r md:border-b-0 short:h-auto short:w-14 short:border-r short:border-b-0" />
             }
           >
             <SideNav />

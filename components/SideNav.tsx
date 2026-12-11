@@ -24,8 +24,9 @@ const TABS = [
 ] as const;
 
 /**
- * Wide screens: a sidebar that's always open. Phones: a top bar whose menu
- * button slides the same links in from the left.
+ * Wide screens: a sidebar that's always open (an icon rail on a phone held
+ * sideways). Phones upright: a top bar whose menu button slides the same
+ * links in from the left.
  */
 export default function SideNav() {
   const pathname = usePathname();
@@ -48,7 +49,8 @@ export default function SideNav() {
         href={tab.href}
         onClick={() => setOpen(false)}
         aria-current={active ? "page" : undefined}
-        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition md:py-2 ${
+        title={tab.label}
+        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition md:py-2 short:justify-center short:px-0 ${
           active
             ? "bg-foreground/10 font-medium"
             : "text-muted hover:bg-foreground/5 hover:text-foreground"
@@ -66,7 +68,7 @@ export default function SideNav() {
         >
           {tab.icon}
         </svg>
-        {tab.label}
+        <span className="short:sr-only">{tab.label}</span>
       </Link>
     );
   });
@@ -80,14 +82,14 @@ export default function SideNav() {
 
   return (
     <>
-      {/* Wide screens */}
-      <nav className="hidden w-56 shrink-0 flex-col gap-1 border-r border-line bg-nav p-4 md:flex">
-        <div className="mb-6 px-2 pt-1">{brand}</div>
+      {/* Wide screens; on a phone held sideways, a slim rail of icons so the map gets the room. */}
+      <nav className="hidden w-56 shrink-0 flex-col gap-1 border-r border-line bg-nav p-4 md:flex short:flex short:w-14 short:p-2">
+        <div className="mb-6 px-2 pt-1 short:hidden">{brand}</div>
         {links}
       </nav>
 
       {/* Phones: top bar */}
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-nav px-2 md:hidden">
+      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-nav px-2 md:hidden short:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -113,7 +115,7 @@ export default function SideNav() {
 
       {/* Phones: slide-out menu */}
       <div
-        className="nav-layer fixed inset-0 z-50 md:hidden"
+        className="nav-layer fixed inset-0 z-50 md:hidden short:hidden"
         data-open={open || undefined}
         aria-hidden={!open}
         inert={!open}

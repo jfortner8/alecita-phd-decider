@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A phone held sideways: wide enough for the desktop layout, but very little height. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
 
 :root {
   --background: #f6f5f2;
@@ -129,6 +131,35 @@ svg[data-panning] .country {
 }
 /* An inset is expanded: the main map steps aside. */
 .map-zoom[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Overview: one panel per region. */
+.region-card {
+  cursor: pointer;
+  transition: opacity 450ms ease;
+}
+.region-frame {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 150ms ease, fill 150ms ease;
+}
+.region-card[data-hovered] .region-frame {
+  stroke: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.region-label {
+  fill: var(--foreground);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.region-count {
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.region-card[data-hidden] {
   opacity: 0;
   pointer-events: none;
 }
